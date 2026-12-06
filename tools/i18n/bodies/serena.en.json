@@ -1,0 +1,33 @@
+{
+  "_comment": "C0 body translation · serena (2026-12-06). Symbol-level MCP coding toolkit; eight axes, three unknowns, related and sources aligned with the source profile.",
+  "axes": {
+    "model_access": "It calls no model itself; it exposes symbol-level retrieval and editing tools to the client LLM over MCP. The default backend uses open-source language servers covering 40+ languages; the paid JetBrains plugin is an alternative. Model choice stays entirely with the client.",
+    "runtime": "A local Python process installed with uv (uv tool install -p 3.13 serena-agent), launched by the client through a command, or started manually in HTTP mode with a URL handed to the client. Some languages need a separate language server.",
+    "local_files": "Works on the project directory configured in the client: finds symbols, lists references, renames, replaces symbol bodies, inserts before/after and safely deletes. The default LSP backend renames symbols only; file and directory moves and inlining are JetBrains backend features.",
+    "background": "An on-demand tool service, not a cloud task runner. Cross-session memory is stored locally; HTTP mode can stay up for long periods. There is no cloud job continuing after shutdown; session retention depends on the client.",
+    "tools": "Symbol retrieval, reference lookup, rename, symbol-body editing and safe delete are core. Regex search, file reads/writes, directory listing and shell execution are basic tools, disabled by default inside Claude Code, Codex and similar hosts.",
+    "context": "Symbol relationships replace whole-file reads and cut irrelevant context. A built-in memory system can persist knowledge across sessions, users and projects, or be disabled. Configuration layers cover global, launch command, project and modes. The context window belongs to the client model.",
+    "permissions": "Inherits client and local user permissions: it can write project files and run shell commands. Tool sets and prompts can be tightened with project YAML. The LSP backend is free and open source; the JetBrains backend is paid and adds interactive debugging.",
+    "fit": "Fits symbol-level navigation, cross-file renames and refactoring in large repositories, especially with MCP-capable clients. Not for plain text search, since its basic file and shell tools are off by default in mainstream hosts."
+  },
+  "runs": "No rename-regression or token-usage tests were run for this profile; conclusions cover only the officially documented capability, backend differences and licensing.",
+  "unknowns": "- Whether HTTP mode has built-in authentication (not stated in the official README)\n- Storage path and size limit of cross-session memory\n- Mainland reliability of language-server dependency downloads and updates",
+  "related": [
+    "Claude Code — an MCP client that can host Serena's symbol-level tools.",
+    "Codex CLI — another common MCP client for the same tool set."
+  ],
+  "sources": [
+    "Serena · official documentation",
+    "oraios/serena · README",
+    "oraios/serena · Releases",
+    "oraios/serena · LICENSE"
+  ],
+  "sections": {
+    "变更记录说明": "No standalone changelog page; changes are tracked in the official Releases. This profile uses the releases plus the README fetched on 2026-12-06."
+  },
+  "mcp": {
+    "transport": "stdio: the client runs `serena` as a configured launch command. HTTP: start the service yourself and hand the URL to the client. v2 also adds a REPL-style agent interface.",
+    "auth": "stdio inherits client user permissions and has no separate account layer. The official README does not state built-in authentication for HTTP mode; place it behind a controlled network or proxy.",
+    "scope": "Acts on the configured project: symbol retrieval, rename, symbol-body edits and safe delete, with basic file and shell tools available by configuration. The writable scope is set by project config plus host permissions."
+  }
+}
