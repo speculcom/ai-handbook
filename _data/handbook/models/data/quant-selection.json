@@ -1394,177 +1394,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "q27-superalesha",
-      "nameZh": "Qwen3.8-27B · 300任务 + Agentic 阶梯（个人评测）",
-      "nameEn": "Qwen3.8-27B · 300-task + Agentic ladder (community)",
-      "group": "Qwen3.8-27B",
-      "provider": "@superalesha",
-      "color": "#1c7ed6",
-      "protocolZh": "300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。",
-      "protocolEn": "300 frozen-task pass rate (maximum thinking, paired with BF16) plus a separate 240-task agentic ladder (max 720, noise floor about 3 points).",
-      "caveatZh": "agentic 阶梯 BF16 未跑；通过率中三档空缺（未跑该集合）。p 值显示 4bit 以上与 BF16 差异无统计显著性。",
-      "caveatEn": "No BF16 run for the agentic ladder; three tiers are missing from the pass-rate set (not run). p-values show no statistically significant difference from BF16 at 4-bit and above.",
-      "source": "https://vramcalculator.com/qwen-3-8-27b-quantization",
-      "source2": "",
-      "baselineLabelZh": "BF16 / 阶梯最高档",
-      "baselineLabelEn": "BF16 / top ladder tier",
-      "reference": false,
-      "tests": [
-        {
-          "key": "pass",
-          "nameZh": "300任务通过率",
-          "nameEn": "300-task pass rate",
-          "unit": "%",
-          "unitEn": "%",
-          "better": "high",
-          "base": 80.3
-        },
-        {
-          "key": "agent",
-          "nameZh": "Agentic /720",
-          "nameEn": "Agentic /720",
-          "unit": "分",
-          "unitEn": "pts",
-          "better": "high",
-          "base": 660
-        }
-      ],
-      "rows": [
-        {
-          "nameZh": "BF16 原模型",
-          "nameEn": "BF16 original",
-          "tagZh": "基线",
-          "tagEn": "Baseline",
-          "gb": 54.7,
-          "bpw": 16,
-          "scores": {
-            "pass": 80.3,
-            "agent": null
-          }
-        },
-        {
-          "nameZh": "FP8",
-          "nameEn": "FP8",
-          "tagZh": "",
-          "tagEn": "",
-          "gb": 30.9,
-          "bpw": 8,
-          "scores": {
-            "pass": 81.3,
-            "agent": 647
-          }
-        },
-        {
-          "nameZh": "UD-Q6_K_M",
-          "nameEn": "UD-Q6_K_M",
-          "tagZh": "",
-          "tagEn": "",
-          "gb": 23.1,
-          "bpw": 6,
-          "scores": {
-            "pass": 80.8,
-            "agent": null
-          }
-        },
-        {
-          "nameZh": "UD-Q4_K_XL",
-          "nameEn": "UD-Q4_K_XL",
-          "tagZh": "阶梯最高",
-          "tagEn": "Ladder top",
-          "gb": 17.6,
-          "bpw": 4,
-          "scores": {
-            "pass": 79.6,
-            "agent": 660
-          }
-        },
-        {
-          "nameZh": "UD-Q4_K_M",
-          "nameEn": "UD-Q4_K_M",
-          "tagZh": "",
-          "tagEn": "",
-          "gb": 16.5,
-          "bpw": 4,
-          "scores": {
-            "pass": null,
-            "agent": 652
-          }
-        },
-        {
-          "nameZh": "UD-IQ4_XS",
-          "nameEn": "UD-IQ4_XS",
-          "tagZh": "",
-          "tagEn": "",
-          "gb": 14.3,
-          "bpw": 4,
-          "scores": {
-            "pass": null,
-            "agent": 650
-          }
-        },
-        {
-          "nameZh": "UD-Q3_K_XL",
-          "nameEn": "UD-Q3_K_XL",
-          "tagZh": "",
-          "tagEn": "",
-          "gb": 13.1,
-          "bpw": 3,
-          "scores": {
-            "pass": 79.9,
-            "agent": 643
-          }
-        },
-        {
-          "nameZh": "UD-Q2_K_XL",
-          "nameEn": "UD-Q2_K_XL",
-          "tagZh": "",
-          "tagEn": "",
-          "gb": 9.8,
-          "bpw": 2,
-          "scores": {
-            "pass": 79.4,
-            "agent": 629
-          }
-        },
-        {
-          "nameZh": "UD-IQ2_S",
-          "nameEn": "UD-IQ2_S",
-          "tagZh": "",
-          "tagEn": "",
-          "gb": 8.4,
-          "bpw": 2,
-          "scores": {
-            "pass": null,
-            "agent": null
-          }
-        },
-        {
-          "nameZh": "UD-IQ2_XXS",
-          "nameEn": "UD-IQ2_XXS",
-          "tagZh": "avoid",
-          "tagEn": "avoid",
-          "gb": 7.3,
-          "bpw": 2,
-          "scores": {
-            "pass": null,
-            "agent": null
-          }
-        },
-        {
-          "nameZh": "UD-IQ1_M",
-          "nameEn": "UD-IQ1_M",
-          "tagZh": "非压缩模型",
-          "tagEn": "Not compressed",
-          "gb": 6.7,
-          "bpw": 1,
-          "scores": {
-            "pass": 43,
-            "agent": null
-          }
-        }
-      ]
     }
   ],
   "commonality": {
@@ -2067,8 +1896,8 @@
   },
   "ledger": {
     "meta": {
-      "entries": 18,
-      "gaps": 6,
+      "entries": 17,
+      "gaps": 7,
       "numeric": 425,
       "collected": "2026-12-06"
     },
@@ -2089,7 +1918,10 @@
         "statusZh": "已核对（文本表）",
         "statusEn": "Verified (text table)",
         "noteZh": "resident weights (engram 11.5GB on SSD, not counted)",
-        "noteEn": "resident weights (engram 11.5GB on SSD, not counted)"
+        "noteEn": "resident weights (engram 11.5GB on SSD, not counted)",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "Unsloth 官方文档，发布方自测表",
+        "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
       },
       {
         "id": "qwen4-ngquocvinh",
@@ -2107,7 +1939,10 @@
         "statusZh": "已核对（文本表）",
         "statusEn": "Verified (text table)",
         "noteZh": "GGUF file size, decimal GB (bytes / 1e9)",
-        "noteEn": "GGUF file size, decimal GB (bytes / 1e9)"
+        "noteEn": "GGUF file size, decimal GB (bytes / 1e9)",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "该 GGUF 发布方自己的 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own Hugging Face model card with first-party measured table"
       },
       {
         "id": "qwen4-bartowski",
@@ -2125,7 +1960,10 @@
         "statusZh": "已核对（文本表）",
         "statusEn": "Verified (text table)",
         "noteZh": "GGUF file size (decimal GB)",
-        "noteEn": "GGUF file size (decimal GB)"
+        "noteEn": "GGUF file size (decimal GB)",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "该 GGUF 发布方自己的 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own Hugging Face model card with first-party measured table"
       },
       {
         "id": "q27-ad",
@@ -2143,7 +1981,10 @@
         "statusZh": "已核对（文本表）",
         "statusEn": "Verified (text table)",
         "noteZh": "GGUF file size",
-        "noteEn": "GGUF file size"
+        "noteEn": "GGUF file size",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "AtomicChat 官方 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own Hugging Face model card with first-party measured table"
       },
       {
         "id": "q27-sinq",
@@ -2161,7 +2002,10 @@
         "statusZh": "已核对（文本表）",
         "statusEn": "Verified (text table)",
         "noteZh": "GGUF file size",
-        "noteEn": "GGUF file size"
+        "noteEn": "GGUF file size",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "该量化构建发布方自己的 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own Hugging Face model card with first-party measured table"
       },
       {
         "id": "ink-ad",
@@ -2179,7 +2023,10 @@
         "statusZh": "已核对（文本表）",
         "statusEn": "Verified (text table)",
         "noteZh": "GGUF file size",
-        "noteEn": "GGUF file size"
+        "noteEn": "GGUF file size",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "AtomicChat 官方 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own Hugging Face model card with first-party measured table"
       },
       {
         "id": "ink-quasar",
@@ -2197,7 +2044,10 @@
         "statusZh": "已核对（文本表）",
         "statusEn": "Verified (text table)",
         "noteZh": "GGUF file size",
-        "noteEn": "GGUF file size"
+        "noteEn": "GGUF file size",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "QUASAR-QAT 官方 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own Hugging Face model card with first-party measured table"
       },
       {
         "id": "ink-unsloth-ud31",
@@ -2215,7 +2065,10 @@
         "statusZh": "已核对（文本表）",
         "statusEn": "Verified (text table)",
         "noteZh": "UD-Q8_K_XL (22.87 GB)",
-        "noteEn": "UD-Q8_K_XL (22.87 GB)"
+        "noteEn": "UD-Q8_K_XL (22.87 GB)",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "Unsloth 官方 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
       },
       {
         "id": "fn-ud31",
@@ -2233,7 +2086,10 @@
         "statusZh": "已核对（文本表）",
         "statusEn": "Verified (text table)",
         "noteZh": "total size incl. n-gram shard",
-        "noteEn": "total size incl. n-gram shard"
+        "noteEn": "total size incl. n-gram shard",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "Unsloth 官方文档（Dynamic v3.1 说明）",
+        "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
       },
       {
         "id": "fn-gsq",
@@ -2251,7 +2107,10 @@
         "statusZh": "已核对（文本表）",
         "statusEn": "Verified (text table)",
         "noteZh": "total download incl. n-gram shard",
-        "noteEn": "total download incl. n-gram shard"
+        "noteEn": "total download incl. n-gram shard",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "该 GSQ-RCO 构建发布方自己的 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own Hugging Face model card with first-party measured table"
       },
       {
         "id": "panel-q27-gsq",
@@ -2269,7 +2128,10 @@
         "statusZh": "已核对（发布方文本表）",
         "statusEn": "Verified (publisher text table)",
         "noteZh": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
-        "noteEn": "UD rows follow the ISTA protocol; Unsloth disputes the AIME25/LCB conclusions (see caveats)."
+        "noteEn": "UD rows follow the ISTA protocol; Unsloth disputes the AIME25/LCB conclusions (see caveats).",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "ISTA-DASLab 官方 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
       },
       {
         "id": "panel-flash-gsq",
@@ -2287,7 +2149,10 @@
         "statusZh": "已核对（发布方文本表）",
         "statusEn": "Verified (publisher text table)",
         "noteZh": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
-        "noteEn": "IQ3_S has no zero-shot result; ZS/task means slightly above 100% are within one standard error and should be read as parity."
+        "noteEn": "IQ3_S has no zero-shot result; ZS/task means slightly above 100% are within one standard error and should be read as parity.",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "ISTA-DASLab 官方 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
       },
       {
         "id": "panel-qwen4-ud",
@@ -2305,7 +2170,10 @@
         "statusZh": "已核对（发布方文本表）",
         "statusEn": "Verified (publisher text table)",
         "noteZh": "Qwen4 官方未发布 AIME25/GPQA 等分项量化分，只有 4 项汇总；故不能与 ISTA 单项面板拼接。BFCL/视觉基线为 UD-Q8_K_XL 非 BF16。",
-        "noteEn": "Qwen4 publishes no per-task quantized scores for AIME25/GPQA, only the 4-task aggregate; it cannot be joined with ISTA's per-task panels. BFCL/vision baselines are UD-Q8_K_XL, not BF16."
+        "noteEn": "Qwen4 publishes no per-task quantized scores for AIME25/GPQA, only the 4-task aggregate; it cannot be joined with ISTA's per-task panels. BFCL/vision baselines are UD-Q8_K_XL, not BF16.",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "Unsloth 官方文档，发布方自测表",
+        "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
       },
       {
         "id": "panel-qwen4-official",
@@ -2323,7 +2191,10 @@
         "statusZh": "已核对（发布方文本表）",
         "statusEn": "Verified (publisher text table)",
         "noteZh": "这些是 BF16 原模型分数，不是量化版；AA-Briefcase 是 Elo 分（量纲不同，连线图中单独归一化）。",
-        "noteEn": "These are BF16 original-model scores, not quantized ones; AA-Briefcase is an Elo score (different scale, normalized separately in the profile chart)."
+        "noteEn": "These are BF16 original-model scores, not quantized ones; AA-Briefcase is an Elo score (different scale, normalized separately in the profile chart).",
+        "sourceKind": "model-official",
+        "sourceNoteZh": "Qwen 官方基准表，由 Unsloth 官方文档转引（原始表见其官方面板）",
+        "sourceNoteEn": "Qwen official benchmark table, reproduced by Unsloth’s official documentation (original table on their official panel)"
       },
       {
         "id": "panel-ink-quasar",
@@ -2341,7 +2212,10 @@
         "statusZh": "已核对（发布方文本表）",
         "statusEn": "Verified (publisher text table)",
         "noteZh": "参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。",
-        "noteEn": "Reference is Q8_0; IQ4_XS is within error of Q8_0 across the six tasks, but slightly lower on IFEval (91.7 vs 93.5)."
+        "noteEn": "Reference is Q8_0; IQ4_XS is within error of Q8_0 across the six tasks, but slightly lower on IFEval (91.7 vs 93.5).",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "QUASAR-QAT 官方 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
       },
       {
         "id": "panel-ink-lamq",
@@ -2359,7 +2233,10 @@
         "statusZh": "已核对（发布方文本表）",
         "statusEn": "Verified (publisher text table)",
         "noteZh": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
-        "noteEn": "Single-author self-test with only 200/164 items, so results are noisy. The HF card also claims 92.5% GSM8K under a different thinking-token cap; do not mix the two."
+        "noteEn": "Single-author self-test with only 200/164 items, so results are noisy. The HF card also claims 92.5% GSM8K under a different thinking-token cap; do not mix the two.",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "该量化构建发布方自己的 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
       },
       {
         "id": "panel-q27-klx",
@@ -2377,25 +2254,10 @@
         "statusZh": "已核对（发布方文本表）",
         "statusEn": "Verified (publisher text table)",
         "noteZh": "AIME 是 2025+2026 合并集，与 ISTA 的 AIME25 不同子集；与 Unsloth 的配对在 10–11 月 UD3.1 更新后，三档旧文件对比尚未重跑。",
-        "noteEn": "AIME is a combined 2025+2026 set, a different subset from ISTA's AIME25; the paired Unsloth comparison has not been rerun for the three older files after the UD3.1 update in Oct-Nov."
-      },
-      {
-        "id": "panel-q27-superalesha",
-        "model": "Qwen3.8-27B",
-        "publisher": "@superalesha",
-        "datasetZh": "同测试绝对分数矩阵",
-        "datasetEn": "Same-benchmark score matrix",
-        "metrics": "300-task pass rate, Agentic /720",
-        "count": 13,
-        "coverage": "11 variants x 2 tests",
-        "protocolZh": "300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。",
-        "protocolEn": "300 frozen-task pass rate (maximum thinking, paired with BF16) plus a separate 240-task agentic ladder (max 720, noise floor about 3 points).",
-        "source": "https://vramcalculator.com/qwen-3-8-27b-quantization",
-        "verifiedVia": "",
-        "statusZh": "已核对（发布方文本表）",
-        "statusEn": "Verified (publisher text table)",
-        "noteZh": "agentic 阶梯 BF16 未跑；通过率中三档空缺（未跑该集合）。p 值显示 4bit 以上与 BF16 差异无统计显著性。",
-        "noteEn": "No BF16 run for the agentic ladder; three tiers are missing from the pass-rate set (not run). p-values show no statistically significant difference from BF16 at 4-bit and above."
+        "noteEn": "AIME is a combined 2025+2026 set, a different subset from ISTA's AIME25; the paired Unsloth comparison has not been rerun for the three older files after the UD3.1 update in Oct-Nov.",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "KarLexAI 官方 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
       }
     ],
     "gaps": [
@@ -2476,6 +2338,19 @@
         "statusEn": "Structural gap",
         "alternativeZh": "",
         "alternativeEn": ""
+      },
+      {
+        "id": "gap-superalesha-source",
+        "model": "Qwen3.8-27B",
+        "itemZh": "@superalesha 面板的 11 档保真度与 6 档估算分",
+        "itemEn": "@superalesha panel: 11 fidelity tiers and 6 estimates",
+        "reasonZh": "唯一来源是 vramcalculator.com 聚合页（访问被 Cloudflare 拦截，无法核对原始发布方与采样口径）；Quesma 有一手实测博客，但分数只以图片发布且档位不一致，本站不从事图片反读。该面板 11 档已从台账与图表中整体剔除，不以聚合站数字充数。",
+        "reasonEn": "The only source was vramcalculator.com, a third-party aggregator (Cloudflare challenge; original publisher and protocol unverifiable). Quesma published a first-party test, but scores exist only as images with different tiers; we do not read numbers off images. All 11 tiers were removed from the ledger and charts.",
+        "source": "https://quesma.com/blog/qwen38-27b-quantizations-benchmarked/",
+        "statusZh": "来源不合格，已剔除",
+        "statusEn": "Source rejected, removed",
+        "alternativeZh": "待原始发布方在 Hugging Face 模型卡发布可核对的文本表后重新纳入",
+        "alternativeEn": "Re-admit only if the original publisher posts a citable text table on their Hugging Face model card"
       }
     ]
   },
@@ -3121,90 +2996,6 @@
         "panel": "q27-klx",
         "primary": false,
         "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄"
-      },
-      {
-        "model": "Qwen3.8-27B",
-        "q": "UD-IQ1_M",
-        "gb": 6.7,
-        "fidelity": 53.55,
-        "tests": 1,
-        "detail": {
-          "pass": 53.5
-        },
-        "provider": "superalesha（300任务+Agentic，个人评测）",
-        "panel": "q27-superalesha",
-        "primary": false,
-        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
-      },
-      {
-        "model": "Qwen3.8-27B",
-        "q": "UD-Q2_K_XL",
-        "gb": 9.8,
-        "fidelity": 98.88,
-        "tests": 1,
-        "detail": {
-          "pass": 98.9
-        },
-        "provider": "superalesha（300任务+Agentic，个人评测）",
-        "panel": "q27-superalesha",
-        "primary": false,
-        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
-      },
-      {
-        "model": "Qwen3.8-27B",
-        "q": "UD-Q3_K_XL",
-        "gb": 13.1,
-        "fidelity": 99.5,
-        "tests": 1,
-        "detail": {
-          "pass": 99.5
-        },
-        "provider": "superalesha（300任务+Agentic，个人评测）",
-        "panel": "q27-superalesha",
-        "primary": false,
-        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
-      },
-      {
-        "model": "Qwen3.8-27B",
-        "q": "UD-Q4_K_XL",
-        "gb": 17.6,
-        "fidelity": 99.13,
-        "tests": 1,
-        "detail": {
-          "pass": 99.1
-        },
-        "provider": "superalesha（300任务+Agentic，个人评测）",
-        "panel": "q27-superalesha",
-        "primary": false,
-        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
-      },
-      {
-        "model": "Qwen3.8-27B",
-        "q": "UD-Q6_K_M",
-        "gb": 23.1,
-        "fidelity": 100.62,
-        "tests": 1,
-        "detail": {
-          "pass": 100.6
-        },
-        "provider": "superalesha（300任务+Agentic，个人评测）",
-        "panel": "q27-superalesha",
-        "primary": false,
-        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
-      },
-      {
-        "model": "Qwen3.8-27B",
-        "q": "FP8",
-        "gb": 30.9,
-        "fidelity": 101.25,
-        "tests": 1,
-        "detail": {
-          "pass": 101.2
-        },
-        "provider": "superalesha（300任务+Agentic，个人评测）",
-        "panel": "q27-superalesha",
-        "primary": false,
-        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
       },
       {
         "model": "Qwen3.8-Flash-Next",
