@@ -1,0 +1,270 @@
+{
+  "schema": 2,
+  "verified": "2026-12-06",
+  "scope": "最新开放权重模型（Qwen4-35B-A3B / Inkling-2-Mini / Qwen3.8-Flash-Next / Qwen3.8-27B 系）的热门机构量化版，按『同一测试口径』汇编体积 × 任务得分。不实测、不重排、不把不同口径的分数相减。top-1 一致率 / KLD 只作线索，不作选型主指标。",
+  "readingNote": {
+    "zh": "横轴是量化后文件体积（GB），纵轴是发布方在该测试里的任务得分（0–100）。只有同一测试口径的点才能横比——本页按口径分面，面内可横比、面间只能看趋势。所有分数均为发布方自测，本站未独立复现。体积口径见每个面的说明：有的模型把 n-gram 查找表放 SSD，横轴用的是常驻主体或全文件大小。",
+    "en": "X is quantised file size (GB), Y is the publisher's task score (0–100) on one test. Only points under the same protocol are comparable—this page facets by protocol; compare within a facet, not across. All scores are publisher-reported and were not independently reproduced here. Size basis is stated per facet: some models keep an n-gram table on SSD, so X is either the resident backbone or the full download."
+  },
+  "benchmarkFamilies": [
+    {
+      "id": "reason3",
+      "nameZh": "推理三件套均分：AIME25 + GPQA-Diamond + LiveCodeBench v6",
+      "nameEn": "Reasoning trio mean: AIME25 + GPQA-Diamond + LiveCodeBench v6",
+      "protocolZh": "xhigh 推理档；AIME25 取 10 次运行均值，GPQA-D 与 LCB v6 各 3 次；三任务算术均值。",
+      "protocolEn": "xhigh reasoning; AIME25 mean of 10 runs, GPQA-D and LCB v6 mean of 3 each; mean of the three tasks.",
+      "usedByZh": "ISTA-DASLab（Inkling-2-Mini、Qwen3.8-Flash-Next 的 GSQ-RCO 全套）；Unsloth 在其 Dynamic 3.1 预览说明里用同一组三件套。",
+      "usedByEn": "ISTA-DASLab (all GSQ-RCO builds of Inkling-2-Mini and Qwen3.8-Flash-Next); Unsloth uses the same trio in its Dynamic 3.1 preview notes.",
+      "commonalityZh": "高：同一组三件套、同一推理档、同一任务均值算法，可直接横比（不同基座模型之间也同题同口径）。",
+      "commonalityEn": "High: same trio, same effort, same averaging—directly comparable, even across base models.",
+      "level": "high"
+    },
+    {
+      "id": "agentic",
+      "nameZh": "智能体得分：工具调用五均分 + 编码均分",
+      "nameEn": "Agentic scores: 5-tool calling mean + coding mean",
+      "protocolZh": "工具调用均分 = τ²-Bench、τ³-Bench、BFCL v3、BFCL v4、AppWorld 五项均值；编码均分取 SWE-bench Verified、Terminal-Bench 2.1、DeepSWE 等。PrismML 白皮书把多家量化版放进同一张表。",
+      "protocolEn": "Tool mean = mean of τ²-Bench, τ³-Bench, BFCL v3, BFCL v4 and AppWorld; coding mean from SWE-bench Verified, Terminal-Bench 2.1 and DeepSWE. PrismML's whitepaper places several vendors' quantisations in one table.",
+      "usedByZh": "PrismML（Ternary Bonsai 2.5）、ISTA-DASLab（GSQ-RCO）、Unsloth（UD-IQ2_XS）在 PrismML 白皮书统一口径下汇总；RadixArk 在 Qwen3.8-27B-NVFP4 上另测 Terminal-Bench 2.1。",
+      "usedByEn": "PrismML (Ternary Bonsai 2.5), ISTA-DASLab (GSQ-RCO) and Unsloth (UD-IQ2_XS), aggregated under PrismML's whitepaper protocol; RadixArk reports Terminal-Bench 2.1 separately on its NVFP4 build.",
+      "commonalityZh": "中：PrismML 那张表内可直接横比（这是唯一把多家量化机构放在同一口径的公开表）；表外的单点只能参考。",
+      "commonalityEn": "Medium: directly comparable inside PrismML's table (the only public table putting multiple quant vendors on one protocol); external single points are reference only.",
+      "level": "medium"
+    },
+    {
+      "id": "task4",
+      "nameZh": "四任务准确率：GSM8K + MATH-500 + CRUXEval-O + MMLU-Pro",
+      "nameEn": "Four-task accuracy: GSM8K + MATH-500 + CRUXEval-O + MMLU-Pro",
+      "protocolZh": "300 题、每题 4 样本、开启思考，四项平均准确率；与 BF16 的差值另列。",
+      "protocolEn": "300 items, 4 samples each, thinking enabled; mean accuracy of four tasks, with delta vs BF16 listed separately.",
+      "usedByZh": "Unsloth（Qwen4-35B-A3B Dynamic 3.1 GGUF 全档）。",
+      "usedByEn": "Unsloth (all Dynamic 3.1 GGUF tiers of Qwen4-35B-A3B).",
+      "commonalityZh": "机构内一致、跨机构少：档位之间可直接比，与上面两个面的分数不可换算。",
+      "commonalityEn": "Consistent within one vendor, rare across vendors: tiers are comparable, scores are not convertible with the other facets.",
+      "level": "low"
+    },
+    {
+      "id": "agreement",
+      "nameZh": "一致率族：top-1 agreement / mean KLD / PPL",
+      "nameEn": "Agreement family: top-1 agreement / mean KLD / PPL",
+      "protocolZh": "量化输出与 BF16 的下一个 token 一致比例、分布散度或困惑度比。测的是『像不像原模型』，不是『能不能把活干好』。",
+      "protocolEn": "How often a quant picks the BF16 model's next token, distribution divergence, or perplexity ratio. Measures fidelity to the base, not task competence.",
+      "usedByZh": "Unsloth、AtomicChat、huihui-ai 系（TelperionAI）、orcarouter 等几乎所有 GGUF 发布方都会给。",
+      "usedByEn": "Nearly every GGUF publisher reports some form of it: Unsloth, AtomicChat, huihui-ai derivatives (TelperionAI), orcarouter and others.",
+      "commonalityZh": "形式相似但不能当选型主指标：各家用不同校准语料、不同上下文、不同参考文件，数值不可横比；本站只列在『线索区』。",
+      "commonalityEn": "Similar in form but not a selection metric: different calibration corpora, contexts and references make values non-comparable; listed only in the leads section.",
+      "level": "excluded"
+    }
+  ],
+  "groups": [
+    {
+      "id": "reason3",
+      "modelZh": "推理三件套 · 跨模型同口径",
+      "modelEn": "Reasoning trio · cross-model, one protocol",
+      "orgZh": "ISTA-DASLab GSQ-RCO（Inkling-2-Mini 与 Qwen3.8-Flash-Next）",
+      "orgEn": "ISTA-DASLab GSQ-RCO (Inkling-2-Mini and Qwen3.8-Flash-Next)",
+      "family": "reason3",
+      "sourceType": "primary",
+      "source": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "source2": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "sourceLabel": "ISTA-DASLab GSQ-RCO model cards · evaluation guide",
+      "harnessZh": "xhigh；AIME25 10 次均值、GPQA-D 与 LCB v6 各 3 次均值。GSQ 负责低比特标量量化、RCO 在体积预算内按张量敏感度分配精度，产出标准 GGUF。两个基座都用同一指南测量，因此面内可横比。",
+      "harnessEn": "xhigh; AIME25 mean of 10 runs, GPQA-D and LCB v6 mean of 3. GSQ does low-bit scalar quantisation, RCO assigns per-tensor types under a size budget, output is standard GGUF. Both bases use the same evaluation guide, so points are comparable within this facet.",
+      "mainMetric": "score",
+      "xNoteZh": "横轴 = GGUF 全文件大小（GB）。Qwen3.8-Flash-Next 的 28.8 GB n-gram 表可 mmap 到 SSD；常驻显存（分片 1）另在明细表给出。",
+      "xNoteEn": "X = full GGUF size (GB). Qwen3.8-Flash-Next keeps its 28.8 GB n-gram table mmap'd on SSD; resident VRAM (shard 1) is listed in the table.",
+      "baseline": {
+        "noteZh": "基座得分：Inkling-2-Mini（NVFP4/MXFP8）88.61；Qwen3.8-Flash-Next（BF16）93.12。基座体积口径不同，不画成点。",
+        "noteEn": "Base scores: Inkling-2-Mini (NVFP4/MXFP8) 88.61; Qwen3.8-Flash-Next (BF16) 93.12. Base size basis differs, so they are not plotted."
+      },
+      "points": [
+        { "model": "Inkling-2-Mini", "org": "ISTA-DASLab", "quant": "GSQ-RCO IQ2_S", "gb": 8.98, "score": 83.52, "bpw": 2.75, "AIME25": 92.33, "GPQA-D": 84.34, "LCB v6": 73.90, "recovery": 94.3 },
+        { "model": "Inkling-2-Mini", "org": "ISTA-DASLab", "quant": "GSQ-RCO Q2_K_XL", "gb": 9.79, "score": 86.83, "bpw": 3.00, "AIME25": 97.00, "GPQA-D": 86.53, "LCB v6": 76.95, "recovery": 98.0 },
+        { "model": "Inkling-2-Mini", "org": "ISTA-DASLab", "quant": "GSQ-RCO IQ3_XXS", "gb": 10.61, "score": 86.59, "bpw": 3.25, "AIME25": 96.00, "GPQA-D": 85.86, "LCB v6": 77.90, "recovery": 97.7 },
+        { "model": "Inkling-2-Mini", "org": "ISTA-DASLab", "quant": "GSQ-RCO IQ3_S", "gb": 11.43, "score": 87.86, "bpw": 3.50, "AIME25": 98.33, "GPQA-D": 86.20, "LCB v6": 79.05, "recovery": 99.2 },
+        { "model": "Qwen3.8-Flash-Next", "org": "ISTA-DASLab", "quant": "GSQ-RCO Q2_0", "gb": 66.4, "score": 89.07, "bpw": 2.40, "AIME25": 96.67, "GPQA-D": 89.39, "LCB v6": 81.14, "recovery": 95.6 },
+        { "model": "Qwen3.8-Flash-Next", "org": "ISTA-DASLab", "quant": "GSQ-RCO IQ2_XS", "gb": 68.0, "score": 89.16, "bpw": 2.50, "AIME25": 96.67, "GPQA-D": 87.37, "LCB v6": 83.43, "recovery": 95.7 },
+        { "model": "Qwen3.8-Flash-Next", "org": "ISTA-DASLab", "quant": "GSQ-RCO IQ3_XXS", "gb": 75.8, "score": 92.57, "bpw": 3.00, "AIME25": 100.00, "GPQA-D": 91.41, "LCB v6": 86.29, "recovery": 99.4 },
+        { "model": "Qwen3.8-Flash-Next", "org": "ISTA-DASLab", "quant": "GSQ-RCO IQ3_S", "gb": 83.6, "score": 93.26, "bpw": 3.50, "AIME25": 100.00, "GPQA-D": 92.93, "LCB v6": 86.86, "recovery": 100.2 }
+      ]
+    },
+    {
+      "id": "agentic",
+      "modelZh": "Qwen3.8-27B · 跨机构智能体同口径",
+      "modelEn": "Qwen3.8-27B · cross-vendor agentic, one protocol",
+      "orgZh": "PrismML 白皮书汇总：PrismML / ISTA-DASLab / Unsloth",
+      "orgEn": "PrismML whitepaper aggregation: PrismML / ISTA-DASLab / Unsloth",
+      "family": "agentic",
+      "sourceType": "primary-aggregated",
+      "source": "https://github.com/PrismML-Eng/Bonsai-demo",
+      "source2": "https://prismml.com/news/prismml-launches-ternary-bonsai-2-5-27b",
+      "sourceLabel": "PrismML Bonsai 2.5 whitepaper · comparison table",
+      "harnessZh": "同一基座 Qwen3.8-27B，同一套工具调用五项（τ²/τ³-Bench、BFCL v3/v4、AppWorld）与编码任务。PrismML 把自家 Ternary Bonsai 2.5 与公开 GGUF 量化版放在同一张表，是本轮唯一真正跨机构同口径的对照。",
+      "harnessEn": "Same base Qwen3.8-27B, same five tool benchmarks (tau2/tau3-Bench, BFCL v3/v4, AppWorld) and coding tasks. PrismML put its Ternary Bonsai 2.5 next to public GGUF builds in one table—the only genuinely cross-vendor, same-protocol comparison found this round.",
+      "mainMetric": "score",
+      "xNoteZh": "横轴 = 模型文件体积（GB）。FP16 为 53.8 GB；三值权重 1.76 bit/weight。",
+      "xNoteEn": "X = model file size (GB). FP16 is 53.8 GB; ternary weights are 1.76 bit/weight.",
+      "baseline": {
+        "noteZh": "Qwen3.8-27B FP16：工具调用均分 77.7、编码均分 60.5；逐项 SWE-bench Verified 80.6、Terminal-Bench 2.1 70.8、DeepSWE 30.1、AppWorld 93.2。",
+        "noteEn": "Qwen3.8-27B FP16: tool mean 77.7, coding mean 60.5; per-task SWE-bench Verified 80.6, Terminal-Bench 2.1 70.8, DeepSWE 30.1, AppWorld 93.2."
+      },
+      "points": [
+        { "model": "Qwen3.8-27B", "org": "PrismML", "quant": "Ternary Bonsai 2.5", "gb": 5.93, "score": 77.2, "coding": 54.2, "bpw": 1.76, "SWE-bench V": 75.6, "Terminal-Bench 2.1": 60.1, "DeepSWE": 27.0, "AppWorld": 90.5 },
+        { "model": "Qwen3.8-27B", "org": "Unsloth", "quant": "UD-IQ2_XS", "gb": 7.6, "score": 75.3, "coding": 47.8 },
+        { "model": "Qwen3.8-27B", "org": "ISTA-DASLab", "quant": "GSQ-RCO IQ2_S", "gb": 9.3, "score": 74.1, "coding": 52.5 },
+        { "model": "Qwen3.8-27B", "org": "ISTA-DASLab", "quant": "GSQ-RCO IQ3_XXS", "gb": 10.1, "score": 75.3, "coding": 55.5 },
+        { "model": "Qwen3.8-27B", "org": "—", "quant": "FP16 参考", "gb": 53.8, "score": 77.7, "coding": 60.5 }
+      ]
+    },
+    {
+      "id": "task4",
+      "modelZh": "Qwen4-35B-A3B · Unsloth Dynamic 3.1 全档",
+      "modelEn": "Qwen4-35B-A3B · all Unsloth Dynamic 3.1 tiers",
+      "orgZh": "Unsloth",
+      "orgEn": "Unsloth",
+      "family": "task4",
+      "sourceType": "primary",
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": "Unsloth docs · Qwen4 GGUF quantization analysis",
+      "harnessZh": "300 题、每题 4 样本、开启思考，GSM8K / MATH-500 / CRUXEval-O / MMLU-Pro 四项平均准确率。BF16 为 95.3%。横轴用『engram 表放 SSD 后的主体权重』（GB），更贴近显存预算；下载总量见明细表。",
+      "harnessEn": "300 items, 4 samples each, thinking on; mean accuracy of GSM8K / MATH-500 / CRUXEval-O / MMLU-Pro, BF16 = 95.3%. X uses backbone weight with the engram table on disk (GB), closer to a VRAM budget; full download is in the table.",
+      "mainMetric": "score",
+      "xNoteZh": "横轴 = engram 表卸载到 SSD 后的主体权重（GB）。完整下载量含 11.5–21.8 GB 的 engram 表。",
+      "xNoteEn": "X = backbone weight with the engram table offloaded to SSD (GB). Full download adds an 11.5–21.8 GB engram table.",
+      "baseline": {
+        "noteZh": "BF16 四任务准确率 95.3%（全量下载 112.8–114 GB）。",
+        "noteEn": "BF16 four-task accuracy 95.3% (full download 112.8–114 GB)."
+      },
+      "points": [
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-IQ1_S", "gb": 9.8, "score": 89.6, "download": 21.3, "top1": 80.10, "kld": 0.3008 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-IQ1_M", "gb": 10.8, "score": 93.4, "download": 22.3, "top1": 81.99, "kld": 0.2458 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-IQ2_XXS", "gb": 11.9, "score": 93.6, "download": 23.4, "top1": 84.00, "kld": 0.1935 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-IQ2_XS", "gb": 13.0, "score": 93.8, "download": 24.5, "top1": 85.42, "kld": 0.1616 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-IQ2_S", "gb": 14.0, "score": 94.7, "download": 25.5, "top1": 86.80, "kld": 0.1312 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-IQ2_M", "gb": 15.1, "score": 94.3, "download": 26.6, "top1": 88.00, "kld": 0.1084 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q2_K_XL", "gb": 16.2, "score": 94.8, "download": 27.7, "top1": 88.98, "kld": 0.0928 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-IQ3_XXS", "gb": 17.2, "score": 94.8, "download": 28.7, "top1": 89.96, "kld": 0.0760 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-IQ3_S", "gb": 18.3, "score": 94.7, "download": 29.8, "top1": 90.66, "kld": 0.0664 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q3_K_XL", "gb": 19.4, "score": 94.0, "download": 30.9, "top1": 91.39, "kld": 0.0569 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-IQ4_XS", "gb": 20.5, "score": 95.2, "download": 32.0, "top1": 91.83, "kld": 0.0532 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-IQ4_NL", "gb": 21.6, "score": 95.0, "download": 33.1, "top1": 92.34, "kld": 0.0474 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q4_K_S", "gb": 22.7, "score": 94.5, "download": 34.2, "top1": 92.72, "kld": 0.0429 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q4_K_M", "gb": 23.7, "score": 94.4, "download": 35.2, "top1": 93.20, "kld": 0.0387 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q4_K_XL", "gb": 24.7, "score": 95.0, "download": 36.2, "top1": 93.20, "kld": 0.0375 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q5_K_S", "gb": 25.9, "score": 95.3, "download": 41.3, "top1": 93.78, "kld": 0.0319 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q5_K_M", "gb": 27.0, "score": 95.2, "download": 42.4, "top1": 94.00, "kld": 0.0292 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q5_K_XL", "gb": 27.8, "score": 95.0, "download": 43.2, "top1": 94.20, "kld": 0.0278 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q6_K", "gb": 29.2, "score": 95.3, "download": 50.9, "top1": 94.35, "kld": 0.0259 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q6_K_XL", "gb": 30.5, "score": 94.9, "download": 52.2, "top1": 94.52, "kld": 0.0247 },
+        { "model": "Qwen4-35B-A3B", "org": "Unsloth", "quant": "UD-Q8_K_XL", "gb": 40.5, "score": 94.8, "download": 62.3, "top1": 95.49, "kld": 0.0171 }
+      ]
+    }
+  ],
+  "supplementary": [
+    {
+      "id": "unsloth-qwen4-agreement",
+      "modelZh": "Qwen4-35B-A3B · Unsloth 一致率口径",
+      "modelEn": "Qwen4-35B-A3B · Unsloth agreement metrics",
+      "sourceType": "primary",
+      "sourceLabel": "Unsloth docs · Qwen4 top-1 / KLD",
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "whyNotInChartZh": "top-1 一致率与 KLD 测的是『像不像 BF16』，不是任务得分；同一份官方文档里 Accuracy 已作为主图数据，这里只留一致率作对照。",
+      "whyNotInChartEn": "top-1 agreement and KLD measure fidelity to BF16, not task competence; the same doc's Accuracy is already plotted, so agreement is kept here for reference only.",
+      "rows": [
+        { "label": "UD-IQ1_S", "gb": 9.8, "detail": "top-1 80.10% · KLD 0.3008" },
+        { "label": "UD-IQ2_XS", "gb": 13.0, "detail": "top-1 85.42% · KLD 0.1616" },
+        { "label": "UD-IQ4_XS", "gb": 20.5, "detail": "top-1 91.83% · KLD 0.0532" },
+        { "label": "UD-Q4_K_XL", "gb": 24.7, "detail": "top-1 93.20% · KLD 0.0375" },
+        { "label": "UD-Q8_K_XL", "gb": 40.5, "detail": "top-1 95.49% · KLD 0.0171" }
+      ]
+    },
+    {
+      "id": "atomic-chat-ad",
+      "modelZh": "Inkling-2-Mini · AtomicChat AD 一致率",
+      "modelEn": "Inkling-2-Mini · AtomicChat AD agreement",
+      "sourceType": "primary",
+      "sourceLabel": "AtomicChat/Inkling-2-Mini-GGUF model card",
+      "source": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
+      "whyNotInChartZh": "AtomicChat 给的是 top-1 与 KLD（30 语料中性文本、BF16 参考），没有任务得分；与 ISTA-DASLab 的三件套口径不同，不能进主图。",
+      "whyNotInChartEn": "AtomicChat reports top-1 and KLD on neutral text against its own BF16 reference, with no task scores; different protocol from the reasoning trio, so not plotted.",
+      "rows": [
+        { "label": "Q8_0", "gb": 27.74, "detail": "top-1 97.7% · KLD 0.0033" },
+        { "label": "AD-Q6_K", "gb": 23.79, "detail": "top-1 97.6% · KLD 0.0037" },
+        { "label": "AD-Q4_K", "gb": 16.53, "detail": "top-1 96.3% · KLD 0.0080" },
+        { "label": "AD-IQ3_S", "gb": 13.34, "detail": "top-1 94.2% · KLD 0.0205" },
+        { "label": "AD-IQ1_S", "gb": 6.88, "detail": "top-1 79.5% · KLD 0.278" }
+      ]
+    },
+    {
+      "id": "atomic-chat-iq2-task",
+      "modelZh": "Inkling-2-Mini · AtomicChat IQ2 任务得分（12-01 新增）",
+      "modelEn": "Inkling-2-Mini · AtomicChat IQ2 task scores (added 12-01)",
+      "sourceType": "primary",
+      "sourceLabel": "AtomicChat model card · Dec 1 update",
+      "source": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
+      "whyNotInChartZh": "有任务分（GPQA-D 64 题 + AIME25 30 题，答对数），但用 low 推理档、temperature 0，与三件套的 xhigh 口径不同；只作线索。",
+      "whyNotInChartEn": "Has task scores (64 GPQA-D + 30 AIME25 items, correct counts) but at low effort and temperature 0—different from the xhigh trio protocol; lead only.",
+      "rows": [
+        { "label": "AD-IQ2_XXS", "gb": 10.425, "detail": "GPQA 43/64 · AIME 21/30 · 总 64/94" },
+        { "label": "reasoning-core", "gb": 10.180, "detail": "GPQA 47/64 · AIME 19/30 · 总 66/94" },
+        { "label": "reasoning-outer-rebalance", "gb": 10.197, "detail": "GPQA 47/64 · AIME 18/30 · 总 65/94" },
+        { "label": "keep-down-tail", "gb": 10.180, "detail": "GPQA 43/64 · AIME 21/30 · 总 64/94" }
+      ]
+    },
+    {
+      "id": "radixark-nvfp4",
+      "modelZh": "Qwen3.8-27B · RadixArk NVFP4",
+      "modelEn": "Qwen3.8-27B · RadixArk NVFP4",
+      "sourceType": "primary-mirror",
+      "sourceLabel": "RadixArk Qwen3.8-27B-NVFP4 model card (via mirror)",
+      "source": "https://blog.gitcode.com/1a111ab8e09a688e2827a5b1ce93ebf9.html",
+      "whyNotInChartZh": "有权重任务分（GSM8K 97.27%、Terminal-Bench 2.1 73.81%），但只有单一 NVFP4 档、4×B300 TP4 SGLang 口径，没有多档体积-得分曲线，不能进面内横比。",
+      "whyNotInChartEn": "Has task scores (GSM8K 97.27%, Terminal-Bench 2.1 73.81%) but only one NVFP4 tier on 4xB300 TP4 SGLang—no multi-tier size/score curve, so not plotted.",
+      "rows": [
+        { "label": "NVFP4 W4A4", "gb": 21.9, "detail": "GSM8K 97.27%（1283/1319）· Terminal-Bench 2.1 73.81%（62/84）" }
+      ]
+    },
+    {
+      "id": "huihui-int4",
+      "modelZh": "Qwen3.8-27B · huihui-ai 系 INT4/NVFP4",
+      "modelEn": "Qwen3.8-27B · huihui-ai derivative INT4/NVFP4",
+      "sourceType": "primary",
+      "sourceLabel": "TelperionAI/Huihui-Qwen3.8-27B-abliterated-INT4-AWQ-GPTQ model card",
+      "source": "https://friendli.ai/models/TelperionAI/Huihui-Qwen3.8-27B-abliterated-INT4-AWQ-GPTQ",
+      "whyNotInChartZh": "给的是 top-1 一致率与分歧桶（confident/certain damage），作者明确写『单一评测语料、无下游任务基准』，不是任务分。",
+      "whyNotInChartEn": "Reports top-1 agreement and disagreement buckets; the card explicitly says 'single evaluation corpus, no downstream task benchmarks'—not task scores.",
+      "rows": [
+        { "label": "INT4 AWQ+GPTQ", "gb": 25.1, "detail": "top-1 96.45% · confident damage 0.88%" },
+        { "label": "NVFP4 AWQ+AutoRound", "gb": 24.7, "detail": "top-1 92.98% · confident damage 1.80%" },
+        { "label": "early build", "gb": 24.7, "detail": "top-1 91.79% · confident damage 3.54%" }
+      ]
+    },
+    {
+      "id": "orcarouter",
+      "modelZh": "GLM-5.3-Flash / Qwen3.8-27B · orcarouter",
+      "modelEn": "GLM-5.3-Flash / Qwen3.8-27B · orcarouter",
+      "sourceType": "primary-mirror",
+      "sourceLabel": "orcarouter GGUF model cards (via mirrors)",
+      "source": "https://m.toutiao.com/article/7680421700080501263",
+      "whyNotInChartZh": "GLM-5.3-Flash 只有 top-1 四档；Qwen3.8-27B-uncensored IQ4_XS 的 93.2% 是自建 59 题 harness，均与本页三个口径不同。",
+      "whyNotInChartEn": "GLM-5.3-Flash gives only four top-1 tiers; the Qwen3.8-27B-uncensored IQ4_XS 93.2% is a self-built 59-item harness—neither matches the three protocols here.",
+      "rows": [
+        { "label": "GLM-5.3-Flash Q6_K", "gb": 263, "detail": "top-1 94.3%" },
+        { "label": "GLM-5.3-Flash Q4_K_M", "gb": 193, "detail": "top-1 89.8%" },
+        { "label": "GLM-5.3-Flash Q3_K_M", "gb": 153, "detail": "top-1 85.6%" },
+        { "label": "GLM-5.3-Flash Q2_K", "gb": 117, "detail": "top-1 75.5%" }
+      ]
+    },
+    {
+      "id": "uncovered",
+      "modelZh": "0bserverx 等机构",
+      "modelEn": "0bserverx and other vendors",
+      "sourceType": "none",
+      "sourceLabel": "no public task-score table found",
+      "source": "",
+      "whyNotInChartZh": "本轮检索未找到 0bserverx 等机构为上述新模型发布的多档任务得分表；没有可核实数据就不编造，等有公开口径再补。",
+      "whyNotInChartEn": "No multi-tier task-score table was found for 0bserverx and similar vendors on these new models; nothing is invented—awaiting a public protocol.",
+      "rows": []
+    }
+  ]
+}
