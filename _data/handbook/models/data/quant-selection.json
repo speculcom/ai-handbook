@@ -1165,10 +1165,10 @@
       "group": "Inkling-2-Mini",
       "provider": "ShinMegamiBoson",
       "color": "#2f9e44",
-      "protocolZh": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。",
-      "protocolEn": "Same harness: GSM8K test[:200] and HumanEval (164 items), greedy, reasoning off. Compares LAMQ's own 5.4/8.9GB builds with three Unsloth UD tiers; baseline is the BF16 teacher at 18.89GB.",
-      "caveatZh": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
-      "caveatEn": "Single-author self-test with only 200/164 items, so results are noisy. The HF card also claims 92.5% GSM8K under a different thinking-token cap; do not mix the two.",
+      "protocolZh": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off（unmodified）。官方模型卡「Inkling-2-Mini family」表，取 unmodified 列，基线为自有 BF16 教师 18.89GB（94.0/89.6）。",
+      "protocolEn": "Same harness: GSM8K test[:200] and HumanEval (164 items), greedy, reasoning off (unmodified). From the official \"Inkling-2-Mini family\" table, unmodified column; baseline is the self BF16 teacher at 18.89GB (94.0/89.6).",
+      "caveatZh": "作者单人自测，样本仅 200/164 题，噪声大；同一模型卡另列 thinking 上限 960 的更高分（如 5.4GB 达 93.5%/85.4%），本表统一取 unmodified 列，不混用两种口径。",
+      "caveatEn": "Single-author self-test with only 200/164 items, so results are noisy. The same card lists higher scores with a 960 thinking-token cap (e.g. 5.4GB at 93.5%/85.4%); this table consistently uses the unmodified column and does not mix the two protocols.",
       "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
       "source2": "",
       "baselineLabelZh": "BF16 教师",
@@ -1182,7 +1182,7 @@
           "unit": "%",
           "unitEn": "%",
           "better": "high",
-          "base": 73.5
+          "base": 94
         },
         {
           "key": "he",
@@ -1191,7 +1191,7 @@
           "unit": "%",
           "unitEn": "%",
           "better": "high",
-          "base": 40.2
+          "base": 89.6
         }
       ],
       "rows": [
@@ -1203,68 +1203,80 @@
           "gb": 18.89,
           "bpw": 16,
           "scores": {
-            "gsm": 73.5,
-            "he": 40.2
+            "gsm": 94,
+            "he": 89.6
+          }
+        },
+        {
+          "nameZh": "LAMQ 3.9GB",
+          "nameEn": "LAMQ 3.9GB",
+          "tagZh": "LAMQ",
+          "tagEn": "LAMQ",
+          "gb": 3.85,
+          "bpw": 1.18,
+          "scores": {
+            "gsm": 86.5,
+            "he": 59.2
+          }
+        },
+        {
+          "nameZh": "LAMQ 4.7GB",
+          "nameEn": "LAMQ 4.7GB",
+          "tagZh": "LAMQ",
+          "tagEn": "LAMQ",
+          "gb": 4.72,
+          "bpw": 1.45,
+          "scores": {
+            "gsm": 90.5,
+            "he": 67.1
           }
         },
         {
           "nameZh": "LAMQ 5.4GB",
           "nameEn": "LAMQ 5.4GB",
-          "tagZh": "SQYFR",
-          "tagEn": "SQYFR",
+          "tagZh": "LAMQ",
+          "tagEn": "LAMQ",
           "gb": 5.38,
-          "bpw": 1.63,
+          "bpw": 1.65,
           "scores": {
-            "gsm": 67,
-            "he": 36.6
-          }
-        },
-        {
-          "nameZh": "UD-IQ1_S",
-          "nameEn": "UD-IQ1_S",
-          "tagZh": "Unsloth",
-          "tagEn": "Unsloth",
-          "gb": 7.76,
-          "bpw": 2,
-          "scores": {
-            "gsm": 63.5,
-            "he": 28
+            "gsm": 92.5,
+            "he": 76.8
           }
         },
         {
           "nameZh": "LAMQ 8.9GB",
           "nameEn": "LAMQ 8.9GB",
-          "tagZh": "SQYFR",
-          "tagEn": "SQYFR",
-          "gb": 8.87,
-          "bpw": 2.69,
+          "tagZh": "LAMQ",
+          "tagEn": "LAMQ",
+          "gb": 8.85,
+          "bpw": 2.72,
           "scores": {
-            "gsm": 74,
-            "he": 35.4
+            "gsm": 95,
+            "he": 84.8
           }
         },
         {
-          "nameZh": "UD-Q2_K_XL",
-          "nameEn": "UD-Q2_K_XL",
-          "tagZh": "Unsloth",
-          "tagEn": "Unsloth",
-          "gb": 9.14,
-          "bpw": 2,
+          "nameZh": "LAMQ 11.2GB",
+          "nameEn": "LAMQ 11.2GB",
+          "tagZh": "LAMQ",
+          "tagEn": "LAMQ",
+          "gb": 11.16,
+          "bpw": 3.43,
           "scores": {
-            "gsm": 66,
-            "he": 29.9
+            "gsm": 95,
+            "he": 88.4
           }
         },
         {
-          "nameZh": "UD-IQ3_XXS",
-          "nameEn": "UD-IQ3_XXS",
-          "tagZh": "Unsloth",
-          "tagEn": "Unsloth",
-          "gb": 11.66,
-          "bpw": 3,
+          "nameZh": "LAMQ 12.8GB",
+          "nameEn": "LAMQ 12.8GB",
+          "tagZh": "LAMQ",
+          "tagEn": "LAMQ",
+          "gb": 12.74,
+          "bpw": 3.92,
           "scores": {
-            "gsm": 74,
-            "he": 41.5
+            "gsm": 94.5,
+            "he": 90.9
           }
         }
       ]
@@ -1898,7 +1910,7 @@
     "meta": {
       "entries": 17,
       "gaps": 7,
-      "numeric": 425,
+      "numeric": 427,
       "collected": "2026-12-06"
     },
     "entries": [
@@ -2224,16 +2236,16 @@
         "datasetZh": "同测试绝对分数矩阵",
         "datasetEn": "Same-benchmark score matrix",
         "metrics": "GSM8K (200), HumanEval (164)",
-        "count": 12,
-        "coverage": "6 variants x 2 tests",
-        "protocolZh": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。",
-        "protocolEn": "Same harness: GSM8K test[:200] and HumanEval (164 items), greedy, reasoning off. Compares LAMQ's own 5.4/8.9GB builds with three Unsloth UD tiers; baseline is the BF16 teacher at 18.89GB.",
+        "count": 14,
+        "coverage": "7 variants x 2 tests",
+        "protocolZh": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off（unmodified）。官方模型卡「Inkling-2-Mini family」表，取 unmodified 列，基线为自有 BF16 教师 18.89GB（94.0/89.6）。",
+        "protocolEn": "Same harness: GSM8K test[:200] and HumanEval (164 items), greedy, reasoning off (unmodified). From the official \"Inkling-2-Mini family\" table, unmodified column; baseline is the self BF16 teacher at 18.89GB (94.0/89.6).",
         "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
         "verifiedVia": "",
         "statusZh": "已核对（发布方文本表）",
         "statusEn": "Verified (publisher text table)",
-        "noteZh": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
-        "noteEn": "Single-author self-test with only 200/164 items, so results are noisy. The HF card also claims 92.5% GSM8K under a different thinking-token cap; do not mix the two.",
+        "noteZh": "作者单人自测，样本仅 200/164 题，噪声大；同一模型卡另列 thinking 上限 960 的更高分（如 5.4GB 达 93.5%/85.4%），本表统一取 unmodified 列，不混用两种口径。",
+        "noteEn": "Single-author self-test with only 200/164 items, so results are noisy. The same card lists higher scores with a 960 thinking-token cap (e.g. 5.4GB at 93.5%/85.4%); this table consistently uses the unmodified column and does not mix the two protocols.",
         "sourceKind": "quant-official",
         "sourceNoteZh": "该量化构建发布方自己的 Hugging Face 模型卡",
         "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
@@ -3067,78 +3079,93 @@
       },
       {
         "model": "Inkling2 Mini",
-        "q": "LAMQ 5.4GB",
-        "gb": 5.38,
-        "fidelity": 91.1,
+        "q": "LAMQ 3.9GB",
+        "gb": 3.85,
+        "fidelity": 77.97,
         "tests": 2,
         "detail": {
-          "gsm": 91.2,
-          "he": 91
+          "gsm": 92.02,
+          "he": 66.07
         },
         "provider": "LookAtMyQuant（个人仓库）",
         "panel": "ink-lamq",
         "primary": true,
-        "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）"
+        "testNote": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）"
       },
       {
         "model": "Inkling2 Mini",
-        "q": "UD-IQ1_S",
-        "gb": 7.76,
-        "fidelity": 77.57,
+        "q": "LAMQ 4.7GB",
+        "gb": 4.72,
+        "fidelity": 84.91,
         "tests": 2,
         "detail": {
-          "gsm": 86.4,
-          "he": 69.7
+          "gsm": 96.28,
+          "he": 74.89
         },
         "provider": "LookAtMyQuant（个人仓库）",
         "panel": "ink-lamq",
         "primary": true,
-        "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）"
+        "testNote": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "LAMQ 5.4GB",
+        "gb": 5.38,
+        "fidelity": 91.84,
+        "tests": 2,
+        "detail": {
+          "gsm": 98.4,
+          "he": 85.71
+        },
+        "provider": "LookAtMyQuant（个人仓库）",
+        "panel": "ink-lamq",
+        "primary": true,
+        "testNote": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）"
       },
       {
         "model": "Inkling2 Mini",
         "q": "LAMQ 8.9GB",
-        "gb": 8.87,
-        "fidelity": 94.16,
+        "gb": 8.85,
+        "fidelity": 97.8,
         "tests": 2,
         "detail": {
-          "gsm": 100.7,
-          "he": 88.1
+          "gsm": 101.06,
+          "he": 94.64
         },
         "provider": "LookAtMyQuant（个人仓库）",
         "panel": "ink-lamq",
         "primary": true,
-        "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）"
+        "testNote": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）"
       },
       {
         "model": "Inkling2 Mini",
-        "q": "UD-Q2_K_XL",
-        "gb": 9.14,
-        "fidelity": 81.72,
+        "q": "LAMQ 11.2GB",
+        "gb": 11.16,
+        "fidelity": 99.86,
         "tests": 2,
         "detail": {
-          "gsm": 89.8,
-          "he": 74.4
+          "gsm": 101.06,
+          "he": 98.66
         },
         "provider": "LookAtMyQuant（个人仓库）",
         "panel": "ink-lamq",
         "primary": true,
-        "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）"
+        "testNote": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）"
       },
       {
         "model": "Inkling2 Mini",
-        "q": "UD-IQ3_XXS",
-        "gb": 11.66,
-        "fidelity": 101.95,
+        "q": "LAMQ 12.8GB",
+        "gb": 12.74,
+        "fidelity": 100.99,
         "tests": 2,
         "detail": {
-          "gsm": 100.7,
-          "he": 103.2
+          "gsm": 100.53,
+          "he": 101.45
         },
         "provider": "LookAtMyQuant（个人仓库）",
         "panel": "ink-lamq",
         "primary": true,
-        "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）"
+        "testNote": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）"
       },
       {
         "model": "Inkling2 Mini",
