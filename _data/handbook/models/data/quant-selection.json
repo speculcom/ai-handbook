@@ -1,0 +1,3160 @@
+{
+  "schema": 1,
+  "meta": {
+    "title": "本地量化模型选型工作台 · 二次加工真相源",
+    "date": "2026-12-06",
+    "upstream": {
+      "repo": "https://github.com/lifeidle/llm-quant-benchmarks",
+      "licenseCode": "MIT",
+      "licenseData": "CC BY 4.0",
+      "noteZh": "数据结构与台账方法整理自该仓库；所有分数逐条署名原始发布方，出处见来源台账。本站只做口径分层与呈现，不重新测量。",
+      "noteEn": "Data structure and the ledger method are adapted from that repository. Every score is attributed to its original publisher; see the source ledger. We re-layer and present the evidence, not re-measure it."
+    },
+    "principleZh": "一条曲线锁定一个发布方的单一协议。面板内可比绝对分，跨面板只比形状、拐点与相对基线的保持率，不比绝对高度。",
+    "principleEn": "One curve, one publisher protocol. Absolute scores compare only inside a panel; across panels compare shape, knees and retention vs the panel baseline — never absolute heights.",
+    "metricPriorityZh": "主看真实任务分；KLD / Top-1 / PPL 只作线索，不参与选型。",
+    "metricPriorityEn": "Real task scores lead; KLD / Top-1 / PPL are leads only and never drive selection."
+  },
+  "panels": [
+    {
+      "id": "q27-gsq",
+      "nameZh": "Qwen3.8-27B · ISTA GSQ-RCO",
+      "nameEn": "Qwen3.8-27B · ISTA GSQ-RCO",
+      "group": "Qwen3.8-27B",
+      "provider": "ISTA-DASLab",
+      "color": "#1c7ed6",
+      "protocolZh": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+      "protocolEn": "Publisher self-evaluation: three reasoning benchmarks AIME25 / GPQA-Diamond / LiveCodeBench v6, plus Wikitext2/C4/FineWeb-Edu PPL and a 5-task zero-shot mean. Baseline is same-card BF16 (53.8GB). The three UD rows are ISTA's same-protocol re-measurement for comparison.",
+      "caveatZh": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+      "caveatEn": "UD rows follow the ISTA protocol; Unsloth disputes the AIME25/LCB conclusions (see caveats).",
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "source2": "https://unsloth.ai/docs/models/qwen3.8.md",
+      "baselineLabelZh": "BF16",
+      "baselineLabelEn": "BF16",
+      "reference": false,
+      "tests": [
+        {
+          "key": "aime25",
+          "nameZh": "AIME25",
+          "nameEn": "AIME25",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 100
+        },
+        {
+          "key": "gpqa",
+          "nameZh": "GPQA-Diamond",
+          "nameEn": "GPQA-Diamond",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 89.9
+        },
+        {
+          "key": "lcb",
+          "nameZh": "LiveCodeBench v6",
+          "nameEn": "LiveCodeBench v6",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 85.71
+        },
+        {
+          "key": "zs",
+          "nameZh": "Zero-shot 5项均分",
+          "nameEn": "Zero-shot 5-test mean",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 74.34
+        },
+        {
+          "key": "wiki2",
+          "nameZh": "WikiText-2 PPL",
+          "nameEn": "WikiText-2 PPL",
+          "unit": "PPL↓",
+          "unitEn": "PPL (lower better)",
+          "better": "low",
+          "base": 7.05
+        },
+        {
+          "key": "c4",
+          "nameZh": "C4 PPL",
+          "nameEn": "C4 PPL",
+          "unit": "PPL↓",
+          "unitEn": "PPL (lower better)",
+          "better": "low",
+          "base": 11.45
+        },
+        {
+          "key": "fwe",
+          "nameZh": "FineWeb-Edu PPL",
+          "nameEn": "FineWeb-Edu PPL",
+          "unit": "PPL↓",
+          "unitEn": "PPL (lower better)",
+          "better": "low",
+          "base": 8.14
+        }
+      ],
+      "rows": [
+        {
+          "nameZh": "BF16 原模型",
+          "nameEn": "BF16 original",
+          "tagZh": "基线",
+          "tagEn": "Baseline",
+          "gb": 53.8,
+          "bpw": 16,
+          "scores": {
+            "aime25": 100,
+            "gpqa": 89.9,
+            "lcb": 85.71,
+            "zs": 74.34,
+            "wiki2": 7.05,
+            "c4": 11.45,
+            "fwe": 8.14
+          }
+        },
+        {
+          "nameZh": "GSQ IQ2_XS",
+          "nameEn": "GSQ IQ2_XS",
+          "tagZh": "ISTA",
+          "tagEn": "ISTA",
+          "gb": 8.4,
+          "bpw": 2.5,
+          "scores": {
+            "aime25": 96.67,
+            "gpqa": 84.85,
+            "lcb": 76.57,
+            "zs": 74.54,
+            "wiki2": 7.69,
+            "c4": 12.98,
+            "fwe": 9.19
+          }
+        },
+        {
+          "nameZh": "GSQ IQ2_S",
+          "nameEn": "GSQ IQ2_S",
+          "tagZh": "ISTA",
+          "tagEn": "ISTA",
+          "gb": 9.3,
+          "bpw": 2.75,
+          "scores": {
+            "aime25": 100,
+            "gpqa": 86.36,
+            "lcb": 82.29,
+            "zs": 75.7,
+            "wiki2": 7.39,
+            "c4": 12.4,
+            "fwe": 8.8
+          }
+        },
+        {
+          "nameZh": "GSQ IQ3_XXS",
+          "nameEn": "GSQ IQ3_XXS",
+          "tagZh": "ISTA",
+          "tagEn": "ISTA",
+          "gb": 10.1,
+          "bpw": 3,
+          "scores": {
+            "aime25": 100,
+            "gpqa": 88.89,
+            "lcb": 84.57,
+            "zs": 74.81,
+            "wiki2": 7.2,
+            "c4": 12.13,
+            "fwe": 8.59
+          }
+        },
+        {
+          "nameZh": "GSQ IQ3_S",
+          "nameEn": "GSQ IQ3_S",
+          "tagZh": "ISTA 推荐",
+          "tagEn": "ISTA recommended",
+          "gb": 11.8,
+          "bpw": 3.5,
+          "scores": {
+            "aime25": 100,
+            "gpqa": 89.39,
+            "lcb": 85.71,
+            "zs": 74.47,
+            "wiki2": 7.07,
+            "c4": 11.76,
+            "fwe": 8.34
+          }
+        },
+        {
+          "nameZh": "UD-IQ2_S",
+          "nameEn": "UD-IQ2_S",
+          "tagZh": "Unsloth@ISTA",
+          "tagEn": "Unsloth@ISTA",
+          "gb": 8.4,
+          "bpw": 2.49,
+          "scores": {
+            "aime25": 86.67,
+            "gpqa": 76.26,
+            "lcb": 72,
+            "zs": 73.8,
+            "wiki2": 8.02,
+            "c4": 12.78,
+            "fwe": 9.08
+          }
+        },
+        {
+          "nameZh": "UD-Q2_K_XL",
+          "nameEn": "UD-Q2_K_XL",
+          "tagZh": "Unsloth@ISTA",
+          "tagEn": "Unsloth@ISTA",
+          "gb": 9.8,
+          "bpw": 2.88,
+          "scores": {
+            "aime25": 100,
+            "gpqa": 86.87,
+            "lcb": 82.28,
+            "zs": 74.37,
+            "wiki2": 7.54,
+            "c4": 12.25,
+            "fwe": 8.69
+          }
+        },
+        {
+          "nameZh": "UD-IQ3_S",
+          "nameEn": "UD-IQ3_S",
+          "tagZh": "Unsloth@ISTA",
+          "tagEn": "Unsloth@ISTA",
+          "gb": 12,
+          "bpw": 3.52,
+          "scores": {
+            "aime25": 96.67,
+            "gpqa": 89.9,
+            "lcb": 84,
+            "zs": 75.49,
+            "wiki2": 7.16,
+            "c4": 11.75,
+            "fwe": 8.34
+          }
+        }
+      ]
+    },
+    {
+      "id": "flash-gsq",
+      "nameZh": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+      "nameEn": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+      "group": "Qwen3.8-Flash-Next",
+      "provider": "ISTA-DASLab",
+      "color": "#7048e8",
+      "protocolZh": "同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。",
+      "protocolEn": "Same as the 27B panel: AIME25 / GPQA-Diamond / LiveCodeBench v6 + 3-task mean + 5-task zero-shot mean. Baseline BF16 (354GB, including the n-gram shard). xhigh reasoning effort.",
+      "caveatZh": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
+      "caveatEn": "IQ3_S has no zero-shot result; ZS/task means slightly above 100% are within one standard error and should be read as parity.",
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "source2": "",
+      "baselineLabelZh": "BF16",
+      "baselineLabelEn": "BF16",
+      "reference": false,
+      "tests": [
+        {
+          "key": "aime25",
+          "nameZh": "AIME25",
+          "nameEn": "AIME25",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 100
+        },
+        {
+          "key": "gpqa",
+          "nameZh": "GPQA-Diamond",
+          "nameEn": "GPQA-Diamond",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 91.92
+        },
+        {
+          "key": "lcb",
+          "nameZh": "LiveCodeBench v6",
+          "nameEn": "LiveCodeBench v6",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 87.43
+        },
+        {
+          "key": "taskavg",
+          "nameZh": "三项任务均值",
+          "nameEn": "Three-task mean",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 93.12
+        },
+        {
+          "key": "zs",
+          "nameZh": "Zero-shot 5项均分",
+          "nameEn": "Zero-shot 5-test mean",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 76.94
+        }
+      ],
+      "rows": [
+        {
+          "nameZh": "BF16 原模型",
+          "nameEn": "BF16 original",
+          "tagZh": "基线",
+          "tagEn": "Baseline",
+          "gb": 354,
+          "bpw": 16,
+          "scores": {
+            "aime25": 100,
+            "gpqa": 91.92,
+            "lcb": 87.43,
+            "taskavg": 93.12,
+            "zs": 76.94
+          }
+        },
+        {
+          "nameZh": "GSQ Q2_0",
+          "nameEn": "GSQ Q2_0",
+          "tagZh": "吞吐优先",
+          "tagEn": "Throughput-first",
+          "gb": 66.4,
+          "bpw": 2.4,
+          "scores": {
+            "aime25": 96.67,
+            "gpqa": 89.39,
+            "lcb": 81.14,
+            "taskavg": 89.07,
+            "zs": 78
+          }
+        },
+        {
+          "nameZh": "GSQ IQ2_XS",
+          "nameEn": "GSQ IQ2_XS",
+          "tagZh": "ISTA",
+          "tagEn": "ISTA",
+          "gb": 68,
+          "bpw": 2.5,
+          "scores": {
+            "aime25": 96.67,
+            "gpqa": 87.37,
+            "lcb": 83.43,
+            "taskavg": 89.16,
+            "zs": 77.16
+          }
+        },
+        {
+          "nameZh": "GSQ IQ3_XXS",
+          "nameEn": "GSQ IQ3_XXS",
+          "tagZh": "ISTA",
+          "tagEn": "ISTA",
+          "gb": 75.8,
+          "bpw": 3,
+          "scores": {
+            "aime25": 100,
+            "gpqa": 91.41,
+            "lcb": 86.29,
+            "taskavg": 92.57,
+            "zs": 77.23
+          }
+        },
+        {
+          "nameZh": "GSQ IQ3_S",
+          "nameEn": "GSQ IQ3_S",
+          "tagZh": "ISTA 推荐",
+          "tagEn": "ISTA recommended",
+          "gb": 83.6,
+          "bpw": 3.5,
+          "scores": {
+            "aime25": 100,
+            "gpqa": 92.93,
+            "lcb": 86.86,
+            "taskavg": 93.26,
+            "zs": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen4-ud",
+      "nameZh": "Qwen4-35B-A3B · Unsloth UD v3.1",
+      "nameEn": "Qwen4-35B-A3B · Unsloth UD v3.1",
+      "group": "Qwen4-35B-A3B",
+      "provider": "Unsloth",
+      "color": "#e8590c",
+      "protocolZh": "三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。",
+      "protocolEn": "Three test families under one protocol (A100/B200, thinking on): (1) 4-Bench accuracy = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro aggregated over 300 questions x 4 samples, BF16=95.3; (2) BFCL v3 AST tool use, 200 questions x 2; (3) vision ChartQA/DocVQA/TextVQA, 100 questions each. The latter two use UD-Q8_K_XL as reference.",
+      "caveatZh": "Qwen4 官方未发布 AIME25/GPQA 等分项量化分，只有 4 项汇总；故不能与 ISTA 单项面板拼接。BFCL/视觉基线为 UD-Q8_K_XL 非 BF16。",
+      "caveatEn": "Qwen4 publishes no per-task quantized scores for AIME25/GPQA, only the 4-task aggregate; it cannot be joined with ISTA's per-task panels. BFCL/vision baselines are UD-Q8_K_XL, not BF16.",
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "source2": "",
+      "baselineLabelZh": "BF16 / UD-Q8_K_XL",
+      "baselineLabelEn": "BF16 / UD-Q8_K_XL",
+      "reference": false,
+      "tests": [
+        {
+          "key": "acc",
+          "nameZh": "4-Bench 准确率",
+          "nameEn": "4-Bench accuracy",
+          "unit": "%",
+          "unitEn": "%",
+          "better": "high",
+          "base": 95.3
+        },
+        {
+          "key": "bfcl",
+          "nameZh": "BFCL v3 工具调用",
+          "nameEn": "BFCL v3 tool use",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 0.87
+        },
+        {
+          "key": "vis",
+          "nameZh": "视觉3项总分",
+          "nameEn": "Vision 3-test total",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 0.873
+        },
+        {
+          "key": "top1",
+          "nameZh": "Top-1 一致率",
+          "nameEn": "Top-1 agreement",
+          "unit": "%",
+          "unitEn": "%",
+          "better": "high",
+          "base": 100
+        }
+      ],
+      "rows": [
+        {
+          "nameZh": "BF16 原模型",
+          "nameEn": "BF16 original",
+          "tagZh": "acc 基线",
+          "tagEn": "acc baseline",
+          "gb": 70.1,
+          "bpw": 16,
+          "scores": {
+            "acc": 95.3,
+            "bfcl": null,
+            "vis": null,
+            "top1": 100
+          }
+        },
+        {
+          "nameZh": "UD-IQ1_S",
+          "nameEn": "UD-IQ1_S",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 9.8,
+          "bpw": 2,
+          "scores": {
+            "acc": 89.6,
+            "bfcl": 0.818,
+            "vis": null,
+            "top1": 80.1
+          }
+        },
+        {
+          "nameZh": "UD-IQ1_M",
+          "nameEn": "UD-IQ1_M",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 10.8,
+          "bpw": 2,
+          "scores": {
+            "acc": 93.4,
+            "bfcl": 0.84,
+            "vis": null,
+            "top1": 81.99
+          }
+        },
+        {
+          "nameZh": "UD-IQ2_XXS",
+          "nameEn": "UD-IQ2_XXS",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 11.9,
+          "bpw": 2,
+          "scores": {
+            "acc": 93.6,
+            "bfcl": 0.86,
+            "vis": null,
+            "top1": 84
+          }
+        },
+        {
+          "nameZh": "UD-IQ2_XS",
+          "nameEn": "UD-IQ2_XS",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 13,
+          "bpw": 2,
+          "scores": {
+            "acc": 93.8,
+            "bfcl": 0.875,
+            "vis": null,
+            "top1": 85.42
+          }
+        },
+        {
+          "nameZh": "UD-IQ2_S",
+          "nameEn": "UD-IQ2_S",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 14,
+          "bpw": 2,
+          "scores": {
+            "acc": 94.7,
+            "bfcl": 0.873,
+            "vis": null,
+            "top1": 86.8
+          }
+        },
+        {
+          "nameZh": "UD-IQ2_M",
+          "nameEn": "UD-IQ2_M",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 15.1,
+          "bpw": 2,
+          "scores": {
+            "acc": 94.3,
+            "bfcl": 0.868,
+            "vis": null,
+            "top1": 88
+          }
+        },
+        {
+          "nameZh": "UD-Q2_K_XL",
+          "nameEn": "UD-Q2_K_XL",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 16.2,
+          "bpw": 2,
+          "scores": {
+            "acc": 94.8,
+            "bfcl": 0.873,
+            "vis": null,
+            "top1": 88.98
+          }
+        },
+        {
+          "nameZh": "UD-IQ3_XXS",
+          "nameEn": "UD-IQ3_XXS",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 17.2,
+          "bpw": 3,
+          "scores": {
+            "acc": 94.8,
+            "bfcl": 0.868,
+            "vis": null,
+            "top1": 89.96
+          }
+        },
+        {
+          "nameZh": "UD-IQ3_S",
+          "nameEn": "UD-IQ3_S",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 18.3,
+          "bpw": 3,
+          "scores": {
+            "acc": 94.7,
+            "bfcl": 0.863,
+            "vis": null,
+            "top1": 90.66
+          }
+        },
+        {
+          "nameZh": "UD-Q3_K_XL",
+          "nameEn": "UD-Q3_K_XL",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 19.4,
+          "bpw": 3,
+          "scores": {
+            "acc": 94,
+            "bfcl": 0.868,
+            "vis": null,
+            "top1": 91.39
+          }
+        },
+        {
+          "nameZh": "UD-IQ4_XS",
+          "nameEn": "UD-IQ4_XS",
+          "tagZh": "24GB 首选",
+          "tagEn": "24GB pick",
+          "gb": 20.5,
+          "bpw": 4,
+          "scores": {
+            "acc": 95.2,
+            "bfcl": 0.868,
+            "vis": null,
+            "top1": 91.83
+          }
+        },
+        {
+          "nameZh": "UD-IQ4_NL",
+          "nameEn": "UD-IQ4_NL",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 21.6,
+          "bpw": 4,
+          "scores": {
+            "acc": 95,
+            "bfcl": 0.885,
+            "vis": null,
+            "top1": 92.34
+          }
+        },
+        {
+          "nameZh": "UD-Q4_K_S",
+          "nameEn": "UD-Q4_K_S",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 22.7,
+          "bpw": 4,
+          "scores": {
+            "acc": 94.5,
+            "bfcl": null,
+            "vis": null,
+            "top1": 92.72
+          }
+        },
+        {
+          "nameZh": "UD-Q4_K_M",
+          "nameEn": "UD-Q4_K_M",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 23.7,
+          "bpw": 4,
+          "scores": {
+            "acc": 94.4,
+            "bfcl": null,
+            "vis": 0.88,
+            "top1": 93.2
+          }
+        },
+        {
+          "nameZh": "UD-Q4_K_XL",
+          "nameEn": "UD-Q4_K_XL",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 24.7,
+          "bpw": 4,
+          "scores": {
+            "acc": 95,
+            "bfcl": 0.863,
+            "vis": 0.88,
+            "top1": 93.2
+          }
+        },
+        {
+          "nameZh": "UD-Q5_K_S",
+          "nameEn": "UD-Q5_K_S",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 25.9,
+          "bpw": 5,
+          "scores": {
+            "acc": 95.3,
+            "bfcl": null,
+            "vis": 0.877,
+            "top1": 93.78
+          }
+        },
+        {
+          "nameZh": "UD-Q5_K_M",
+          "nameEn": "UD-Q5_K_M",
+          "tagZh": "视觉最高",
+          "tagEn": "Best vision",
+          "gb": 27,
+          "bpw": 5,
+          "scores": {
+            "acc": 95.2,
+            "bfcl": null,
+            "vis": 0.888,
+            "top1": 94
+          }
+        },
+        {
+          "nameZh": "UD-Q5_K_XL",
+          "nameEn": "UD-Q5_K_XL",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 27.8,
+          "bpw": 5,
+          "scores": {
+            "acc": 95,
+            "bfcl": null,
+            "vis": 0.868,
+            "top1": 94.2
+          }
+        },
+        {
+          "nameZh": "UD-Q6_K",
+          "nameEn": "UD-Q6_K",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 29.2,
+          "bpw": 6,
+          "scores": {
+            "acc": 95.3,
+            "bfcl": null,
+            "vis": 0.883,
+            "top1": 94.35
+          }
+        },
+        {
+          "nameZh": "UD-Q6_K_XL",
+          "nameEn": "UD-Q6_K_XL",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 30.5,
+          "bpw": 6,
+          "scores": {
+            "acc": 94.9,
+            "bfcl": null,
+            "vis": 0.874,
+            "top1": 94.52
+          }
+        },
+        {
+          "nameZh": "UD-Q8_K_XL",
+          "nameEn": "UD-Q8_K_XL",
+          "tagZh": "参考",
+          "tagEn": "Reference",
+          "gb": 40.5,
+          "bpw": 8,
+          "scores": {
+            "acc": 94.8,
+            "bfcl": 0.87,
+            "vis": 0.873,
+            "top1": 95.49
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen4-official",
+      "nameZh": "四大模型原权重 · Qwen 官方基准",
+      "nameEn": "Four models, original weights · Qwen official benchmarks",
+      "group": "原模型参照",
+      "provider": "Qwen 官方",
+      "color": "#0ca678",
+      "protocolZh": "四个模型的 BF16 原权重，同一套 agentic / 通用基准（Qwen 官方发布，Unsloth 整理）。这是「原模型参照」面板，回答「哪个模型在哪个测试上有优势」。",
+      "protocolEn": "BF16 original weights of four models with one shared agentic/general benchmark suite (published by Qwen, compiled by Unsloth). This is an 'original model reference' panel answering 'which model leads on which test'.",
+      "caveatZh": "这些是 BF16 原模型分数，不是量化版；AA-Briefcase 是 Elo 分（量纲不同，连线图中单独归一化）。",
+      "caveatEn": "These are BF16 original-model scores, not quantized ones; AA-Briefcase is an Elo score (different scale, normalized separately in the profile chart).",
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "source2": "",
+      "baselineLabelZh": "Qwen4-35B-A3B",
+      "baselineLabelEn": "Qwen4-35B-A3B",
+      "reference": true,
+      "tests": [
+        {
+          "key": "tb",
+          "nameZh": "Terminal Bench 4.1",
+          "nameEn": "Terminal Bench 4.1",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 21.2
+        },
+        {
+          "key": "ds",
+          "nameZh": "DeepSWE v1.1",
+          "nameEn": "DeepSWE v1.1",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 61.8
+        },
+        {
+          "key": "fc",
+          "nameZh": "FrontierCode 2.0",
+          "nameEn": "FrontierCode 2.0",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 16.1
+        },
+        {
+          "key": "nl",
+          "nameZh": "NL2Repo",
+          "nameEn": "NL2Repo",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 51.7
+        },
+        {
+          "key": "apex",
+          "nameZh": "APEX Agents 1.1",
+          "nameEn": "APEX Agents 1.1",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 59
+        },
+        {
+          "key": "work",
+          "nameZh": "Work360",
+          "nameEn": "Work360",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 42.9
+        },
+        {
+          "key": "brief",
+          "nameZh": "AA-Briefcase (Elo)",
+          "nameEn": "AA-Briefcase (Elo)",
+          "unit": "Elo",
+          "unitEn": "Elo",
+          "better": "high",
+          "base": 1486
+        },
+        {
+          "key": "auto",
+          "nameZh": "AutomationBench-AA",
+          "nameEn": "AutomationBench-AA",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 57.9
+        },
+        {
+          "key": "health",
+          "nameZh": "HealthBench Pro",
+          "nameEn": "HealthBench Pro",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 47.4
+        },
+        {
+          "key": "gpqa",
+          "nameZh": "GPQA",
+          "nameEn": "GPQA",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 86.9
+        },
+        {
+          "key": "chart",
+          "nameZh": "Chartography",
+          "nameEn": "Chartography",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 27.8
+        },
+        {
+          "key": "video",
+          "nameZh": "VideoIndex",
+          "nameEn": "VideoIndex",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 52.9
+        }
+      ],
+      "rows": [
+        {
+          "nameZh": "Qwen4-35B-A3B",
+          "nameEn": "Qwen4-35B-A3B",
+          "tagZh": "基线",
+          "tagEn": "Baseline",
+          "gb": null,
+          "bpw": 16,
+          "scores": {
+            "tb": 21.2,
+            "ds": 61.8,
+            "fc": 16.1,
+            "nl": 51.7,
+            "apex": 59,
+            "work": 42.9,
+            "brief": 1486,
+            "auto": 57.9,
+            "health": 47.4,
+            "gpqa": 86.9,
+            "chart": 27.8,
+            "video": 52.9
+          }
+        },
+        {
+          "nameZh": "Qwen3.8-Flash-Next",
+          "nameEn": "Qwen3.8-Flash-Next",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": null,
+          "bpw": 16,
+          "scores": {
+            "tb": 24.2,
+            "ds": 58.7,
+            "fc": 27.1,
+            "nl": 48.1,
+            "apex": 61,
+            "work": 43.7,
+            "brief": 1567,
+            "auto": 55.9,
+            "health": 34.8,
+            "gpqa": 91.7,
+            "chart": 24.6,
+            "video": 51.4
+          }
+        },
+        {
+          "nameZh": "Qwen3.8-27B",
+          "nameEn": "Qwen3.8-27B",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": null,
+          "bpw": 16,
+          "scores": {
+            "tb": 5.6,
+            "ds": 42.2,
+            "fc": 14.9,
+            "nl": 42.3,
+            "apex": 47.5,
+            "work": 37.1,
+            "brief": 1391,
+            "auto": 48.2,
+            "health": 29.8,
+            "gpqa": 89.2,
+            "chart": 27.8,
+            "video": 51.9
+          }
+        },
+        {
+          "nameZh": "Inkling2 Mini",
+          "nameEn": "Inkling2 Mini",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": null,
+          "bpw": 16,
+          "scores": {
+            "tb": 5.6,
+            "ds": 48.2,
+            "fc": 15.1,
+            "nl": 41.8,
+            "apex": 50.9,
+            "work": 30.4,
+            "brief": 1263,
+            "auto": 41.8,
+            "health": 45.7,
+            "gpqa": 86.9,
+            "chart": 22.1,
+            "video": 44
+          }
+        }
+      ]
+    },
+    {
+      "id": "ink-quasar",
+      "nameZh": "Inkling-2-Mini · QUASAR-QAT",
+      "nameEn": "Inkling-2-Mini · QUASAR-QAT",
+      "group": "Inkling-2-Mini",
+      "provider": "QUASAR-QAT",
+      "color": "#2f9e44",
+      "protocolZh": "6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。",
+      "protocolEn": "Six general benchmarks: GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond. Reference is Q8_0 (27.82GB), not BF16.",
+      "caveatZh": "参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。",
+      "caveatEn": "Reference is Q8_0; IQ4_XS is within error of Q8_0 across the six tasks, but slightly lower on IFEval (91.7 vs 93.5).",
+      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+      "source2": "",
+      "baselineLabelZh": "Q8_0",
+      "baselineLabelEn": "Q8_0",
+      "reference": false,
+      "tests": [
+        {
+          "key": "gsm",
+          "nameZh": "GSM8K",
+          "nameEn": "GSM8K",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 96.9
+        },
+        {
+          "key": "mmlu",
+          "nameZh": "MMLU-Pro",
+          "nameEn": "MMLU-Pro",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 82.4
+        },
+        {
+          "key": "ifeval",
+          "nameZh": "IFEval",
+          "nameEn": "IFEval",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 93.5
+        },
+        {
+          "key": "he",
+          "nameZh": "HumanEval+",
+          "nameEn": "HumanEval+",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 94.5
+        },
+        {
+          "key": "mbpp",
+          "nameZh": "MBPP+",
+          "nameEn": "MBPP+",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 81.7
+        },
+        {
+          "key": "gpqa",
+          "nameZh": "GPQA-Diamond",
+          "nameEn": "GPQA-Diamond",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 80.3
+        }
+      ],
+      "rows": [
+        {
+          "nameZh": "IQ3_XXS",
+          "nameEn": "IQ3_XXS",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 11.66,
+          "bpw": 3,
+          "scores": {
+            "gsm": 96.8,
+            "mmlu": 81.5,
+            "ifeval": 93,
+            "he": 91.5,
+            "mbpp": 82.5,
+            "gpqa": 79.3
+          }
+        },
+        {
+          "nameZh": "Q3_K_M",
+          "nameEn": "Q3_K_M",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 13.63,
+          "bpw": 3,
+          "scores": {
+            "gsm": 97,
+            "mmlu": 81.8,
+            "ifeval": 93.2,
+            "he": 93.3,
+            "mbpp": 81.7,
+            "gpqa": 79.7
+          }
+        },
+        {
+          "nameZh": "IQ4_XS",
+          "nameEn": "IQ4_XS",
+          "tagZh": "甜点",
+          "tagEn": "Sweet spot",
+          "gb": 15.68,
+          "bpw": 4,
+          "scores": {
+            "gsm": 97.3,
+            "mmlu": 82.8,
+            "ifeval": 91.7,
+            "he": 93.3,
+            "mbpp": 81.2,
+            "gpqa": 80.5
+          }
+        },
+        {
+          "nameZh": "Q4_K_M",
+          "nameEn": "Q4_K_M",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 16.61,
+          "scores": {
+            "gsm": 96.7,
+            "mmlu": 80.7,
+            "ifeval": 92.2,
+            "he": 95.7,
+            "mbpp": 81.5,
+            "gpqa": 80.8
+          }
+        },
+        {
+          "nameZh": "Q4_K_XL",
+          "nameEn": "Q4_K_XL",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 17.63,
+          "scores": {
+            "gsm": 97,
+            "mmlu": 82.3,
+            "ifeval": 91.3,
+            "he": 92.7,
+            "mbpp": 83.6,
+            "gpqa": 80.2
+          }
+        },
+        {
+          "nameZh": "Q5_K_M",
+          "nameEn": "Q5_K_M",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 19.37,
+          "scores": {
+            "gsm": 96.4,
+            "mmlu": 82,
+            "ifeval": 91.1,
+            "he": 93.9,
+            "mbpp": 81,
+            "gpqa": 80.7
+          }
+        },
+        {
+          "nameZh": "Q6_K",
+          "nameEn": "Q6_K",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 21.83,
+          "scores": {
+            "gsm": 96.5,
+            "mmlu": 82.1,
+            "ifeval": 91.7,
+            "he": 93.9,
+            "mbpp": 82.5,
+            "gpqa": 79.9
+          }
+        },
+        {
+          "nameZh": "Q8_0",
+          "nameEn": "Q8_0",
+          "tagZh": "参考",
+          "tagEn": "Reference",
+          "gb": 27.82,
+          "bpw": 8,
+          "scores": {
+            "gsm": 96.9,
+            "mmlu": 82.4,
+            "ifeval": 93.5,
+            "he": 94.5,
+            "mbpp": 81.7,
+            "gpqa": 80.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "ink-lamq",
+      "nameZh": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
+      "nameEn": "Inkling-2-Mini · LookAtMyQuant (personal repo)",
+      "group": "Inkling-2-Mini",
+      "provider": "ShinMegamiBoson",
+      "color": "#2f9e44",
+      "protocolZh": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。",
+      "protocolEn": "Same harness: GSM8K test[:200] and HumanEval (164 items), greedy, reasoning off. Compares LAMQ's own 5.4/8.9GB builds with three Unsloth UD tiers; baseline is the BF16 teacher at 18.89GB.",
+      "caveatZh": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
+      "caveatEn": "Single-author self-test with only 200/164 items, so results are noisy. The HF card also claims 92.5% GSM8K under a different thinking-token cap; do not mix the two.",
+      "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
+      "source2": "",
+      "baselineLabelZh": "BF16 教师",
+      "baselineLabelEn": "BF16 teacher",
+      "reference": false,
+      "tests": [
+        {
+          "key": "gsm",
+          "nameZh": "GSM8K (200)",
+          "nameEn": "GSM8K (200)",
+          "unit": "%",
+          "unitEn": "%",
+          "better": "high",
+          "base": 73.5
+        },
+        {
+          "key": "he",
+          "nameZh": "HumanEval (164)",
+          "nameEn": "HumanEval (164)",
+          "unit": "%",
+          "unitEn": "%",
+          "better": "high",
+          "base": 40.2
+        }
+      ],
+      "rows": [
+        {
+          "nameZh": "BF16 教师",
+          "nameEn": "BF16 teacher",
+          "tagZh": "基线",
+          "tagEn": "Baseline",
+          "gb": 18.89,
+          "bpw": 16,
+          "scores": {
+            "gsm": 73.5,
+            "he": 40.2
+          }
+        },
+        {
+          "nameZh": "LAMQ 5.4GB",
+          "nameEn": "LAMQ 5.4GB",
+          "tagZh": "SQYFR",
+          "tagEn": "SQYFR",
+          "gb": 5.38,
+          "bpw": 1.63,
+          "scores": {
+            "gsm": 67,
+            "he": 36.6
+          }
+        },
+        {
+          "nameZh": "UD-IQ1_S",
+          "nameEn": "UD-IQ1_S",
+          "tagZh": "Unsloth",
+          "tagEn": "Unsloth",
+          "gb": 7.76,
+          "bpw": 2,
+          "scores": {
+            "gsm": 63.5,
+            "he": 28
+          }
+        },
+        {
+          "nameZh": "LAMQ 8.9GB",
+          "nameEn": "LAMQ 8.9GB",
+          "tagZh": "SQYFR",
+          "tagEn": "SQYFR",
+          "gb": 8.87,
+          "bpw": 2.69,
+          "scores": {
+            "gsm": 74,
+            "he": 35.4
+          }
+        },
+        {
+          "nameZh": "UD-Q2_K_XL",
+          "nameEn": "UD-Q2_K_XL",
+          "tagZh": "Unsloth",
+          "tagEn": "Unsloth",
+          "gb": 9.14,
+          "bpw": 2,
+          "scores": {
+            "gsm": 66,
+            "he": 29.9
+          }
+        },
+        {
+          "nameZh": "UD-IQ3_XXS",
+          "nameEn": "UD-IQ3_XXS",
+          "tagZh": "Unsloth",
+          "tagEn": "Unsloth",
+          "gb": 11.66,
+          "bpw": 3,
+          "scores": {
+            "gsm": 74,
+            "he": 41.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "q27-klx",
+      "nameZh": "Qwen3.8-27B · KLX GGUF（个人仓库）",
+      "nameEn": "Qwen3.8-27B · KLX GGUF (personal repo)",
+      "group": "Qwen3.8-27B",
+      "provider": "KarLexAI",
+      "color": "#1c7ed6",
+      "protocolZh": "同一 harness：AIME 2025+2026 合并集 / IFEval / MATH-500，thinking on。KLX 五档 + BF16（约54GB）。同表附与 Unsloth/ISTA 同尺寸文件的配对差值（±1 SE）。",
+      "protocolEn": "Same harness: combined AIME 2025+2026 / IFEval / MATH-500, thinking on. Five KLX tiers + BF16 (~54GB). Paired differences against same-size Unsloth/ISTA files are included (+/-1 SE).",
+      "caveatZh": "AIME 是 2025+2026 合并集，与 ISTA 的 AIME25 不同子集；与 Unsloth 的配对在 10–11 月 UD3.1 更新后，三档旧文件对比尚未重跑。",
+      "caveatEn": "AIME is a combined 2025+2026 set, a different subset from ISTA's AIME25; the paired Unsloth comparison has not been rerun for the three older files after the UD3.1 update in Oct-Nov.",
+      "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
+      "source2": "",
+      "baselineLabelZh": "BF16",
+      "baselineLabelEn": "BF16",
+      "reference": false,
+      "tests": [
+        {
+          "key": "aime",
+          "nameZh": "AIME 25+26",
+          "nameEn": "AIME 25+26",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 96
+        },
+        {
+          "key": "ifeval",
+          "nameZh": "IFEval",
+          "nameEn": "IFEval",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 93.4
+        },
+        {
+          "key": "math",
+          "nameZh": "MATH-500",
+          "nameEn": "MATH-500",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 99.2
+        }
+      ],
+      "rows": [
+        {
+          "nameZh": "BF16 原模型",
+          "nameEn": "BF16 original",
+          "tagZh": "基线",
+          "tagEn": "Baseline",
+          "gb": 54,
+          "bpw": 16,
+          "scores": {
+            "aime": 96,
+            "ifeval": 93.4,
+            "math": 99.2
+          }
+        },
+        {
+          "nameZh": "KLX IQ1_S",
+          "nameEn": "KLX IQ1_S",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 6.19,
+          "bpw": 1,
+          "scores": {
+            "aime": 53.8,
+            "ifeval": 50.5,
+            "math": 87.8
+          }
+        },
+        {
+          "nameZh": "KLX IQ2_XXS",
+          "nameEn": "KLX IQ2_XXS",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 7.21,
+          "bpw": 2,
+          "scores": {
+            "aime": 82.7,
+            "ifeval": 88.5,
+            "math": 98.4
+          }
+        },
+        {
+          "nameZh": "KLX IQ2_XS",
+          "nameEn": "KLX IQ2_XS",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 8,
+          "bpw": 2,
+          "scores": {
+            "aime": 89.4,
+            "ifeval": 93.5,
+            "math": 97.8
+          }
+        },
+        {
+          "nameZh": "KLX IQ3_XXS",
+          "nameEn": "KLX IQ3_XXS",
+          "tagZh": "近满血",
+          "tagEn": "Near-full",
+          "gb": 10.93,
+          "bpw": 3,
+          "scores": {
+            "aime": 94.2,
+            "ifeval": 94.3,
+            "math": 99
+          }
+        },
+        {
+          "nameZh": "KLX IQ4_XS",
+          "nameEn": "KLX IQ4_XS",
+          "tagZh": "最接近",
+          "tagEn": "Closest",
+          "gb": 14.25,
+          "bpw": 4,
+          "scores": {
+            "aime": 95.2,
+            "ifeval": 94.3,
+            "math": 98.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "q27-superalesha",
+      "nameZh": "Qwen3.8-27B · 300任务 + Agentic 阶梯（个人评测）",
+      "nameEn": "Qwen3.8-27B · 300-task + Agentic ladder (community)",
+      "group": "Qwen3.8-27B",
+      "provider": "@superalesha",
+      "color": "#1c7ed6",
+      "protocolZh": "300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。",
+      "protocolEn": "300 frozen-task pass rate (maximum thinking, paired with BF16) plus a separate 240-task agentic ladder (max 720, noise floor about 3 points).",
+      "caveatZh": "agentic 阶梯 BF16 未跑；通过率中三档空缺（未跑该集合）。p 值显示 4bit 以上与 BF16 差异无统计显著性。",
+      "caveatEn": "No BF16 run for the agentic ladder; three tiers are missing from the pass-rate set (not run). p-values show no statistically significant difference from BF16 at 4-bit and above.",
+      "source": "https://vramcalculator.com/qwen-3-8-27b-quantization",
+      "source2": "",
+      "baselineLabelZh": "BF16 / 阶梯最高档",
+      "baselineLabelEn": "BF16 / top ladder tier",
+      "reference": false,
+      "tests": [
+        {
+          "key": "pass",
+          "nameZh": "300任务通过率",
+          "nameEn": "300-task pass rate",
+          "unit": "%",
+          "unitEn": "%",
+          "better": "high",
+          "base": 80.3
+        },
+        {
+          "key": "agent",
+          "nameZh": "Agentic /720",
+          "nameEn": "Agentic /720",
+          "unit": "分",
+          "unitEn": "pts",
+          "better": "high",
+          "base": 660
+        }
+      ],
+      "rows": [
+        {
+          "nameZh": "BF16 原模型",
+          "nameEn": "BF16 original",
+          "tagZh": "基线",
+          "tagEn": "Baseline",
+          "gb": 54.7,
+          "bpw": 16,
+          "scores": {
+            "pass": 80.3,
+            "agent": null
+          }
+        },
+        {
+          "nameZh": "FP8",
+          "nameEn": "FP8",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 30.9,
+          "bpw": 8,
+          "scores": {
+            "pass": 81.3,
+            "agent": 647
+          }
+        },
+        {
+          "nameZh": "UD-Q6_K_M",
+          "nameEn": "UD-Q6_K_M",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 23.1,
+          "bpw": 6,
+          "scores": {
+            "pass": 80.8,
+            "agent": null
+          }
+        },
+        {
+          "nameZh": "UD-Q4_K_XL",
+          "nameEn": "UD-Q4_K_XL",
+          "tagZh": "阶梯最高",
+          "tagEn": "Ladder top",
+          "gb": 17.6,
+          "bpw": 4,
+          "scores": {
+            "pass": 79.6,
+            "agent": 660
+          }
+        },
+        {
+          "nameZh": "UD-Q4_K_M",
+          "nameEn": "UD-Q4_K_M",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 16.5,
+          "bpw": 4,
+          "scores": {
+            "pass": null,
+            "agent": 652
+          }
+        },
+        {
+          "nameZh": "UD-IQ4_XS",
+          "nameEn": "UD-IQ4_XS",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 14.3,
+          "bpw": 4,
+          "scores": {
+            "pass": null,
+            "agent": 650
+          }
+        },
+        {
+          "nameZh": "UD-Q3_K_XL",
+          "nameEn": "UD-Q3_K_XL",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 13.1,
+          "bpw": 3,
+          "scores": {
+            "pass": 79.9,
+            "agent": 643
+          }
+        },
+        {
+          "nameZh": "UD-Q2_K_XL",
+          "nameEn": "UD-Q2_K_XL",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 9.8,
+          "bpw": 2,
+          "scores": {
+            "pass": 79.4,
+            "agent": 629
+          }
+        },
+        {
+          "nameZh": "UD-IQ2_S",
+          "nameEn": "UD-IQ2_S",
+          "tagZh": "",
+          "tagEn": "",
+          "gb": 8.4,
+          "bpw": 2,
+          "scores": {
+            "pass": null,
+            "agent": null
+          }
+        },
+        {
+          "nameZh": "UD-IQ2_XXS",
+          "nameEn": "UD-IQ2_XXS",
+          "tagZh": "avoid",
+          "tagEn": "avoid",
+          "gb": 7.3,
+          "bpw": 2,
+          "scores": {
+            "pass": null,
+            "agent": null
+          }
+        },
+        {
+          "nameZh": "UD-IQ1_M",
+          "nameEn": "UD-IQ1_M",
+          "tagZh": "非压缩模型",
+          "tagEn": "Not compressed",
+          "gb": 6.7,
+          "bpw": 1,
+          "scores": {
+            "pass": 43,
+            "agent": null
+          }
+        }
+      ]
+    }
+  ],
+  "commonality": {
+    "tests": [
+      {
+        "id": "wikitext2_ppl",
+        "nameZh": "WikiText-2 PPL",
+        "nameEn": "WikiText-2 perplexity",
+        "cat": "fidelity",
+        "descZh": "在 WikiText-2 语料上的困惑度，衡量 next-token 分布是否被量化破坏",
+        "descEn": "WikiText-2 perplexity"
+      },
+      {
+        "id": "kld",
+        "nameZh": "KL 散度",
+        "nameEn": "KL divergence vs base distribution",
+        "cat": "fidelity",
+        "descZh": "量化模型相对原模型的输出分布偏移；公认最能抓「对翻错」的指标",
+        "descEn": "KL divergence vs base distribution"
+      },
+      {
+        "id": "top1",
+        "nameZh": "Top-1 一致率",
+        "nameEn": "Next-token argmax agreement",
+        "cat": "fidelity",
+        "descZh": "量化模型与原模型 argmax 预测相同的比例",
+        "descEn": "Next-token argmax agreement"
+      },
+      {
+        "id": "other_ppl",
+        "nameZh": "其他语料 PPL",
+        "nameEn": "Perplexity on other corpora (C4 / FineWeb-Edu)",
+        "cat": "fidelity",
+        "descZh": "C4 / FineWeb-Edu / tiny_shakespeare 等语料的困惑度",
+        "descEn": "Perplexity on other corpora (C4 / FineWeb-Edu)"
+      },
+      {
+        "id": "divergence",
+        "nameZh": "轨迹级 Divergence",
+        "nameEn": "Multi-token greedy trajectory divergence",
+        "cat": "fidelity",
+        "descZh": "多 token 贪心解码轨迹对比（如 Unsloth Divergence-300@32）",
+        "descEn": "Multi-token greedy trajectory divergence"
+      },
+      {
+        "id": "mmlu",
+        "nameZh": "MMLU 系列",
+        "nameEn": "MMLU / MMLU-Pro accuracy",
+        "cat": "capability",
+        "descZh": "MMLU / MMLU-Pro / MMLU-Redux / CMMLU 等多学科知识",
+        "descEn": "MMLU / MMLU-Pro accuracy"
+      },
+      {
+        "id": "gsm8k",
+        "nameZh": "GSM8K",
+        "nameEn": "GSM8K math word problems",
+        "cat": "capability",
+        "descZh": "小学数学应用题推理",
+        "descEn": "GSM8K math word problems"
+      },
+      {
+        "id": "aime",
+        "nameZh": "AIME",
+        "nameEn": "AIME competition math",
+        "cat": "capability",
+        "descZh": "AIME25 / AIME26 竞赛数学",
+        "descEn": "AIME competition math"
+      },
+      {
+        "id": "gpqa",
+        "nameZh": "GPQA-Diamond",
+        "nameEn": "GPQA / GPQA-Diamond science QA",
+        "cat": "capability",
+        "descZh": "研究生级科学问答",
+        "descEn": "GPQA / GPQA-Diamond science QA"
+      },
+      {
+        "id": "humaneval",
+        "nameZh": "HumanEval",
+        "nameEn": "HumanEval code generation",
+        "cat": "capability",
+        "descZh": "HumanEval / HumanEval+ 代码生成 pass@1",
+        "descEn": "HumanEval code generation"
+      },
+      {
+        "id": "lcb",
+        "nameZh": "LiveCodeBench",
+        "nameEn": "LiveCodeBench code generation",
+        "cat": "capability",
+        "descZh": "在线代码竞赛题",
+        "descEn": "LiveCodeBench code generation"
+      },
+      {
+        "id": "swebench",
+        "nameZh": "SWE-bench",
+        "nameEn": "SWE-bench software engineering",
+        "cat": "capability",
+        "descZh": "SWE-bench Verified / mini / Pro 软件工程",
+        "descEn": "SWE-bench software engineering"
+      },
+      {
+        "id": "tbench",
+        "nameZh": "Terminal-Bench",
+        "nameEn": "Terminal-Bench agentic terminal tasks",
+        "cat": "capability",
+        "descZh": "终端智能体任务 2.1 / 4.1",
+        "descEn": "Terminal-Bench agentic terminal tasks"
+      },
+      {
+        "id": "ifeval",
+        "nameZh": "IFEval",
+        "nameEn": "IFEval instruction following",
+        "cat": "capability",
+        "descZh": "指令遵循",
+        "descEn": "IFEval instruction following"
+      },
+      {
+        "id": "bfcl",
+        "nameZh": "BFCL 工具调用",
+        "nameEn": "BFCL function / tool calling",
+        "cat": "capability",
+        "descZh": "Berkeley Function Calling Leaderboard 函数调用",
+        "descEn": "BFCL function / tool calling"
+      },
+      {
+        "id": "commonsense",
+        "nameZh": "常识推理",
+        "nameEn": "Commonsense reasoning suites",
+        "cat": "capability",
+        "descZh": "ARC / HellaSwag / PIQA / WinoGrande 等 zero-shot",
+        "descEn": "Commonsense reasoning suites"
+      },
+      {
+        "id": "ruler",
+        "nameZh": "RULER 长上下文",
+        "nameEn": "RULER long-context retrieval",
+        "cat": "capability",
+        "descZh": "长上下文 needle / 检索能力",
+        "descEn": "RULER long-context retrieval"
+      },
+      {
+        "id": "vision",
+        "nameZh": "视觉基准",
+        "nameEn": "Vision-language benchmarks",
+        "cat": "capability",
+        "descZh": "多模态 / 视觉理解",
+        "descEn": "Vision-language benchmarks"
+      },
+      {
+        "id": "heldout",
+        "nameZh": "自定义 held-out",
+        "nameEn": "Held-out or custom internal sets",
+        "cat": "custom",
+        "descZh": "各家自建的拒答 / 安全 / 同语言 / 对话等留出集",
+        "descEn": "Held-out or custom internal sets"
+      }
+    ],
+    "orgs": [
+      {
+        "id": "unsloth",
+        "name": "Unsloth",
+        "camp": "GGUF",
+        "method": "Dynamic V3.1",
+        "baseline": "BF16（另对比 Q8_0 / Google QAT / 标准 imatrix）",
+        "protocolZh": "黄金标准是 KLD（对 BF16，故意用标准 wikitext 而非自家校准集以避开过拟合）；5-shot MMLU 用自建框架（先复现官方分到 0.1 分内）；Dynamic 3.0 起加 Divergence-300@32。官方承认 top-1 单 token 不能反映推理。",
+        "protocolEn": "黄金标准是 KLD（对 BF16，故意用标准 wikitext 而非自家校准集以避开过拟合）；5-shot MMLU 用自建框架（先复现官方分到 0.1 分内）；Dynamic 3.0 起加 Divergence-300@32。官方承认 top-1 单 token 不能反映推理。",
+        "tests": {
+          "wikitext2_ppl": 1,
+          "kld": 2,
+          "top1": 2,
+          "mmlu": 2,
+          "divergence": 2,
+          "bfcl": 1,
+          "ruler": 1,
+          "vision": 1
+        },
+        "noteZh": "评测最系统的一家；量化档最全（Qwen4 21 档）。",
+        "noteEn": "Most systematic evaluation; widest tier coverage (21 tiers for Qwen4).",
+        "sources": [
+          "https://unsloth.ai/blog/dynamic-v2",
+          "https://unsloth.ai/docs/zh/ji-chu/dynamic-3.0-ggufs",
+          "https://www.unsloth.ai/docs/zh/mo-xing/qwen3.5/gguf-benchmarks"
+        ]
+      },
+      {
+        "id": "atomicchat",
+        "name": "AtomicChat",
+        "camp": "GGUF",
+        "method": "Atomic Dynamic (AD)",
+        "baseline": "BF16 原权重（禁版模型对「abliterated 自身」）",
+        "protocolZh": "每文件单独测，公开 metrics repo 原始日志；KLD/top-1 用中立 held-out 文本；同 llama.cpp build、greedy、thinking budget 3072；MMLU 500 题配 McNemar 检验；另测 XSTest 过度拒答、JailbreakBench、同语言作答、MTP 草稿接受率。校准用模型自身 chat template 渲染的语料。",
+        "protocolEn": "每文件单独测，公开 metrics repo 原始日志；KLD/top-1 用中立 held-out 文本；同 llama.cpp build、greedy、thinking budget 3072；MMLU 500 题配 McNemar 检验；另测 XSTest 过度拒答、JailbreakBench、同语言作答、MTP 草稿接受率。校准用模型自身 chat template 渲染的语料。",
+        "tests": {
+          "kld": 2,
+          "top1": 2,
+          "mmlu": 2,
+          "bfcl": 1,
+          "heldout": 2
+        },
+        "noteZh": "最透明：逐文件 + 原始日志 + 与别家同名文件同台对比。",
+        "noteEn": "Most transparent: per-file tables, raw logs, side-by-side comparison of identically named files.",
+        "sources": [
+          "https://huggingface.co/AtomicChat/Qwen3.8-27B-Uncensored-GGUF",
+          "https://huggingface.co/AtomicChat/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
+          "https://huggingface.co/datasets/AtomicChat/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF-metrics"
+        ]
+      },
+      {
+        "id": "prism",
+        "name": "prism-ml",
+        "camp": "GGUF / 三值",
+        "method": "Ternary Bonsai 1.58-bit",
+        "baseline": "FP16",
+        "protocolZh": "保真度用 llama-perplexity --kl-divergence（wikitext-2, 20 chunks, ctx 512）对 FP16，报 mean KL / top-1 / PPL ratio；能力用 EvalScope v1.4.2 + vLLM 0.15.1 on H100 跑 14–20 项取平均；另自定义 Intelligence Density = -ln(1-score/100)/size_GB。",
+        "protocolEn": "保真度用 llama-perplexity --kl-divergence（wikitext-2, 20 chunks, ctx 512）对 FP16，报 mean KL / top-1 / PPL ratio；能力用 EvalScope v1.4.2 + vLLM 0.15.1 on H100 跑 14–20 项取平均；另自定义 Intelligence Density = -ln(1-score/100)/size_GB。",
+        "tests": {
+          "wikitext2_ppl": 1,
+          "kld": 1,
+          "top1": 1,
+          "mmlu": 2,
+          "gsm8k": 2,
+          "humaneval": 2,
+          "bfcl": 2,
+          "aime": 2,
+          "lcb": 2,
+          "ifeval": 2,
+          "swebench": 1,
+          "tbench": 1
+        },
+        "noteZh": "下游覆盖面最广（14–20 项），但基线是 FP16 且三值近乎无损。",
+        "noteEn": "Broadest downstream coverage (14–20 tests), but baseline is FP16 and ternary is near-lossless.",
+        "sources": [
+          "https://huggingface.co/Hagwell/Ternary-Bonsai-1.7B-gguf",
+          "https://prismml.com"
+        ]
+      },
+      {
+        "id": "huihui",
+        "name": "huihui-ai",
+        "camp": "GGUF/AWQ/GPTQ",
+        "method": "abliterated + 标准量化",
+        "baseline": "base FP8 / abliterated 自身",
+        "protocolZh": "WikiText-2 PPL 6.96 仅作 fluency sanity check；能力保留用 paired 表：MMLU 300、MMLU-Pro 250、GSM8K 150、CMMLU 500 题对 base FP8。样本数小且零散，未形成固定协议；部分质量数据由第三方（Groxaxo / TelperionAI）补测。",
+        "protocolEn": "WikiText-2 PPL 6.96 仅作 fluency sanity check；能力保留用 paired 表：MMLU 300、MMLU-Pro 250、GSM8K 150、CMMLU 500 题对 base FP8。样本数小且零散，未形成固定协议；部分质量数据由第三方（Groxaxo / TelperionAI）补测。",
+        "tests": {
+          "wikitext2_ppl": 2,
+          "mmlu": 2,
+          "gsm8k": 2
+        },
+        "noteZh": "重点是去审查（abliteration）而非量化质量，评测不成体系。",
+        "noteEn": "Focus is ablation (uncensoring) rather than quantisation quality; evaluation is not systematic.",
+        "sources": [
+          "https://huggingface.co/huihui-ai",
+          "https://yololab.net/archives/huihui-qwen3-8-27b-abliterated-gguf-quantization-layer-mtp-vision-2026"
+        ]
+      },
+      {
+        "id": "orcarouter",
+        "name": "orcarouter",
+        "camp": "GGUF",
+        "method": "OrcaSAQ（方法未公开）",
+        "baseline": "BF16 原模型",
+        "protocolZh": "WikiText-2 PPL（16,376 predicted tokens）+ top-1 agreement + mean KLD，KLD 分 prose/code 两语料；同一 llama.cpp/NInfer build、greedy。另 SWE-bench Verified 70.0%、Terminal-Bench 2.1 58.4%，但明确标注「公共参照点，非同 harness 严格对比」。还对比 Unsloth/Bartowski 同档文件 KLD。",
+        "protocolEn": "WikiText-2 PPL（16,376 predicted tokens）+ top-1 agreement + mean KLD，KLD 分 prose/code 两语料；同一 llama.cpp/NInfer build、greedy。另 SWE-bench Verified 70.0%、Terminal-Bench 2.1 58.4%，但明确标注「公共参照点，非同 harness 严格对比」。还对比 Unsloth/Bartowski 同档文件 KLD。",
+        "tests": {
+          "wikitext2_ppl": 2,
+          "kld": 2,
+          "top1": 2,
+          "swebench": 1,
+          "tbench": 1
+        },
+        "noteZh": "保真度三件套齐全；但 SAQ 方法是黑盒，只能拿工件不能复现。",
+        "noteEn": "All three fidelity metrics present, but the SAQ method is a black box — artifacts only, not reproducible.",
+        "sources": [
+          "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
+          "https://www.aimodeling.com/news/slug/orcasaq2-3-bit-qwen-quantization"
+        ]
+      },
+      {
+        "id": "ista",
+        "name": "ISTA-DASLab",
+        "camp": "GGUF",
+        "method": "GSQ-RCO",
+        "baseline": "BF16（PPL 7.05/11.45/8.14，ZS 74.34）",
+        "protocolZh": "学术级：wikitext2/C4/FineWeb-Edu 三套 PPL；5 项 zero-shot（arc_easy/arc_challenge/hellaswag/winogrande/piqa）平均 + recovery%；推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6。imatrix 用 1000×4096 token；公开 tensor-allocation/.rco-allocation.txt 与逐张量直方图，可不开模型复核。另附同场 Unsloth UD 对照。",
+        "protocolEn": "学术级：wikitext2/C4/FineWeb-Edu 三套 PPL；5 项 zero-shot（arc_easy/arc_challenge/hellaswag/winogrande/piqa）平均 + recovery%；推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6。imatrix 用 1000×4096 token；公开 tensor-allocation/.rco-allocation.txt 与逐张量直方图，可不开模型复核。另附同场 Unsloth UD 对照。",
+        "tests": {
+          "wikitext2_ppl": 2,
+          "other_ppl": 2,
+          "commonsense": 2,
+          "aime": 2,
+          "gpqa": 2,
+          "lcb": 2
+        },
+        "noteZh": "可审计性最强；有论文 + 代码 + 逐张量证据。",
+        "noteEn": "Strongest auditability: paper + code + per-tensor evidence.",
+        "sources": [
+          "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+          "arXiv:2604.18556",
+          "arXiv:2605.00649"
+        ]
+      },
+      {
+        "id": "0bserverx",
+        "name": "0bserverx",
+        "camp": "GGUF",
+        "method": "RVN / Heretic",
+        "baseline": "F16 / 官方 Q6_K",
+        "protocolZh": "只量化「量化造成的退化」，明确定位「不报 MMLU 等综合能力分」。WikiText-2 PPL（150×2048-token chunk 或 32×2048）对 Q6_K 比 Δ；tiny_shakespeare PPL sanity；lm-eval-harness 0.4.13 跑 IFEval/GSM8K/BBH 子集（全量无 --limit，seed 0）；附 MTP 加速比与 tensor 审计。曾主动披露某批文件误标 imatrix。",
+        "protocolEn": "只量化「量化造成的退化」，明确定位「不报 MMLU 等综合能力分」。WikiText-2 PPL（150×2048-token chunk 或 32×2048）对 Q6_K 比 Δ；tiny_shakespeare PPL sanity；lm-eval-harness 0.4.13 跑 IFEval/GSM8K/BBH 子集（全量无 --limit，seed 0）；附 MTP 加速比与 tensor 审计。曾主动披露某批文件误标 imatrix。",
+        "tests": {
+          "wikitext2_ppl": 2,
+          "other_ppl": 1,
+          "ifeval": 1,
+          "gsm8k": 1,
+          "heldout": 1
+        },
+        "noteZh": "唯一公开自我更正 imatrix 误标的发布方。",
+        "noteEn": "Only publisher that publicly self-corrected a mislabelled imatrix.",
+        "sources": [
+          "https://huggingface.co/0bserverx/Muse-Glimmer-30B-Heretic-Uncensored-GGUF",
+          "https://huggingface.co/0bserverx/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-GGUF"
+        ]
+      },
+      {
+        "id": "radixark",
+        "name": "RadixArk",
+        "camp": "NVFP4 / safetensors",
+        "method": "NVIDIA ModelOpt NVFP4",
+        "baseline": "BF16 参考分",
+        "protocolZh": "不测 KLD/PPL，走「下游准确率 + 合规门槛」路线：GSM8K 全量 1319 题（thinking，temp1.0/top_p0.95/top_k20）、Terminal-Bench 2.1（Claude Code harness）、AIME2026（30题×16 rollouts×4 seeds）；设 minimum_accuracy/empty_generations=0/truncations=0/OOM=0 硬门槛写入 qualification.json 附 SHA-256。校准 = 1024 条 cnn_dailymail train，与 GSM8K/T-Bench 完全分离。",
+        "protocolEn": "不测 KLD/PPL，走「下游准确率 + 合规门槛」路线：GSM8K 全量 1319 题（thinking，temp1.0/top_p0.95/top_k20）、Terminal-Bench 2.1（Claude Code harness）、AIME2026（30题×16 rollouts×4 seeds）；设 minimum_accuracy/empty_generations=0/truncations=0/OOM=0 硬门槛写入 qualification.json 附 SHA-256。校准 = 1024 条 cnn_dailymail train，与 GSM8K/T-Bench 完全分离。",
+        "tests": {
+          "gsm8k": 2,
+          "tbench": 2,
+          "aime": 2,
+          "gpqa": 1,
+          "swebench": 1
+        },
+        "noteZh": "唯一不做保真度指标、纯看任务准确率 + 硬门槛的一家。",
+        "noteEn": "Only publisher that skips fidelity metrics entirely and uses task accuracy plus hard gates.",
+        "sources": [
+          "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4",
+          "https://huggingface.co/RadixArk/GLM-5.3-Flash-NVFP4",
+          "https://radixark.ai/blog/daisyrose-27b"
+        ]
+      },
+      {
+        "id": "bartowski",
+        "name": "Bartowski",
+        "camp": "GGUF",
+        "method": "imatrix + 动态张量分配",
+        "baseline": "F16 / Q8_0",
+        "protocolZh": "全档开 imatrix；用 llama-perplexity --kl-divergence 在 wikitext-2（512 ctx）测 KLD。曾用「degrade-one」法：全张量 Q8_0，逐个压 q2_k 测 KLD，1000+ 组实验 / 96 小时，据此重写 use_more_bits 张量分配规则。公开讨论 imatrix 语料多样性与「校准-评测分离」陷阱。",
+        "protocolEn": "全档开 imatrix；用 llama-perplexity --kl-divergence 在 wikitext-2（512 ctx）测 KLD。曾用「degrade-one」法：全张量 Q8_0，逐个压 q2_k 测 KLD，1000+ 组实验 / 96 小时，据此重写 use_more_bits 张量分配规则。公开讨论 imatrix 语料多样性与「校准-评测分离」陷阱。",
+        "tests": {
+          "wikitext2_ppl": 1,
+          "kld": 2
+        },
+        "noteZh": "GGUF 生态最广泛使用的量化发布方之一，KLD 方法论影响深远。",
+        "noteEn": "One of the most widely used GGUF quantisers; its KLD methodology is influential.",
+        "sources": [
+          "https://huggingface.co/bartowski",
+          "HF 博客：quantization and imatrix datasets"
+        ]
+      },
+      {
+        "id": "mradermacher",
+        "name": "mradermacher",
+        "camp": "GGUF",
+        "method": "i1 / imatrix",
+        "baseline": "引用上游曲线",
+        "protocolZh": "主要做 i1（imatrix）量化，README 给体积/档位建议 + 引用 ikawrakow 的量化质量曲线图与 Artefact2 的 gist，不逐文件报 KLD/PPL。质量主张依赖上游曲线而非自测。",
+        "protocolEn": "主要做 i1（imatrix）量化，README 给体积/档位建议 + 引用 ikawrakow 的量化质量曲线图与 Artefact2 的 gist，不逐文件报 KLD/PPL。质量主张依赖上游曲线而非自测。",
+        "tests": {
+          "wikitext2_ppl": 1
+        },
+        "noteZh": "产量极高，但质量数据靠引用，不自己做逐文件评测。",
+        "noteEn": "Very high output volume, but quality data is cited rather than measured per file.",
+        "sources": [
+          "https://huggingface.co/mradermacher"
+        ]
+      },
+      {
+        "id": "hquants",
+        "name": "hugging-quants",
+        "camp": "GPTQ/AWQ/FP8/Quanto",
+        "method": "多格式转换",
+        "baseline": "不统一",
+        "protocolZh": "以 GPTQ/AWQ/FP8/Quanto 等多格式转换发布为主，逐卡质量数字少。官方强调「同一 bit 宽度不等于同一数值行为」，提醒不要拿不同工具链的 INT4 互相比。",
+        "protocolEn": "以 GPTQ/AWQ/FP8/Quanto 等多格式转换发布为主，逐卡质量数字少。官方强调「同一 bit 宽度不等于同一数值行为」，提醒不要拿不同工具链的 INT4 互相比。",
+        "tests": {},
+        "noteZh": "几乎不发布量化质量评测数据，重转换轻测量。",
+        "noteEn": "Almost no quantisation-quality data; conversion-focused rather than measurement-focused.",
+        "sources": [
+          "https://huggingface.co/hugging-quants"
+        ]
+      },
+      {
+        "id": "turboderp",
+        "name": "turboderp (ExLlamaV3)",
+        "camp": "EXL3",
+        "method": "EXL2 / EXL3",
+        "baseline": "FP16 / BF16",
+        "protocolZh": "PPL（wikitext-2，常 10 rows）+ KL-div vs FP16/BF16 + top-1 agreement + HumanEval pass@1（注 reasoning disabled）。例：Qwen3-30B-A3B-exl3 给 2.25/3/4/5/6/8 bpw 的 KLD（wiki2 20k token）与 top-1 84.78%→98.36%。新版 Flash-Next 卡改用 EvalScope 跑 GPQA-D / ERQA / SWE-bench mini 的 agent 分 + mean KLD。",
+        "protocolEn": "PPL（wikitext-2，常 10 rows）+ KL-div vs FP16/BF16 + top-1 agreement + HumanEval pass@1（注 reasoning disabled）。例：Qwen3-30B-A3B-exl3 给 2.25/3/4/5/6/8 bpw 的 KLD（wiki2 20k token）与 top-1 84.78%→98.36%。新版 Flash-Next 卡改用 EvalScope 跑 GPQA-D / ERQA / SWE-bench mini 的 agent 分 + mean KLD。",
+        "tests": {
+          "wikitext2_ppl": 2,
+          "kld": 2,
+          "top1": 2,
+          "humaneval": 2,
+          "gpqa": 1,
+          "swebench": 1
+        },
+        "noteZh": "非 GGUF 阵营里保真度数据最密的一家。",
+        "noteEn": "Densest fidelity data outside the GGUF camp.",
+        "sources": [
+          "https://huggingface.co/turboderp"
+        ]
+      },
+      {
+        "id": "ikawrakow",
+        "name": "ikawrakow",
+        "camp": "ik_llama.cpp",
+        "method": "IQ 系列 / 自定义",
+        "baseline": "F16",
+        "protocolZh": "主要是 wiki.test.raw / wikitext-2 上的 PPL（如 IQ3_XXS 表：LLaMA-v2-7B 6.3013、13B 5.4469、70B 3.7268；另有 4096 ctx 表）。明确讨论 llama.cpp 的 PPL 与 Python 工具算出的 PPL 不可直接比，主张用「相对 f16 的比值 / ΔPPL」跨工具比较。",
+        "protocolEn": "主要是 wiki.test.raw / wikitext-2 上的 PPL（如 IQ3_XXS 表：LLaMA-v2-7B 6.3013、13B 5.4469、70B 3.7268；另有 4096 ctx 表）。明确讨论 llama.cpp 的 PPL 与 Python 工具算出的 PPL 不可直接比，主张用「相对 f16 的比值 / ΔPPL」跨工具比较。",
+        "tests": {
+          "wikitext2_ppl": 2
+        },
+        "noteZh": "IQ 量化发明者；mradermacher 等大量发布方引用其曲线。",
+        "noteEn": "Inventor of the IQ quant schemes; his curves are widely cited by other publishers.",
+        "sources": [
+          "https://github.com/ikawrakow/ik_llama.cpp"
+        ]
+      },
+      {
+        "id": "gptqmodel",
+        "name": "ModelCloud / GPTQModel",
+        "camp": "GPTQ",
+        "method": "GPTQ / SmoothMSE",
+        "baseline": "不强调逐文件配对",
+        "protocolZh": "官方 README 明确写「强烈建议别用 PPL 验证量化后质量，PPL 只用于回归测试」；集成 lm-eval（≥0.4.7）与 evalplus，报 ARC-Challenge / HumanEval，支持 GSM8K Platinum / MMLU-Pro。新版本用 SmoothMSE（3-bit RTN 下 WikiText-2 PPL 降 30%）。",
+        "protocolEn": "官方 README 明确写「强烈建议别用 PPL 验证量化后质量，PPL 只用于回归测试」；集成 lm-eval（≥0.4.7）与 evalplus，报 ARC-Challenge / HumanEval，支持 GSM8K Platinum / MMLU-Pro。新版本用 SmoothMSE（3-bit RTN 下 WikiText-2 PPL 降 30%）。",
+        "tests": {
+          "wikitext2_ppl": 1,
+          "mmlu": 2,
+          "humaneval": 2,
+          "gsm8k": 1
+        },
+        "noteZh": "明确反对唯 PPL 论，主张下游 lm-eval。",
+        "noteEn": "Explicitly opposes PPL-only evaluation and argues for downstream lm-eval.",
+        "sources": [
+          "https://github.com/ModelCloud/GPTQModel"
+        ]
+      },
+      {
+        "id": "autoawq",
+        "name": "AutoAWQ",
+        "camp": "AWQ",
+        "method": "AWQ (W4A16)",
+        "baseline": "FP16",
+        "protocolZh": "原 AWQ 论文报 WikiText-2 PPL（LLaMA-7B FP16 5.68→AWQ 5.78→RTN 5.96）+ 常识推理套件（HellaSwag/PIQA/ARC/WinoGrande）+ Vicuna 对话基准。工具本身无内置评测，2025-05 归档，AWQ 能力转由 vLLM llm-compressor 承接。",
+        "protocolEn": "原 AWQ 论文报 WikiText-2 PPL（LLaMA-7B FP16 5.68→AWQ 5.78→RTN 5.96）+ 常识推理套件（HellaSwag/PIQA/ARC/WinoGrande）+ Vicuna 对话基准。工具本身无内置评测，2025-05 归档，AWQ 能力转由 vLLM llm-compressor 承接。",
+        "tests": {
+          "wikitext2_ppl": 2,
+          "commonsense": 2,
+          "heldout": 1
+        },
+        "noteZh": "论文期有完整数据，工具期评测能力弱。",
+        "noteEn": "Complete data at paper time; weak evaluation in the tooling phase.",
+        "sources": [
+          "https://github.com/casper-hansen/AutoAWQ",
+          "AWQ 论文"
+        ]
+      },
+      {
+        "id": "nvidia",
+        "name": "NVIDIA / MXFP4",
+        "camp": "MXFP4 / ModelOpt",
+        "method": "gpt-oss 原生 MXFP4 + QAT",
+        "baseline": "无配对差值（模型级分数）",
+        "protocolZh": "gpt-oss 的 MoE 权重原生 MXFP4（4.25 bpw，>90% 参数），官方卡报 MMLU 90.0、GPQA-D 80.1、AIME25 92.5、SWE-bench 62.4 等（按 reasoning effort 分档）；NVIDIA ModelOpt 提供 PTQ→QAT 流程，用 SFT+QAT 恢复精度。注意这些是「模型整体能力」而非「量化 vs 原版」的配对差值。",
+        "protocolEn": "gpt-oss 的 MoE 权重原生 MXFP4（4.25 bpw，>90% 参数），官方卡报 MMLU 90.0、GPQA-D 80.1、AIME25 92.5、SWE-bench 62.4 等（按 reasoning effort 分档）；NVIDIA ModelOpt 提供 PTQ→QAT 流程，用 SFT+QAT 恢复精度。注意这些是「模型整体能力」而非「量化 vs 原版」的配对差值。",
+        "tests": {
+          "mmlu": 2,
+          "gpqa": 2,
+          "aime": 2,
+          "swebench": 2
+        },
+        "noteZh": "报的是模型级绝对分，不是量化退化量，与 GGUF 阵营不可直接并列。",
+        "noteEn": "Reports model-level absolute scores, not quantisation degradation — not directly comparable to the GGUF camp.",
+        "sources": [
+          "https://huggingface.co/openai/gpt-oss-120b",
+          "NVIDIA Model Optimizer 文档"
+        ]
+      }
+    ]
+  },
+  "ledger": {
+    "meta": {
+      "entries": 18,
+      "gaps": 6,
+      "numeric": 425,
+      "collected": "2026-12-06"
+    },
+    "entries": [
+      {
+        "id": "qwen4-ud31",
+        "model": "Qwen4-35B-A3B",
+        "publisher": "Unsloth UD v3.1",
+        "datasetZh": "量化保真度曲线",
+        "datasetEn": "Quantization fidelity curves",
+        "metrics": "Mean KLD, Top-1 agreement, accuracy",
+        "count": 21,
+        "coverage": "21 quant tiers",
+        "protocolZh": "B200 llama-bench; Top-1/KLD vs BF16 over 11 eval sets; accuracy = 300 Q GSM8K/MATH-500/CRUXEval-O/MMLU-Pro, thinking on",
+        "protocolEn": "B200 llama-bench; Top-1/KLD vs BF16 over 11 eval sets; accuracy = 300 Q GSM8K/MATH-500/CRUXEval-O/MMLU-Pro, thinking on",
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "verifiedVia": "",
+        "statusZh": "已核对（文本表）",
+        "statusEn": "Verified (text table)",
+        "noteZh": "resident weights (engram 11.5GB on SSD, not counted)",
+        "noteEn": "resident weights (engram 11.5GB on SSD, not counted)"
+      },
+      {
+        "id": "qwen4-ngquocvinh",
+        "model": "Qwen4-35B-A3B",
+        "publisher": "ngquocvinh imatrix (b12973)",
+        "datasetZh": "量化保真度曲线",
+        "datasetEn": "Quantization fidelity curves",
+        "metrics": "Mean KLD, Top-1 agreement",
+        "count": 29,
+        "coverage": "29 quant tiers",
+        "protocolZh": "WikiText-2 valid+test, 4 chunks x 2048 tokens, llama.cpp b12973, BF16 reference",
+        "protocolEn": "WikiText-2 valid+test, 4 chunks x 2048 tokens, llama.cpp b12973, BF16 reference",
+        "source": "https://huggingface.co/ngquocvinh/Qwen4-35B-A3B-GGUF",
+        "verifiedVia": "https://cdn-avatars.qwak.ai/ngquocvinh/Qwen4-35B-A3B-GGUF",
+        "statusZh": "已核对（文本表）",
+        "statusEn": "Verified (text table)",
+        "noteZh": "GGUF file size, decimal GB (bytes / 1e9)",
+        "noteEn": "GGUF file size, decimal GB (bytes / 1e9)"
+      },
+      {
+        "id": "qwen4-bartowski",
+        "model": "Qwen4-35B-A3B",
+        "publisher": "bartowski imatrix (b12969)",
+        "datasetZh": "量化保真度曲线",
+        "datasetEn": "Quantization fidelity curves",
+        "metrics": "Mean KLD, Top-1 agreement",
+        "count": 24,
+        "coverage": "24 quant tiers",
+        "protocolZh": "wiki.test.raw, 100 chunks, BF16 reference, llama.cpp b12969; base PPL 7.5358 +/- 0.12713",
+        "protocolEn": "wiki.test.raw, 100 chunks, BF16 reference, llama.cpp b12969; base PPL 7.5358 +/- 0.12713",
+        "source": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
+        "verifiedVia": "https://cdn-avatars.qwak.ai/bartowski/Qwen4-35B-A3B-GGUF/raw/main/README.md",
+        "statusZh": "已核对（文本表）",
+        "statusEn": "Verified (text table)",
+        "noteZh": "GGUF file size (decimal GB)",
+        "noteEn": "GGUF file size (decimal GB)"
+      },
+      {
+        "id": "q27-ad",
+        "model": "Qwen3.8-27B",
+        "publisher": "AtomicChat AD",
+        "datasetZh": "量化保真度曲线",
+        "datasetEn": "Quantization fidelity curves",
+        "metrics": "Mean KLD, Top-1 agreement",
+        "count": 10,
+        "coverage": "10 quant tiers",
+        "protocolZh": "H100, self BF16 reference, held-out technical corpus; 60x2048 tokens per corpus",
+        "protocolEn": "H100, self BF16 reference, held-out technical corpus; 60x2048 tokens per corpus",
+        "source": "https://huggingface.co/AtomicChat/Qwen3.8-27B-GGUF",
+        "verifiedVia": "",
+        "statusZh": "已核对（文本表）",
+        "statusEn": "Verified (text table)",
+        "noteZh": "GGUF file size",
+        "noteEn": "GGUF file size"
+      },
+      {
+        "id": "q27-sinq",
+        "model": "Qwen3.8-27B",
+        "publisher": "Bartowski + SINQ",
+        "datasetZh": "量化保真度曲线",
+        "datasetEn": "Quantization fidelity curves",
+        "metrics": "Mean KLD, Top-1 agreement",
+        "count": 12,
+        "coverage": "12 quant tiers",
+        "protocolZh": "Wikitext-2 full test, 64K context, 297,193 aligned targets, BF16 reference, BeeLlama.cpp v0.5.0",
+        "protocolEn": "Wikitext-2 full test, 64K context, 297,193 aligned targets, BF16 reference, BeeLlama.cpp v0.5.0",
+        "source": "https://huggingface.co/Anbeeld/Qwen3.8-27B-GGUF-Bartowski-SINQ",
+        "verifiedVia": "",
+        "statusZh": "已核对（文本表）",
+        "statusEn": "Verified (text table)",
+        "noteZh": "GGUF file size",
+        "noteEn": "GGUF file size"
+      },
+      {
+        "id": "ink-ad",
+        "model": "Inkling-2-Mini",
+        "publisher": "AtomicChat AD",
+        "datasetZh": "量化保真度曲线",
+        "datasetEn": "Quantization fidelity curves",
+        "metrics": "Mean KLD, Top-1 agreement",
+        "count": 9,
+        "coverage": "9 quant tiers",
+        "protocolZh": "H100, self BF16 reference, 4096-token neutral windows",
+        "protocolEn": "H100, self BF16 reference, 4096-token neutral windows",
+        "source": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
+        "verifiedVia": "",
+        "statusZh": "已核对（文本表）",
+        "statusEn": "Verified (text table)",
+        "noteZh": "GGUF file size",
+        "noteEn": "GGUF file size"
+      },
+      {
+        "id": "ink-quasar",
+        "model": "Inkling-2-Mini",
+        "publisher": "QUASAR-QAT",
+        "datasetZh": "量化保真度曲线",
+        "datasetEn": "Quantization fidelity curves",
+        "metrics": "Mean KLD, Top-1 agreement",
+        "count": 12,
+        "coverage": "12 quant tiers",
+        "protocolZh": "A6000, ggml BF16 reference, WikiText-2 test ctx512 (40 chunks) + 90 held-out thinking chats ctx2048",
+        "protocolEn": "A6000, ggml BF16 reference, WikiText-2 test ctx512 (40 chunks) + 90 held-out thinking chats ctx2048",
+        "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+        "verifiedVia": "https://cdn-avatars.qwak.ai/QUASAR-QAT/Inkling-2-Mini-GGUF",
+        "statusZh": "已核对（文本表）",
+        "statusEn": "Verified (text table)",
+        "noteZh": "GGUF file size",
+        "noteEn": "GGUF file size"
+      },
+      {
+        "id": "ink-unsloth-ud31",
+        "model": "Inkling-2-Mini",
+        "publisher": "Unsloth UD v3.1",
+        "datasetZh": "量化保真度曲线",
+        "datasetEn": "Quantization fidelity curves",
+        "metrics": "Mean KLD, Top-1 agreement",
+        "count": 9,
+        "coverage": "9 quant tiers",
+        "protocolZh": "Mean KLD and same-top-token vs UD-Q8_K_XL reference (22.87 GB); Unsloth Dynamic 3.1",
+        "protocolEn": "Mean KLD and same-top-token vs UD-Q8_K_XL reference (22.87 GB); Unsloth Dynamic 3.1",
+        "source": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+        "verifiedVia": "https://cdn-avatars.qwak.ai/unsloth/Inkling-2-Mini-GGUF",
+        "statusZh": "已核对（文本表）",
+        "statusEn": "Verified (text table)",
+        "noteZh": "UD-Q8_K_XL (22.87 GB)",
+        "noteEn": "UD-Q8_K_XL (22.87 GB)"
+      },
+      {
+        "id": "fn-ud31",
+        "model": "Qwen3.8-Flash-Next",
+        "publisher": "Unsloth D3.1",
+        "datasetZh": "量化保真度曲线",
+        "datasetEn": "Quantization fidelity curves",
+        "metrics": "Mean KLD, Top-1 agreement",
+        "count": 10,
+        "coverage": "10 quant tiers",
+        "protocolZh": "BF16 full 355GB reference; mean KLD over 10 quants; Top-1 recovery rate (n-gram table fixed >=4bit)",
+        "protocolEn": "BF16 full 355GB reference; mean KLD over 10 quants; Top-1 recovery rate (n-gram table fixed >=4bit)",
+        "source": "https://www.unsloth.ai/docs/zh/ji-chu/dynamic-3.0-ggufs",
+        "verifiedVia": "",
+        "statusZh": "已核对（文本表）",
+        "statusEn": "Verified (text table)",
+        "noteZh": "total size incl. n-gram shard",
+        "noteEn": "total size incl. n-gram shard"
+      },
+      {
+        "id": "fn-gsq",
+        "model": "Qwen3.8-Flash-Next",
+        "publisher": "ISTA GSQ-RCO",
+        "datasetZh": "量化保真度曲线",
+        "datasetEn": "Quantization fidelity curves",
+        "metrics": "Mean KLD, Top-1 agreement",
+        "count": 4,
+        "coverage": "4 quant tiers",
+        "protocolZh": "BF16 354GB reference, dev-set KLD + AIME25/GPQA-D/LiveCodeBench v6, task mean 93.12",
+        "protocolEn": "BF16 354GB reference, dev-set KLD + AIME25/GPQA-D/LiveCodeBench v6, task mean 93.12",
+        "source": "https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+        "verifiedVia": "",
+        "statusZh": "已核对（文本表）",
+        "statusEn": "Verified (text table)",
+        "noteZh": "total download incl. n-gram shard",
+        "noteEn": "total download incl. n-gram shard"
+      },
+      {
+        "id": "panel-q27-gsq",
+        "model": "Qwen3.8-27B",
+        "publisher": "ISTA-DASLab",
+        "datasetZh": "同测试绝对分数矩阵",
+        "datasetEn": "Same-benchmark score matrix",
+        "metrics": "AIME25, GPQA-Diamond, LiveCodeBench v6, Zero-shot 5-test mean, WikiText-2 PPL, C4 PPL, FineWeb-Edu PPL",
+        "count": 56,
+        "coverage": "8 variants x 7 tests",
+        "protocolZh": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+        "protocolEn": "Publisher self-evaluation: three reasoning benchmarks AIME25 / GPQA-Diamond / LiveCodeBench v6, plus Wikitext2/C4/FineWeb-Edu PPL and a 5-task zero-shot mean. Baseline is same-card BF16 (53.8GB). The three UD rows are ISTA's same-protocol re-measurement for comparison.",
+        "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+        "verifiedVia": "https://unsloth.ai/docs/models/qwen3.8.md",
+        "statusZh": "已核对（发布方文本表）",
+        "statusEn": "Verified (publisher text table)",
+        "noteZh": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+        "noteEn": "UD rows follow the ISTA protocol; Unsloth disputes the AIME25/LCB conclusions (see caveats)."
+      },
+      {
+        "id": "panel-flash-gsq",
+        "model": "Qwen3.8-Flash-Next",
+        "publisher": "ISTA-DASLab",
+        "datasetZh": "同测试绝对分数矩阵",
+        "datasetEn": "Same-benchmark score matrix",
+        "metrics": "AIME25, GPQA-Diamond, LiveCodeBench v6, Three-task mean, Zero-shot 5-test mean",
+        "count": 24,
+        "coverage": "5 variants x 5 tests",
+        "protocolZh": "同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。",
+        "protocolEn": "Same as the 27B panel: AIME25 / GPQA-Diamond / LiveCodeBench v6 + 3-task mean + 5-task zero-shot mean. Baseline BF16 (354GB, including the n-gram shard). xhigh reasoning effort.",
+        "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+        "verifiedVia": "",
+        "statusZh": "已核对（发布方文本表）",
+        "statusEn": "Verified (publisher text table)",
+        "noteZh": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
+        "noteEn": "IQ3_S has no zero-shot result; ZS/task means slightly above 100% are within one standard error and should be read as parity."
+      },
+      {
+        "id": "panel-qwen4-ud",
+        "model": "Qwen4-35B-A3B",
+        "publisher": "Unsloth",
+        "datasetZh": "同测试绝对分数矩阵",
+        "datasetEn": "Same-benchmark score matrix",
+        "metrics": "4-Bench accuracy, BFCL v3 tool use, Vision 3-test total, Top-1 agreement",
+        "count": 66,
+        "coverage": "22 variants x 4 tests",
+        "protocolZh": "三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。",
+        "protocolEn": "Three test families under one protocol (A100/B200, thinking on): (1) 4-Bench accuracy = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro aggregated over 300 questions x 4 samples, BF16=95.3; (2) BFCL v3 AST tool use, 200 questions x 2; (3) vision ChartQA/DocVQA/TextVQA, 100 questions each. The latter two use UD-Q8_K_XL as reference.",
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "verifiedVia": "",
+        "statusZh": "已核对（发布方文本表）",
+        "statusEn": "Verified (publisher text table)",
+        "noteZh": "Qwen4 官方未发布 AIME25/GPQA 等分项量化分，只有 4 项汇总；故不能与 ISTA 单项面板拼接。BFCL/视觉基线为 UD-Q8_K_XL 非 BF16。",
+        "noteEn": "Qwen4 publishes no per-task quantized scores for AIME25/GPQA, only the 4-task aggregate; it cannot be joined with ISTA's per-task panels. BFCL/vision baselines are UD-Q8_K_XL, not BF16."
+      },
+      {
+        "id": "panel-qwen4-official",
+        "model": "四大模型原权重",
+        "publisher": "Qwen 官方",
+        "datasetZh": "同测试绝对分数矩阵",
+        "datasetEn": "Same-benchmark score matrix",
+        "metrics": "Terminal Bench 4.1, DeepSWE v1.1, FrontierCode 2.0, NL2Repo, APEX Agents 1.1, Work360, AA-Briefcase (Elo), AutomationBench-AA, HealthBench Pro, GPQA, Chartography, VideoIndex",
+        "count": 48,
+        "coverage": "4 variants x 12 tests",
+        "protocolZh": "四个模型的 BF16 原权重，同一套 agentic / 通用基准（Qwen 官方发布，Unsloth 整理）。这是「原模型参照」面板，回答「哪个模型在哪个测试上有优势」。",
+        "protocolEn": "BF16 original weights of four models with one shared agentic/general benchmark suite (published by Qwen, compiled by Unsloth). This is an 'original model reference' panel answering 'which model leads on which test'.",
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "verifiedVia": "",
+        "statusZh": "已核对（发布方文本表）",
+        "statusEn": "Verified (publisher text table)",
+        "noteZh": "这些是 BF16 原模型分数，不是量化版；AA-Briefcase 是 Elo 分（量纲不同，连线图中单独归一化）。",
+        "noteEn": "These are BF16 original-model scores, not quantized ones; AA-Briefcase is an Elo score (different scale, normalized separately in the profile chart)."
+      },
+      {
+        "id": "panel-ink-quasar",
+        "model": "Inkling-2-Mini",
+        "publisher": "QUASAR-QAT",
+        "datasetZh": "同测试绝对分数矩阵",
+        "datasetEn": "Same-benchmark score matrix",
+        "metrics": "GSM8K, MMLU-Pro, IFEval, HumanEval+, MBPP+, GPQA-Diamond",
+        "count": 48,
+        "coverage": "8 variants x 6 tests",
+        "protocolZh": "6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。",
+        "protocolEn": "Six general benchmarks: GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond. Reference is Q8_0 (27.82GB), not BF16.",
+        "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+        "verifiedVia": "",
+        "statusZh": "已核对（发布方文本表）",
+        "statusEn": "Verified (publisher text table)",
+        "noteZh": "参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。",
+        "noteEn": "Reference is Q8_0; IQ4_XS is within error of Q8_0 across the six tasks, but slightly lower on IFEval (91.7 vs 93.5)."
+      },
+      {
+        "id": "panel-ink-lamq",
+        "model": "Inkling-2-Mini",
+        "publisher": "ShinMegamiBoson",
+        "datasetZh": "同测试绝对分数矩阵",
+        "datasetEn": "Same-benchmark score matrix",
+        "metrics": "GSM8K (200), HumanEval (164)",
+        "count": 12,
+        "coverage": "6 variants x 2 tests",
+        "protocolZh": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。",
+        "protocolEn": "Same harness: GSM8K test[:200] and HumanEval (164 items), greedy, reasoning off. Compares LAMQ's own 5.4/8.9GB builds with three Unsloth UD tiers; baseline is the BF16 teacher at 18.89GB.",
+        "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
+        "verifiedVia": "",
+        "statusZh": "已核对（发布方文本表）",
+        "statusEn": "Verified (publisher text table)",
+        "noteZh": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
+        "noteEn": "Single-author self-test with only 200/164 items, so results are noisy. The HF card also claims 92.5% GSM8K under a different thinking-token cap; do not mix the two."
+      },
+      {
+        "id": "panel-q27-klx",
+        "model": "Qwen3.8-27B",
+        "publisher": "KarLexAI",
+        "datasetZh": "同测试绝对分数矩阵",
+        "datasetEn": "Same-benchmark score matrix",
+        "metrics": "AIME 25+26, IFEval, MATH-500",
+        "count": 18,
+        "coverage": "6 variants x 3 tests",
+        "protocolZh": "同一 harness：AIME 2025+2026 合并集 / IFEval / MATH-500，thinking on。KLX 五档 + BF16（约54GB）。同表附与 Unsloth/ISTA 同尺寸文件的配对差值（±1 SE）。",
+        "protocolEn": "Same harness: combined AIME 2025+2026 / IFEval / MATH-500, thinking on. Five KLX tiers + BF16 (~54GB). Paired differences against same-size Unsloth/ISTA files are included (+/-1 SE).",
+        "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
+        "verifiedVia": "",
+        "statusZh": "已核对（发布方文本表）",
+        "statusEn": "Verified (publisher text table)",
+        "noteZh": "AIME 是 2025+2026 合并集，与 ISTA 的 AIME25 不同子集；与 Unsloth 的配对在 10–11 月 UD3.1 更新后，三档旧文件对比尚未重跑。",
+        "noteEn": "AIME is a combined 2025+2026 set, a different subset from ISTA's AIME25; the paired Unsloth comparison has not been rerun for the three older files after the UD3.1 update in Oct-Nov."
+      },
+      {
+        "id": "panel-q27-superalesha",
+        "model": "Qwen3.8-27B",
+        "publisher": "@superalesha",
+        "datasetZh": "同测试绝对分数矩阵",
+        "datasetEn": "Same-benchmark score matrix",
+        "metrics": "300-task pass rate, Agentic /720",
+        "count": 13,
+        "coverage": "11 variants x 2 tests",
+        "protocolZh": "300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。",
+        "protocolEn": "300 frozen-task pass rate (maximum thinking, paired with BF16) plus a separate 240-task agentic ladder (max 720, noise floor about 3 points).",
+        "source": "https://vramcalculator.com/qwen-3-8-27b-quantization",
+        "verifiedVia": "",
+        "statusZh": "已核对（发布方文本表）",
+        "statusEn": "Verified (publisher text table)",
+        "noteZh": "agentic 阶梯 BF16 未跑；通过率中三档空缺（未跑该集合）。p 值显示 4bit 以上与 BF16 差异无统计显著性。",
+        "noteEn": "No BF16 run for the agentic ladder; three tiers are missing from the pass-rate set (not run). p-values show no statistically significant difference from BF16 at 4-bit and above."
+      }
+    ],
+    "gaps": [
+      {
+        "id": "gap-unsloth-q27",
+        "model": "Qwen3.8-27B",
+        "itemZh": "Unsloth UD3.1 逐档 KLD / Top-1 完整表",
+        "itemEn": "Unsloth UD3.1 per-tier KLD / Top-1 table",
+        "reasonZh": "官方页面只把曲线作为图片发布，没有可引用的逐档文本数字；仅有零散锚点（UD-IQ1_S 6.2GB 约 72% top-1、UD-Q2_K_XL 9.83GB 比次优高约 8%）。本项目不从事图片反读数字，避免引入不可复现的误差。",
+        "reasonEn": "The official page publishes these curves as images only. Only scattered text anchors exist (UD-IQ1_S 6.2GB ~72% top-1; UD-Q2_K_XL 9.83GB about 8 points above the next best). We do not digitize images into numbers.",
+        "source": "https://unsloth.ai/docs/models/qwen3.8",
+        "statusZh": "未补齐（官方仅图片）",
+        "statusEn": "Not filled (official images only)",
+        "alternativeZh": "同模型已有 bartowski imatrix（wiki.test.raw / 100 chunks）24 档文本表作为可复现替代，见台账条目 q27-bartowski。",
+        "alternativeEn": "A reproducible text-table alternative exists: bartowski imatrix (wiki.test.raw / 100 chunks), 24 tiers; see ledger entry q27-bartowski."
+      },
+      {
+        "id": "gap-ista-iq3s-zs",
+        "model": "Qwen3.8-Flash-Next",
+        "itemZh": "GSQ-RCO IQ3_S 的 zero-shot 5 项均分",
+        "itemEn": "GSQ-RCO IQ3_S zero-shot 5-task mean",
+        "reasonZh": "ISTA 官方结果表对 IQ3_S 明确写为 n/a，未发布该数值，不是遗漏。",
+        "reasonEn": "ISTA's official results table explicitly marks IQ3_S as n/a; the value was never published.",
+        "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+        "statusZh": "未发布（官方 n/a）",
+        "statusEn": "Not published (official n/a)",
+        "alternativeZh": "",
+        "alternativeEn": ""
+      },
+      {
+        "id": "gap-qwen4-bfcl-vis",
+        "model": "Qwen4-35B-A3B",
+        "itemZh": "Unsloth 部分档位的 BFCL / 视觉分数",
+        "itemEn": "Missing BFCL / vision cells for some Unsloth tiers",
+        "reasonZh": "Unsloth 官方 BFCL 表只覆盖 14 个档位，视觉表只覆盖 8 个档位；BF16 未给工具调用与视觉分。空缺是官方未测，不是抓取失败。",
+        "reasonEn": "Unsloth publishes BFCL for 14 tiers and vision for 8 tiers only; BF16 has neither. Blanks mean not measured upstream.",
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "statusZh": "未测（官方表未覆盖）",
+        "statusEn": "Not measured (outside official table)",
+        "alternativeZh": "",
+        "alternativeEn": ""
+      },
+      {
+        "id": "gap-superalesha",
+        "model": "Qwen3.8-27B",
+        "itemZh": "300 任务 + Agentic 阶梯面板的若干空格",
+        "itemEn": "Blank cells in the 300-task + agentic ladder panel",
+        "reasonZh": "作者自测面板中三档未跑 300 任务集合，BF16 与部分档位未跑 agentic 阶梯；原仓库未发布这些数字。",
+        "reasonEn": "The author did not run several tiers on the 300-task set, and BF16 plus some tiers were not run on the agentic ladder.",
+        "source": "https://vramcalculator.com/qwen-3-8-27b-quantization",
+        "statusZh": "未测（作者未发布）",
+        "statusEn": "Not measured (author did not publish)",
+        "alternativeZh": "",
+        "alternativeEn": ""
+      },
+      {
+        "id": "gap-flash-awq",
+        "model": "Qwen3.8-Flash-Next",
+        "itemZh": "社区 AWQ / GPTQ 的 KLD / Top-1 / 基准分",
+        "itemEn": "KLD / Top-1 / benchmark scores for community AWQ / GPTQ builds",
+        "reasonZh": "yobo2u、wtdcode、leoncca 三个 selective-AWQ 仓库给出详尽量化配方，但未发布任何保真度或任务分数；FitMyLLM 的百分比是估算，不是实测，因此不入库。",
+        "reasonEn": "The three selective-AWQ repos document detailed recipes but publish no fidelity or task scores. FitMyLLM percentages are estimates, not measurements, so they are excluded.",
+        "source": "https://huggingface.co/yobo2u/Qwen3.8-Flash-Next-AWQ",
+        "statusZh": "未发布（公开渠道为零）",
+        "statusEn": "Not published (no public measurements)",
+        "alternativeZh": "",
+        "alternativeEn": ""
+      },
+      {
+        "id": "gap-quant-benchmarks",
+        "model": "全部四模型",
+        "itemZh": "量化档位的下游任务基准分（Q4 档 GPQA / Terminal-Bench / DeepSWE 等）",
+        "itemEn": "Downstream benchmark scores at quantized tiers",
+        "reasonZh": "除 ISTA GSQ-RCO 与 Unsloth Qwen4 4-Bench / BFCL / 视觉外，发布方普遍只发 BF16 原模型分数。跨模型补齐会混用不同 harness，违反本仓库「一条曲线一个协议」原则。",
+        "reasonEn": "Except ISTA GSQ-RCO and Unsloth Qwen4 4-Bench/BFCL/vision, publishers report BF16 scores only. Filling across models would mix harnesses and break the one-curve-one-protocol rule.",
+        "source": "https://unsloth.ai/docs/models/qwen3.8",
+        "statusZh": "结构性缺口",
+        "statusEn": "Structural gap",
+        "alternativeZh": "",
+        "alternativeEn": ""
+      }
+    ]
+  },
+  "method": {
+    "stepsZh": [
+      "先按显存与上下文定硬约束，再在可行集合里选任务分最高的档位。",
+      "同面板内：逐档绝对任务分直接横比；被更小且更高分的点支配的档位进入斩杀区。",
+      "跨面板：只比较「相对本面板基线的保持率」，不比较原始分。两家测的不是同一套题。",
+      "两级估算（原模型同侪位置 × 该档保真度）只作方向性判断，不能当实测分引用。",
+      "发布方未测或未发布的格子留空并写原因，不用估计值填充。"
+    ],
+    "stepsEn": [
+      "Fix hard limits (VRAM, context) first, then pick the highest task score among the feasible tiers.",
+      "Within a panel: compare absolute task scores directly; tiers dominated by a smaller, higher-scoring point fall into the kill zone.",
+      "Across panels: compare only retention against each panel baseline, never raw scores — the tests differ.",
+      "The two-level estimate (peer-normalised base position × tier fidelity) is directional only, not a citable measurement.",
+      "Leave unpublished or untested cells empty with a reason; never fill them with estimates."
+    ],
+    "estimation": {
+      "formula": "estimated = base index × fidelity / 100",
+      "noteZh": "原模型强度取官方同协议表归一后几何平均；保真度取该档在自身面板内逐测试保持率的几何平均。两层来自不同评测，只判方向与量级。",
+      "noteEn": "Base strength is the geometric mean of normalised official scores; fidelity is the geometric mean of per-test retention inside one vendor panel. The two layers use different evaluations — direction and magnitude only.",
+      "robustnessZh": "若赢家当前分 > 输家理论上限，则结论稳健；否则视为接近，需按具体任务再判断。",
+      "robustnessEn": "If the winner’s current score exceeds the loser’s theoretical ceiling the conclusion is robust; otherwise treat it as close and decide by the actual task."
+    },
+    "killZoneZh": "在体积 × 任务分图上，若存在另一点体积更小且分数更高，则该点被支配，属于斩杀区。只在同协议面板内严格成立。",
+    "killZoneEn": "On a size × task-score plot, a point is in the kill zone if another point is both smaller and higher-scoring. Strictly valid only within one protocol panel.",
+    "gaps": [
+      "官方 12 项与量化侧自测没有公共任务子集；唯一字面交集 GPQA 的题目子集也不同。",
+      "Qwen3.8-27B Unsloth UD3.1 逐档 KLD/Top-1 官方仅发图片，本站不从事图片反读。",
+      "ISTA Flash-Next IQ3_S 的 zero-shot 均分官方明示 n/a。"
+    ]
+  },
+  "decision": {
+    "baseModels": [
+      {
+        "name": "Qwen4-35B-A3B",
+        "index": 93.3,
+        "tag": "35B-A3B MoE · 24GB 可跑",
+        "color": "#e8590c"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next",
+        "index": 94.5,
+        "tag": "125B MoE · 需 66GB+",
+        "color": "#7048e8"
+      },
+      {
+        "name": "Qwen3.8-27B",
+        "index": 71.1,
+        "tag": "27B Dense · 24GB 可跑",
+        "color": "#1c7ed6"
+      },
+      {
+        "name": "Inkling2 Mini",
+        "index": 70.3,
+        "tag": "26B MoE-A3.4B · 小体积",
+        "color": "#2f9e44"
+      }
+    ],
+    "quants": [
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-IQ1_S",
+        "gb": 9.8,
+        "fidelity": 94.02,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-IQ1_M",
+        "gb": 10.8,
+        "fidelity": 98.01,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-IQ2_XXS",
+        "gb": 11.9,
+        "fidelity": 98.22,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-IQ2_XS",
+        "gb": 13,
+        "fidelity": 98.43,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-IQ2_S",
+        "gb": 14,
+        "fidelity": 99.37,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-IQ2_M",
+        "gb": 15.1,
+        "fidelity": 98.95,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q2_K_XL",
+        "gb": 16.2,
+        "fidelity": 99.48,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-IQ3_XXS",
+        "gb": 17.2,
+        "fidelity": 99.48,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-IQ3_S",
+        "gb": 18.3,
+        "fidelity": 99.37,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q3_K_XL",
+        "gb": 19.4,
+        "fidelity": 98.64,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-IQ4_XS",
+        "gb": 20.5,
+        "fidelity": 99.9,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-IQ4_NL",
+        "gb": 21.6,
+        "fidelity": 99.69,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q4_K_S",
+        "gb": 22.7,
+        "fidelity": 99.16,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q4_K_M",
+        "gb": 23.7,
+        "fidelity": 99.06,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q4_K_XL",
+        "gb": 24.7,
+        "fidelity": 99.69,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q5_K_S",
+        "gb": 25.9,
+        "fidelity": 100,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q5_K_M",
+        "gb": 27,
+        "fidelity": 99.9,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q5_K_XL",
+        "gb": 27.8,
+        "fidelity": 99.69,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q6_K",
+        "gb": 29.2,
+        "fidelity": 100,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q6_K_XL",
+        "gb": 30.5,
+        "fidelity": 99.58,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "UD-Q8_K_XL",
+        "gb": 40.5,
+        "fidelity": 99.48,
+        "tests": 1,
+        "provider": "Unsloth Dynamic v3.1",
+        "panel": "qwen4-ud",
+        "primary": true,
+        "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "GSQ IQ2_XS",
+        "gb": 8.4,
+        "fidelity": 91.42,
+        "tests": 6,
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "q27-gsq",
+        "primary": true,
+        "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "GSQ IQ2_S",
+        "gb": 9.3,
+        "fidelity": 95.35,
+        "tests": 6,
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "q27-gsq",
+        "primary": true,
+        "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "GSQ IQ3_XXS",
+        "gb": 10.1,
+        "fidelity": 97.41,
+        "tests": 6,
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "q27-gsq",
+        "primary": true,
+        "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "GSQ IQ3_S",
+        "gb": 11.8,
+        "fidelity": 99.01,
+        "tests": 6,
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "q27-gsq",
+        "primary": true,
+        "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "UD-IQ2_S",
+        "gb": 8.4,
+        "fidelity": 87.08,
+        "tests": 6,
+        "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）",
+        "panel": "q27-gsq-ud",
+        "primary": true,
+        "testNote": "ISTA 用同协议复测的 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "UD-Q2_K_XL",
+        "gb": 9.8,
+        "fidelity": 95.52,
+        "tests": 6,
+        "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）",
+        "panel": "q27-gsq-ud",
+        "primary": true,
+        "testNote": "ISTA 用同协议复测的 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "UD-IQ3_S",
+        "gb": 12,
+        "fidelity": 98.03,
+        "tests": 6,
+        "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）",
+        "panel": "q27-gsq-ud",
+        "primary": true,
+        "testNote": "ISTA 用同协议复测的 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "KLX IQ1_S",
+        "gb": 6.19,
+        "fidelity": 64.49,
+        "tests": 3,
+        "provider": "KarLexAI KLX（个人仓库）",
+        "panel": "q27-klx",
+        "primary": false,
+        "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "KLX IQ2_XXS",
+        "gb": 7.21,
+        "fidelity": 93.2,
+        "tests": 3,
+        "provider": "KarLexAI KLX（个人仓库）",
+        "panel": "q27-klx",
+        "primary": false,
+        "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "KLX IQ2_XS",
+        "gb": 8,
+        "fidelity": 97.23,
+        "tests": 3,
+        "provider": "KarLexAI KLX（个人仓库）",
+        "panel": "q27-klx",
+        "primary": false,
+        "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "KLX IQ3_XXS",
+        "gb": 10.93,
+        "fidelity": 99.62,
+        "tests": 3,
+        "provider": "KarLexAI KLX（个人仓库）",
+        "panel": "q27-klx",
+        "primary": false,
+        "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "KLX IQ4_XS",
+        "gb": 14.25,
+        "fidelity": 99.91,
+        "tests": 3,
+        "provider": "KarLexAI KLX（个人仓库）",
+        "panel": "q27-klx",
+        "primary": false,
+        "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "UD-IQ1_M",
+        "gb": 6.7,
+        "fidelity": 53.55,
+        "tests": 1,
+        "provider": "superalesha（300任务+Agentic，个人评测）",
+        "panel": "q27-superalesha",
+        "primary": false,
+        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "UD-Q2_K_XL",
+        "gb": 9.8,
+        "fidelity": 98.88,
+        "tests": 1,
+        "provider": "superalesha（300任务+Agentic，个人评测）",
+        "panel": "q27-superalesha",
+        "primary": false,
+        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "UD-Q3_K_XL",
+        "gb": 13.1,
+        "fidelity": 99.5,
+        "tests": 1,
+        "provider": "superalesha（300任务+Agentic，个人评测）",
+        "panel": "q27-superalesha",
+        "primary": false,
+        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "UD-Q4_K_XL",
+        "gb": 17.6,
+        "fidelity": 99.13,
+        "tests": 1,
+        "provider": "superalesha（300任务+Agentic，个人评测）",
+        "panel": "q27-superalesha",
+        "primary": false,
+        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "UD-Q6_K_M",
+        "gb": 23.1,
+        "fidelity": 100.62,
+        "tests": 1,
+        "provider": "superalesha（300任务+Agentic，个人评测）",
+        "panel": "q27-superalesha",
+        "primary": false,
+        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "q": "FP8",
+        "gb": 30.9,
+        "fidelity": 101.25,
+        "tests": 1,
+        "provider": "superalesha（300任务+Agentic，个人评测）",
+        "panel": "q27-superalesha",
+        "primary": false,
+        "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主"
+      },
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "q": "GSQ Q2_0",
+        "gb": 66.4,
+        "fidelity": 95.58,
+        "tests": 4,
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "flash-gsq",
+        "primary": true,
+        "testNote": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16"
+      },
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "q": "GSQ IQ2_XS",
+        "gb": 68,
+        "fidelity": 95.72,
+        "tests": 4,
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "flash-gsq",
+        "primary": true,
+        "testNote": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16"
+      },
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "q": "GSQ IQ3_XXS",
+        "gb": 75.8,
+        "fidelity": 99.39,
+        "tests": 4,
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "flash-gsq",
+        "primary": true,
+        "testNote": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16"
+      },
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "q": "GSQ IQ3_S",
+        "gb": 83.6,
+        "fidelity": 100.15,
+        "tests": 4,
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "flash-gsq",
+        "primary": true,
+        "testNote": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "LAMQ 5.4GB",
+        "gb": 5.38,
+        "fidelity": 91.1,
+        "tests": 2,
+        "provider": "LookAtMyQuant（个人仓库）",
+        "panel": "ink-lamq",
+        "primary": true,
+        "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "UD-IQ1_S",
+        "gb": 7.76,
+        "fidelity": 77.57,
+        "tests": 2,
+        "provider": "LookAtMyQuant（个人仓库）",
+        "panel": "ink-lamq",
+        "primary": true,
+        "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "LAMQ 8.9GB",
+        "gb": 8.87,
+        "fidelity": 94.16,
+        "tests": 2,
+        "provider": "LookAtMyQuant（个人仓库）",
+        "panel": "ink-lamq",
+        "primary": true,
+        "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "UD-Q2_K_XL",
+        "gb": 9.14,
+        "fidelity": 81.72,
+        "tests": 2,
+        "provider": "LookAtMyQuant（个人仓库）",
+        "panel": "ink-lamq",
+        "primary": true,
+        "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "UD-IQ3_XXS",
+        "gb": 11.66,
+        "fidelity": 101.95,
+        "tests": 2,
+        "provider": "LookAtMyQuant（个人仓库）",
+        "panel": "ink-lamq",
+        "primary": true,
+        "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "IQ3_XXS",
+        "gb": 11.66,
+        "fidelity": 99.13,
+        "tests": 6,
+        "provider": "QUASAR-QAT",
+        "panel": "ink-quasar",
+        "primary": false,
+        "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "Q3_K_M",
+        "gb": 13.63,
+        "fidelity": 99.51,
+        "tests": 6,
+        "provider": "QUASAR-QAT",
+        "panel": "ink-quasar",
+        "primary": false,
+        "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "IQ4_XS",
+        "gb": 15.68,
+        "fidelity": 99.55,
+        "tests": 6,
+        "provider": "QUASAR-QAT",
+        "panel": "ink-quasar",
+        "primary": false,
+        "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "Q4_K_M",
+        "gb": 16.61,
+        "fidelity": 99.66,
+        "tests": 6,
+        "provider": "QUASAR-QAT",
+        "panel": "ink-quasar",
+        "primary": false,
+        "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "Q4_K_XL",
+        "gb": 17.63,
+        "fidelity": 99.64,
+        "tests": 6,
+        "provider": "QUASAR-QAT",
+        "panel": "ink-quasar",
+        "primary": false,
+        "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "Q5_K_M",
+        "gb": 19.37,
+        "fidelity": 99.24,
+        "tests": 6,
+        "provider": "QUASAR-QAT",
+        "panel": "ink-quasar",
+        "primary": false,
+        "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松"
+      },
+      {
+        "model": "Inkling2 Mini",
+        "q": "Q6_K",
+        "gb": 21.83,
+        "fidelity": 99.52,
+        "tests": 6,
+        "provider": "QUASAR-QAT",
+        "panel": "ink-quasar",
+        "primary": false,
+        "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松"
+      }
+    ],
+    "gaps": [
+      {
+        "model": "Qwen4-35B-A3B",
+        "orgs": [
+          "Bartowski",
+          "huihui-ai",
+          "mradermacher",
+          "ikawrakow",
+          "AtomicChat"
+        ],
+        "reason": "这些发布方有 Qwen4-35B-A3B 的 GGUF/AWQ 仓库，但未公布可按同一协议逐档换算成\"相对原模型保持率\"的实测分（多为 PPL/KLD 单指标或一致率，口径与任务分不同），故未纳入保真度散点。"
+      }
+    ]
+  }
+}
