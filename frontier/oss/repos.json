@@ -7650,6 +7650,671 @@
       ],
       "verifiedAt": "2026-11-21",
       "verifiedScope": "repo-existence-and-last-push"
+    },
+    {
+      "id": "candle",
+      "name": "Candle",
+      "owner": "huggingface",
+      "repo": "candle",
+      "url": "https://github.com/huggingface/candle",
+      "docs": "https://github.com/huggingface/candle#readme",
+      "summary": "Hugging Face 出品的 Rust 极简机器学习框架：无 Python 依赖，可在本地、服务器与浏览器（WASM）跑推理与微调。",
+      "why": [
+        "Rust 编写、零 Python 依赖，部署成独立二进制很轻。",
+        "支持 WASM 与 CUDA/Metal，浏览器和本地都能跑。",
+        "Hugging Face 官方维护，与 Hub 权重生态贴合。"
+      ],
+      "notFor": [
+        "要训练大规模模型、要最全算子覆盖，PyTorch 生态更成熟。",
+        "只想点开即用，不打算接触 Rust 工具链。"
+      ],
+      "scene": "local-inference",
+      "tier": "start",
+      "order": 60,
+      "catalogOnly": false,
+      "tags": [
+        "Rust",
+        "Apache-2.0",
+        "本地推理",
+        "WASM"
+      ],
+      "alternatives": [
+        "llama-cpp",
+        "mlc-llm",
+        "onnx-runtime"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读 README，确认 Rust 工具链与目标平台（CPU/CUDA/Metal/WASM）。",
+        "用官方示例加载一个小模型跑通推理。",
+        "换成自己的权重，测显存/内存与延迟。"
+      ],
+      "deps": "Rust 工具链；模型权重从 Hugging Face Hub 获取；GPU 需对应 CUDA/Metal 后端。",
+      "licenseNote": "Apache-2.0；模型权重、数据集各有独立许可，商用前逐项核对。",
+      "summaryEn": "A minimalist Rust ML framework from Hugging Face: no Python runtime, inference and fine-tuning locally, on servers or in the browser via WASM.",
+      "whyEn": [
+        "Written in Rust with no Python dependency; ships as a lightweight binary.",
+        "Supports WASM plus CUDA/Metal, so it runs in the browser and on-device.",
+        "Maintained by Hugging Face and close to the Hub weight ecosystem."
+      ],
+      "notForEn": [
+        "Large-scale training or the widest operator coverage — PyTorch is more mature.",
+        "Users who want point-and-click without a Rust toolchain."
+      ],
+      "firstRunEn": [
+        "Read the README; confirm the Rust toolchain and target backend (CPU/CUDA/Metal/WASM).",
+        "Run the official example with a small model.",
+        "Swap in your own weights and measure memory and latency."
+      ]
+    },
+    {
+      "id": "tokenizers",
+      "name": "Tokenizers",
+      "owner": "huggingface",
+      "repo": "tokenizers",
+      "url": "https://github.com/huggingface/tokenizers",
+      "docs": "https://huggingface.co/docs/tokenizers/index",
+      "summary": "Hugging Face 的高性能分词器：Rust 内核、Python/Rust/Node 绑定，训练与推理都快，是 Transformers 的底层组件。",
+      "why": [
+        "Rust 内核，分词吞吐高，适合大语料预处理。",
+        "支持 BPE/WordPiece/Unigram，能从头训练词表。",
+        "与 Transformers 深度集成，权重卡可直接复用。"
+      ],
+      "notFor": [
+        "只是调用现成模型，不关心分词实现。",
+        "需要分词器之外的完整 NLP 流水线。"
+      ],
+      "scene": "local-inference",
+      "tier": "start",
+      "order": 61,
+      "catalogOnly": false,
+      "tags": [
+        "Rust",
+        "Apache-2.0",
+        "分词",
+        "预处理"
+      ],
+      "alternatives": [
+        "sentencepiece",
+        "transformers"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读文档，选定预训练 tokenizer 或准备训练语料。",
+        "用官方示例编码/解码一轮，核对特殊 token。",
+        "接入自己的数据处理脚本，测吞吐。"
+      ],
+      "deps": "Rust 内核；Python/Rust/Node 绑定任选；训练需语料文件。",
+      "licenseNote": "Apache-2.0；词表文件可能带模型方自己的条款。",
+      "summaryEn": "Hugging Face’s high-performance tokenizer: Rust core with Python/Rust/Node bindings, fast for both training and inference, and the engine under Transformers.",
+      "whyEn": [
+        "Rust core delivers high throughput for large-corpus preprocessing.",
+        "BPE, WordPiece and Unigram with trainable vocabularies.",
+        "Deep Transformers integration; model-card tokenizers are reusable."
+      ],
+      "notForEn": [
+        "You just call hosted models and never touch tokenization.",
+        "You need a full NLP pipeline beyond tokenization."
+      ],
+      "firstRunEn": [
+        "Pick a pretrained tokenizer or prepare a training corpus.",
+        "Encode and decode one round; check special tokens.",
+        "Wire into your data script and measure throughput."
+      ]
+    },
+    {
+      "id": "tei",
+      "name": "Text Embeddings Inference",
+      "owner": "huggingface",
+      "repo": "text-embeddings-inference",
+      "url": "https://github.com/huggingface/text-embeddings-inference",
+      "docs": "https://huggingface.co/docs/text-embeddings-inference/index",
+      "summary": "Hugging Face 的向量/序列分类推理服务：Rust 编写， screened pooling、批处理与量化，OpenAI 兼容 API。",
+      "why": [
+        "自托管 embedding 服务，数据不出内网。",
+        "Rust 实现，吞吐与显存表现好。",
+        "兼容常见客户端，替换云端 embedding 成本低。"
+      ],
+      "notFor": [
+        "只需偶尔几条向量，直接用本地库更简单。",
+        "要跑生成式大模型，它不是文本生成服务。"
+      ],
+      "scene": "local-inference",
+      "tier": "prod",
+      "order": 62,
+      "catalogOnly": false,
+      "tags": [
+        "Rust",
+        "Apache-2.0",
+        "向量检索",
+        "服务"
+      ],
+      "alternatives": [
+        "infinity",
+        "fastembed"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读文档，选 CPU/GPU 镜像与 embedding 模型。",
+        "用 Docker 起服务，跑一次 /embed 请求。",
+        "接上向量库，测批量吞吐与显存。"
+      ],
+      "deps": "Docker 或 Rust 工具链；embedding 模型权重；GPU 需 CUDA。",
+      "licenseNote": "Apache-2.0； embedding 模型权重另有许可。",
+      "summaryEn": "Hugging Face’s embedding and sequence-classification server in Rust: optimized pooling, batching and quantization with an OpenAI-compatible API.",
+      "whyEn": [
+        "Self-hosted vector service keeps data inside your network.",
+        "Rust implementation with strong throughput and memory use.",
+        "Compatible clients make it a low-friction replacement for hosted embeddings."
+      ],
+      "notForEn": [
+        "A handful of vectors — a local library is simpler.",
+        "Text generation; this is not an LLM serving engine."
+      ],
+      "firstRunEn": [
+        "Pick a CPU/GPU image and an embedding model from the docs.",
+        "Start with Docker and send one /embed request.",
+        "Connect a vector store and measure batch throughput and memory."
+      ]
+    },
+    {
+      "id": "datatrove",
+      "name": "DataTrove",
+      "owner": "huggingface",
+      "repo": "datatrove",
+      "url": "https://github.com/huggingface/datatrove",
+      "docs": "https://huggingface.co/docs/datatrove/index",
+      "summary": "Hugging Face 的数据处理流水线框架：把抓取、清洗、去重、过滤写成可组合的 Block，支持单机与分布式。",
+      "why": [
+        "把大模型预训练数据处理标准化，可复现。",
+        "Block 组合灵活，支持本地与 Slurm 集群。",
+        "FinWeb 等开源数据集的清洗管线就基于它。"
+      ],
+      "notFor": [
+        "只是处理几万行的小数据，Pandas 更直接。",
+        "需要图形化数据治理界面。"
+      ],
+      "scene": "training-finetune",
+      "tier": "prod",
+      "order": 63,
+      "catalogOnly": false,
+      "tags": [
+        "Python",
+        "Apache-2.0",
+        "数据处理",
+        "预训练"
+      ],
+      "alternatives": [
+        "datasets",
+        "spark"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读文档，理解 Document / Block / Pipeline 三段式。",
+        "用官方示例跑一个本地小规模流水线。",
+        "换成自己的数据源，先验证去重与过滤规则。"
+      ],
+      "deps": "Python；本地磁盘或对象存储；大规模需 Slurm/分布式执行器。",
+      "licenseNote": "Apache-2.0；被处理数据自身的许可另行判断。",
+      "summaryEn": "Hugging Face’s data-processing framework: composable blocks for download, cleaning, deduplication and filtering, on one machine or a cluster.",
+      "whyEn": [
+        "Standardizes reproducible pretraining data pipelines.",
+        "Composable blocks with local and Slurm executors.",
+        "Powers open datasets such as FineWeb."
+      ],
+      "notForEn": [
+        "Tens of thousands of rows — Pandas is more direct.",
+        "A graphical data-governance UI."
+      ],
+      "firstRunEn": [
+        "Learn the Document / Block / Pipeline model from the docs.",
+        "Run a small local pipeline from the example.",
+        "Point at your own data and validate dedup and filters first."
+      ]
+    },
+    {
+      "id": "nanotron",
+      "name": "Nanotron",
+      "owner": "huggingface",
+      "repo": "nanotron",
+      "url": "https://github.com/huggingface/nanotron",
+      "docs": "https://github.com/huggingface/nanotron#readme",
+      "summary": "Hugging Face 的极简 3D 并行大模型训练库：张量/流水/数据并行都显式可控，面向研究与可复现。",
+      "why": [
+        "代码薄、并行策略透明，适合研究训练机制。",
+        "3D 并行开箱即用，便于复现论文配置。",
+        "和 Transformers 权重格式互通。"
+      ],
+      "notFor": [
+        "只做微调，LLaMA-Factory/TRL 更省事。",
+        "要开箱即用的大规模训练平台。"
+      ],
+      "scene": "training-finetune",
+      "tier": "niche",
+      "order": 64,
+      "catalogOnly": false,
+      "tags": [
+        "Python",
+        "Apache-2.0",
+        "分布式训练",
+        "3D并行"
+      ],
+      "alternatives": [
+        "megatron-lm",
+        "deepspeed",
+        "torchtitan"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读 README，确认 GPU 数量与并行切分方案。",
+        "用官方配置跑一个小模型的冒烟训练。",
+        "逐步加数据并行/流水并行，观察吞吐。"
+      ],
+      "deps": "多 GPU（分布式训练）；PyTorch；并行配置需按硬件调整。",
+      "licenseNote": "Apache-2.0；训练数据与产出模型许可单独判断。",
+      "summaryEn": "Hugging Face’s minimal 3D-parallelism training library: explicit tensor/pipeline/data parallelism for reproducible research training.",
+      "whyEn": [
+        "Thin codebase with transparent parallelism, good for studying training mechanics.",
+        "3D parallelism out of the box for reproducing paper configs.",
+        "Interoperable with Transformers weight formats."
+      ],
+      "notForEn": [
+        "Fine-tuning only — LLaMA-Factory or TRL is simpler.",
+        "A turnkey large-scale training platform."
+      ],
+      "firstRunEn": [
+        "Read the README; confirm GPU count and parallelism layout.",
+        "Run a small smoke-training with the official config.",
+        "Add data/pipeline parallelism gradually and watch throughput."
+      ]
+    },
+    {
+      "id": "lighteval",
+      "name": "LightEval",
+      "owner": "huggingface",
+      "repo": "lighteval",
+      "url": "https://github.com/huggingface/lighteval",
+      "docs": "https://huggingface.co/docs/lighteval/index",
+      "summary": "Hugging Face 的一站式 LLM 评测工具：多种后端、数百个任务与自定义指标，单进程即可跑完整评测。",
+      "why": [
+        "支持本地 Transformers、vLLM、TGI 与 API 后端。",
+        "任务与指标可扩展，覆盖主流公开基准。",
+        "与 Hub 结果格式互通，便于复现对比。"
+      ],
+      "notFor": [
+        "在线服务可观测性（trace/成本），应看 Langfuse/Phoenix。",
+        "完全不跑基准、只看单轮问答。"
+      ],
+      "scene": "eval-observability",
+      "tier": "prod",
+      "order": 65,
+      "catalogOnly": false,
+      "tags": [
+        "Python",
+        "MIT",
+        "评测",
+        "基准"
+      ],
+      "alternatives": [
+        "lm-evaluation-harness",
+        "inspect-ai",
+        "deepeval"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读文档，选定后端（本地/API）。",
+        "跑一个小任务集验证环境与指标输出。",
+        "接入自己关心的基准，固定参数做对比。"
+      ],
+      "deps": "Python；被测模型（本地权重或 API 凭据）；GPU 视模型规模。",
+      "licenseNote": "MIT；各评测任务与数据集有独立许可。",
+      "summaryEn": "Hugging Face’s all-in-one LLM evaluation toolkit: multiple backends, hundreds of tasks and custom metrics in a single process.",
+      "whyEn": [
+        "Works with local Transformers, vLLM, TGI and API backends.",
+        "Extensible tasks and metrics covering common public benchmarks.",
+        "Hub-compatible result format for reproducible comparison."
+      ],
+      "notForEn": [
+        "Production trace/cost observability — use Langfuse or Phoenix.",
+        "One-off chat checks with no benchmark run."
+      ],
+      "firstRunEn": [
+        "Pick a backend from the docs.",
+        "Run a small task set to verify the environment and metrics.",
+        "Add your benchmarks and freeze parameters for comparison."
+      ]
+    },
+    {
+      "id": "lerobot",
+      "name": "LeRobot",
+      "owner": "huggingface",
+      "repo": "lerobot",
+      "url": "https://github.com/huggingface/lerobot",
+      "docs": "https://huggingface.co/docs/lerobot/index",
+      "summary": "Hugging Face 的机器人端到端学习库：统一数据集、策略模型与真实/仿真机器人接口，把具身智能流程开源化。",
+      "why": [
+        "数据采集、训练、评估到部署一条链打通。",
+        "接入 Hugging Face Hub 上的公开机器人数据集。",
+        "支持常见机械臂与仿真环境。"
+      ],
+      "notFor": [
+        "没有机器人硬件、也不做仿真研究。",
+        "只做纯语言/视觉任务。"
+      ],
+      "scene": "multimodal-visual",
+      "tier": "prod",
+      "order": 66,
+      "catalogOnly": false,
+      "tags": [
+        "Python",
+        "Apache-2.0",
+        "机器人",
+        "具身智能"
+      ],
+      "alternatives": [
+        "isaac-lab",
+        "gazebo"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读文档，确定仿真还是真机路线。",
+        "用官方示例加载一个公开数据集。",
+        "在小样本上跑通训练与评估，再接硬件。"
+      ],
+      "deps": "Python；机器人硬件或仿真环境；GPU 训练需 CUDA。",
+      "licenseNote": "Apache-2.0；硬件与第三方仿真器各有许可。",
+      "summaryEn": "Hugging Face’s end-to-end robot learning library: unified datasets, policies and real/sim robot interfaces for open embodied AI.",
+      "whyEn": [
+        "Covers data collection, training, evaluation and deployment.",
+        "Connects to public robot datasets on the Hugging Face Hub.",
+        "Supports common arms and simulation environments."
+      ],
+      "notForEn": [
+        "No robot hardware and no simulation research.",
+        "Pure language or vision tasks."
+      ],
+      "firstRunEn": [
+        "Decide between simulation and real hardware from the docs.",
+        "Load a public dataset with the official example.",
+        "Train and evaluate on a small sample before touching hardware."
+      ]
+    },
+    {
+      "id": "speech-to-speech",
+      "name": "Speech-to-Speech",
+      "owner": "huggingface",
+      "repo": "speech-to-speech",
+      "url": "https://github.com/huggingface/speech-to-speech",
+      "docs": "https://github.com/huggingface/speech-to-speech#readme",
+      "summary": "Hugging Face 的开源语音 agent 流水线：把 VAD、ASR、LLM、TTS 串成可本地跑的实时语音对话。",
+      "why": [
+        "开源可本地跑，语音数据不必上云。",
+        "模块化：可替换 ASR/LLM/TTS 各环节。",
+        "提供 Web 界面，便于快速体验。"
+      ],
+      "notFor": [
+        "只要转写或只要合成，用 whisper.cpp / Kokoro 更轻。",
+        "需要企业级 SLA 的电话系统。"
+      ],
+      "scene": "speech-audio",
+      "tier": "start",
+      "order": 67,
+      "catalogOnly": false,
+      "tags": [
+        "Python",
+        "Apache-2.0",
+        "语音对话",
+        "本地优先"
+      ],
+      "alternatives": [
+        "pipecat",
+        "livekit-agents"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读 README，确认模型与硬件（GPU 更顺）。",
+        "按官方步骤本地启动 Web 界面。",
+        "换用自己的语言/音色模型测延迟与断连。"
+      ],
+      "deps": "Python；ASR/LLM/TTS 模型权重；麦克风；GPU 推荐。",
+      "licenseNote": "Apache-2.0；各语音模型权重可能另有许可。",
+      "summaryEn": "Hugging Face’s open voice-agent pipeline: VAD, ASR, LLM and TTS chained into a real-time spoken dialogue you can run locally.",
+      "whyEn": [
+        "Runs locally so voice data need not leave your machine.",
+        "Modular: swap ASR, LLM and TTS components.",
+        "Ships a web UI for quick evaluation."
+      ],
+      "notForEn": [
+        "Transcription or synthesis alone — whisper.cpp or Kokoro is lighter.",
+        "Phone systems needing enterprise SLAs."
+      ],
+      "firstRunEn": [
+        "Read the README; confirm models and hardware (GPU recommended).",
+        "Start the local web UI with the official steps.",
+        "Swap in your language/voice models and check latency."
+      ]
+    },
+    {
+      "id": "open-r1",
+      "name": "Open-R1",
+      "owner": "huggingface",
+      "repo": "open-r1",
+      "url": "https://github.com/huggingface/open-r1",
+      "docs": "https://github.com/huggingface/open-r1#readme",
+      "summary": "Hugging Face 对 DeepSeek-R1 的完全开源复现：公开数据、训练脚本与评测，推动推理模型可复现研究。",
+      "why": [
+        "完整复现路线公开，可学习推理模型训练方法。",
+        "数据、脚本、评测都放在 Hub 与仓库。",
+        "社区活跃，便于跟进最新复现结果。"
+      ],
+      "notFor": [
+        "只想调用现成推理模型，不做训练研究。",
+        "算力有限又要完整复现 671B 级别。"
+      ],
+      "scene": "training-finetune",
+      "tier": "niche",
+      "order": 68,
+      "catalogOnly": false,
+      "tags": [
+        "Python",
+        "Apache-2.0",
+        "推理模型",
+        "复现"
+      ],
+      "alternatives": [
+        "open-thoughts",
+        "unsloth",
+        "trl"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读 README，确认目标模型规模与算力。",
+        "按官方脚本跑一个最小训练/评测流程。",
+        "对照公开结果，核对数据与超参。"
+      ],
+      "deps": "多 GPU；Python；训练数据与基座模型权重。",
+      "licenseNote": "Apache-2.0；训练数据与基座模型许可单独看。",
+      "summaryEn": "Hugging Face’s fully open reproduction of DeepSeek-R1: public data, training scripts and evaluations for reproducible reasoning research.",
+      "whyEn": [
+        "Open reproduction pipeline for studying reasoning-model training.",
+        "Data, scripts and evals live on the Hub and in the repo.",
+        "Active community tracking the latest reproduction results."
+      ],
+      "notForEn": [
+        "You just want to call a reasoning model, not train one.",
+        "Limited compute for a full 671B-scale reproduction."
+      ],
+      "firstRunEn": [
+        "Read the README; confirm target model size and compute.",
+        "Run a minimal training/eval pass with the official scripts.",
+        "Compare against public results and check data and hyperparameters."
+      ]
+    },
+    {
+      "id": "opik",
+      "name": "Opik",
+      "owner": "comet-ml",
+      "repo": "opik",
+      "url": "https://github.com/comet-ml/opik",
+      "docs": "https://www.comet.com/docs/opik/",
+      "summary": "Comet 开源的 LLM 追踪、评测与监控平台：trace 树、数据集实验、LLM 评审与生产看板，可完全自托管。",
+      "why": [
+        "追踪+评测+prompt 管理一体，Apache-2.0 可自托管。",
+        "内置幻觉/审核/RAG 质量等 LLM-as-judge 指标。",
+        "PyTest 集成，能把评测放进 CI。"
+      ],
+      "notFor": [
+        "离线单机只跑一次脚本，日志就够了。",
+        "不想维护数据库与后台服务。"
+      ],
+      "scene": "eval-observability",
+      "tier": "prod",
+      "order": 69,
+      "catalogOnly": false,
+      "tags": [
+        "Python/TypeScript",
+        "Apache-2.0",
+        "可观测",
+        "评测"
+      ],
+      "alternatives": [
+        "langfuse",
+        "phoenix",
+        "mlflow"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读文档，选自托管或托管方案。",
+        "用官方示例接入一条 trace。",
+        "建一个小数据集，跑一次 LLM-as-judge 评测。"
+      ],
+      "deps": "Docker/数据库（自托管）；被测应用 SDK；LLM API 或本地模型。",
+      "licenseNote": "Apache-2.0 全栈自托管；企业云功能另计。",
+      "summaryEn": "Comet’s open-source LLM tracing, evaluation and monitoring platform: trace trees, dataset experiments, LLM judges and production dashboards, fully self-hostable.",
+      "whyEn": [
+        "Tracing, evaluation and prompt management in one Apache-2.0 stack.",
+        "Built-in LLM-as-judge metrics for hallucination, moderation and RAG quality.",
+        "PyTest integration puts evaluations in CI."
+      ],
+      "notForEn": [
+        "An offline one-off script where logs are enough.",
+        "Teams that cannot operate a database-backed service."
+      ],
+      "firstRunEn": [
+        "Choose self-hosted or managed from the docs.",
+        "Instrument one trace with the official SDK.",
+        "Create a small dataset and run one LLM-as-judge evaluation."
+      ]
+    },
+    {
+      "id": "mcp-toolbox",
+      "name": "MCP Toolbox for Databases",
+      "owner": "googleapis",
+      "repo": "mcp-toolbox",
+      "url": "https://github.com/googleapis/mcp-toolbox",
+      "docs": "https://googleapis.github.io/mcp-toolbox/",
+      "summary": "Google 开源的数据库 MCP server：把数据库连接池、认证与工具定义集中管理，让 coding agent 安全查库。",
+      "why": [
+        "连接池与认证集中处理，不必把凭据交给 agent。",
+        "工具以配置定义，改 SQL 不改代码。",
+        "官方支持主流数据库与云上部署。"
+      ],
+      "notFor": [
+        "只是本地原型，直接用 SQLite 文件更简单。",
+        "不需要 agent 访问数据库。"
+      ],
+      "scene": "agent-frameworks",
+      "tier": "prod",
+      "order": 70,
+      "catalogOnly": false,
+      "tags": [
+        "Go",
+        "Apache-2.0",
+        "MCP",
+        "数据库"
+      ],
+      "alternatives": [
+        "supabase-mcp",
+        "postgres-mcp"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读文档，确认目标数据库与认证方式。",
+        "按官方配置启动 server 并连一个测试库。",
+        "在 MCP 客户端里调用一个只读工具验证。"
+      ],
+      "deps": "Go/二进制或 Docker；数据库连接与凭据；MCP 客户端。",
+      "licenseNote": "Apache-2.0；数据库本身与云服务的许可/计费另行看。",
+      "summaryEn": "Google’s open-source MCP server for databases: centralize connection pooling, auth and tool definitions so coding agents can query safely.",
+      "whyEn": [
+        "Pooling and auth are handled centrally, not handed to the agent.",
+        "Tools are defined in config; change SQL without changing code.",
+        "Official support for major databases and cloud deployment."
+      ],
+      "notForEn": [
+        "A local prototype where a SQLite file is simpler.",
+        "Agents that never need database access."
+      ],
+      "firstRunEn": [
+        "Confirm the target database and auth method from the docs.",
+        "Start the server against a test DB with the official config.",
+        "Call one read-only tool from your MCP client."
+      ]
+    },
+    {
+      "id": "markitdown",
+      "name": "MarkItDown",
+      "owner": "microsoft",
+      "repo": "markitdown",
+      "url": "https://github.com/microsoft/markitdown",
+      "docs": "https://github.com/microsoft/markitdown#readme",
+      "summary": "微软开源的文件转 Markdown 工具：PDF、Office、图片、音频、HTML 等转结构化 Markdown，便于喂给 LLM。",
+      "why": [
+        "格式覆盖广，输出对 LLM 友好。",
+        "可作为库或 CLI 使用，也能当 MCP 工具。",
+        "微软官方维护，更新活跃。"
+      ],
+      "notFor": [
+        "需要逐像素保真的文档转换。",
+        "只是读纯文本文件。"
+      ],
+      "scene": "rag-knowledge",
+      "tier": "start",
+      "order": 71,
+      "catalogOnly": false,
+      "tags": [
+        "Python",
+        "MIT",
+        "文档转换",
+        "RAG"
+      ],
+      "alternatives": [
+        "docling",
+        "unstructured"
+      ],
+      "verifiedAt": "2026-12-06",
+      "firstRun": [
+        "读 README，确认要转换的格式与依赖。",
+        "pip 安装后转一个 PDF/Office 样例。",
+        "接入自己的 RAG 流程，检查表格/标题结构。"
+      ],
+      "deps": "Python；部分格式需额外依赖（如 PDF/OCR）。",
+      "licenseNote": "MIT；被转换文档自身的版权与保密要求另行判断。",
+      "summaryEn": "Microsoft’s open-source file-to-Markdown tool: PDF, Office, images, audio and HTML into LLM-friendly structured Markdown.",
+      "whyEn": [
+        "Wide format coverage with LLM-friendly output.",
+        "Usable as a library, CLI or MCP tool.",
+        "Officially maintained by Microsoft with active updates."
+      ],
+      "notForEn": [
+        "Pixel-perfect document conversion.",
+        "Reading plain text files."
+      ],
+      "firstRunEn": [
+        "Check the formats and dependencies in the README.",
+        "pip install and convert one PDF/Office sample.",
+        "Wire into your RAG flow and inspect table/heading structure."
+      ]
     }
   ]
 }
