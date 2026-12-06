@@ -1,0 +1,29 @@
+{
+  "_comment": "C0 body translation · copilotkit (2026-12-06). Agent frontend stack on AG-UI; eight axes, three unknowns, related and sources aligned with the source profile.",
+  "axes": {
+    "model_access": "It binds to no model: bring an existing agent (LangGraph, CrewAI, Google ADK, Claude Agent SDK or its built-in agent) and keep models and keys on the agent side. CopilotKit turns agent events into a frontend experience.",
+    "runtime": "Frontend SDKs talk to the agent backend over AG-UI: React / Next.js GA, with Angular, Vue and React Native supported; Slack / Teams go through Channels. Intelligence can be cloud-hosted or self-hosted in Kubernetes, a VPC or an air-gapped environment.",
+    "local_files": "It does not scan the local workspace. The agent and UI read and write application state; frontend tool calls run code you own, so data stays in your application. The Inspector is a localhost-only debug overlay.",
+    "background": "AG-UI Streams restore conversations, generative UI and live run state after reloads, devices and sessions. Long-running execution and resume belong to your agent backend; CopilotKit has no shutdown-resistant queue of its own.",
+    "tools": "Chat components, generative UI (registered components, declarative A2UI specs or sandboxed MCP Apps), shared state, HITL approval, frontend tools, Voice, WebMCP and Inspector. AG-UI 1.0 is the underlying protocol, maintained largely by the same team.",
+    "context": "Shared state lets the agent and UI read and write the same live state; AG-UI Streams preserve conversation and UI state. Continual learning turns real usage into reviewable Skills, and Intelligence adds cross-session user memory. Window limits depend on your model.",
+    "permissions": "The MIT stack supports HITL: an agent can pause for user confirmation before acting. Intelligence is commercial; whether data leaves your boundary depends on cloud vs self-hosted deployment. Tool-call permission boundaries are defined by your frontend tool code.",
+    "fit": "Fits teams turning an existing agent into a usable product with chat, generative UI, shared state and human approval. Not for backend-only orchestration or API agents with no frontend; use an agent framework directly there."
+  },
+  "runs": "No end-to-end multi-framework integration test was run for this profile; conclusions cover only officially documented framework support, protocol features and license layering.",
+  "unknowns": "- Feature-by-feature differences between self-hosted and cloud Intelligence\n- Session retention time and storage limits of AG-UI Streams\n- Mainland reliability of npm installs and documentation access",
+  "related": [
+    "Claude Code — a coding client that can scaffold CopilotKit integrations.",
+    "Cursor — another coding client supported by the onboarding flow."
+  ],
+  "sources": [
+    "CopilotKit · official documentation",
+    "CopilotKit/CopilotKit · README",
+    "CopilotKit/CopilotKit · Releases",
+    "CopilotKit · official pricing page",
+    "AG-UI · protocol documentation"
+  ],
+  "sections": {
+    "变更记录说明": "The official README maintains a What's New table with a full changelog; version details are in GitHub Releases."
+  }
+}
