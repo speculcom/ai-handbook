@@ -1,0 +1,27 @@
+{
+  "_comment": "C0 正文英译 · yogurt（2026-12-06）。本地会议笔记；八维全译，related 4 行 / sources 4 条对齐源侧。",
+  "axes": {
+    "model_access": "Bundled local models: transcription uses whisper.cpp, or Apple SpeechAnalyzer on supported Macs. English and 24 other European languages use NVIDIA Parakeet; other languages use Whisper. Summaries and cross-meeting Q&A run on a local open-weight model through llama.cpp. Users do not pick models: setup selects one by machine memory (8 GB minimum; 16 GB+ usually gets a larger notes model). After the first download, everything runs offline.",
+    "runtime": "Desktop app for Mac (Apple silicon, macOS 14.4+), Windows 10 2004+ 64-bit, and Ubuntu 22.04+ 64-bit; Homebrew install on Mac. Audio is cached locally first; slow machines transcribe right after a meeting instead of live. Windows / Linux connect calendars via a private calendar link. Speaker naming works with Zoom, Teams and Meet.",
+    "local_files": "Takes the local microphone and system audio as input and reads a calendar link if you provide one; it does not scan workspace code. Recordings, transcripts, notes, settings and models all stay on the machine: ~/Library/Application Support/Yogurt on Mac, %APPDATA%\\Yogurt on Windows, ~/.config/Yogurt (or $XDG_CONFIG_HOME/Yogurt) on Linux. Audio saving can be turned off in settings.",
+    "background": "Live transcription during a meeting; on slow machines it switches to automatic post-meeting transcription and summarization, which is local asynchronous processing. There is no cloud queue or cross-device background task, and no server that keeps running after shutdown.",
+    "tools": "Built-in local MCP server: when enabled, other apps on the machine can read your notes, transcripts, saved audio and each meeting's calendar details (attendee names and emails). A custom vocabulary corrects names and terms. There is no general plugin marketplace and no official connector pushing notes to external SaaS.",
+    "context": "Cross-meeting Q&A with source citations is its main form of long-term context. The vendor does not publish a context window, an indexable meeting limit or vector-store details, so it should not be estimated like a general LLM context. Data volume depends on local disk and the chosen notes model.",
+    "permissions": "Requires microphone and system audio capture permission; on Mac, speaker naming uses calendar / contact information, and on Windows / Linux you supply a private calendar link. Enabling the local MCP server means local apps can read full meeting text and attendee emails — evaluate this carefully on shared machines. Recording consent is the user's responsibility; the vendor states this explicitly.",
+    "fit": "Fits: client calls, consulting, legal and board meetings whose audio cannot go to the cloud; teams wanting no account, offline use and on-device data. Not for: real-time collaborative note editing, cross-device cloud sync, mobile apps, or general dictation outside meetings; needs at least 8 GB RAM and disk space for local models."
+  },
+  "runs": "No transcription accuracy, speaker-identification or latency tests were run for this profile; conclusions cover only the officially published capability, privacy and platform surface.",
+  "unknowns": "- The meeting-count limit, vector store and context window for cross-meeting Q&A\n- Mainland availability of installers and stability of the update service\n- Speaker identification performance for meeting sources other than Zoom / Teams / Meet",
+  "related": [
+    "Otter — cloud transcription with a meeting bot, data in the cloud; Yogurt is local-first.",
+    "Fireflies — meeting-assistant SaaS, the opposite of Yogurt's local-first stance.",
+    "Wispr Flow — dictation for typing, not meeting notes; both emphasize local use and privacy.",
+    "Whisper — the open-source base used in Yogurt's transcription chain."
+  ],
+  "sources": [
+    "Yogurt · official site",
+    "Yogurt · GitHub README (capabilities / privacy / storage paths)",
+    "Yogurt · GitHub Releases (installers and changelog)",
+    "Yogurt · LICENSE (MIT)"
+  ]
+}
