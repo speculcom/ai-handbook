@@ -1,0 +1,28 @@
+{
+  "_comment": "C0 body translation · opik (2026-12-06). Self-hostable LLM observability/evaluation; eight axes, four unknowns, related and sources aligned with the source profile.",
+  "axes": {
+    "model_access": "The platform produces no content of its own; it observes whatever models you connect. OpenAI, Anthropic, Gemini, Bedrock, Ollama, DeepSeek, Groq and others have official integrations, and OpenTelemetry or REST can reach self-hosted services.",
+    "runtime": "Comet Cloud or self-hosted. Self-host with Docker Compose (./opik.sh, then localhost:5173) or Kubernetes and Helm; backend, web app, tracing, datasets, evaluation and prompt management live in the same repository.",
+    "local_files": "It does not read the local codebase; traces arrive through SDKs, REST or OpenTelemetry. Self-hosted data lands in container volumes and databases. The README gives no host mount paths, so verify them before deployment.",
+    "background": "Online evaluation rules and dashboards provide continuous production monitoring; datasets and experiments can run in CI. Queue, scheduler and worker design for batch evaluation is not stated in the README — do not read it as shutdown-resistant execution.",
+    "tools": "The @track decorator logs nested calls, tool executions and retrieval steps into a full trace tree. Python / TypeScript SDKs, REST and OpenTelemetry are joined by an official MCP server that lets Claude Code, Cursor and VS Code agents read traces, score outputs and run evaluations.",
+    "context": "Multi-step agent calls, tools and retrieval hang off the trace tree; traces and spans can carry feedback scores, and the dashboard tracks scores, trace counts and token trends. Sampling ratios and retention policies are not stated in the README.",
+    "permissions": "Self-hosting can keep data inside your own infrastructure, and Apache-2.0 covers the full platform; the cloud tier needs a Comet account and API key. The README does not detail RBAC / SSO, redaction or retention, but states containers run as non-root users.",
+    "fit": "Fits teams that want tracing, evaluation, prompt management and production monitoring in one platform with a self-hosting option. Not for a single hosted red-team service or teams unwilling to configure judge-model credentials."
+  },
+  "runs": "No self-host deployment or evaluation-latency test was run for this profile; conclusions cover only officially documented integration, deployment and licensing surfaces.",
+  "unknowns": "- Host mount paths and volume names for self-hosted data\n- Queue, worker and retry design of online evaluation\n- RBAC / SSO, redaction and retention implementation\n- Feature-by-feature differences between cloud and self-hosted tiers",
+  "related": [
+    "LangGraph — a framework whose agent runs are often observed with Opik.",
+    "LangChain — another common source of traces for the platform."
+  ],
+  "sources": [
+    "Opik · official documentation",
+    "comet-ml/opik · README",
+    "comet-ml/opik · Releases",
+    "comet-ml/opik · LICENSE"
+  ],
+  "sections": {
+    "变更记录说明": "No standalone changelog page; changes are tracked in the official Releases. This profile uses the releases plus the README fetched on 2026-12-06."
+  }
+}
