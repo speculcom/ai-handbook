@@ -1253,5 +1253,31 @@
     "Treating eve as a hosted runtime — it is a framework; Workflows, Sandbox and Connect are a separate managed layer",
     "Reading 1.0 as just a version number — 1.0 carries breaking changes; read the changelog before upgrading",
     "Using GitHub stars as a production-maturity signal — this is a new framework that went from public preview to 1.0; run your own evaluation first"
+  ],
+  "wispr-flow": [
+    "Treating the vendor's accuracy numbers as third-party benchmark results — Canto-2 error rates and difficult-word lift are Wispr's own evaluation, not a Hugging Face leaderboard placement",
+    "Assuming the 14-language list means equal quality everywhere — the headline improvement is on English and the aggregate average; per-language coverage is not published",
+    "Reading '10× Canto-1' as 10× accuracy — it is a model-scale claim; the measurable change is the error rate, not a tenfold quality jump"
+  ],
+  "yogurt": [
+    "Transcription accuracy depends on the machine: slower computers fall back to a smaller Whisper model, with more errors outside English",
+    "Once the local MCP server is on, local apps can read full meeting text and attendee emails — do not enable it casually on a shared machine",
+    "Speaker naming depends on Zoom / Teams / Meet and platform support; other meeting sources are not promised",
+    "\"No bot in your call\" means no meeting bot is sent, but your machine still captures audio; recording consent remains yours"
+  ],
+  "serena": [
+    "Assuming Serena brings its own model — it only provides tools; the MCP client does the reasoning",
+    "Treating cross-file rename as universal — file and directory moves require the paid JetBrains backend",
+    "Installing from an outdated MCP marketplace command — the official README explicitly warns against it"
+  ],
+  "copilotkit": [
+    "Assuming CopilotKit brings a model — it is the agent-to-user interface layer, not the reasoner",
+    "Treating AG-UI Streams as server-side persistence — long tasks still belong to your backend",
+    "Expecting continual learning in the open-source stack — it is part of commercial Intelligence"
+  ],
+  "opik": [
+    "Assuming the open source is only an SDK — server, web app and core evaluation are Apache-2.0 too",
+    "Treating self-hosting as zero-config — paths, queues and permission models are not documented in the README",
+    "Treating judge scores as a built-in model — scoring uses credentials you configure"
   ]
 }
