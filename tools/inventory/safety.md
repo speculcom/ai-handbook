@@ -3,10 +3,11 @@
 > 去向枚举：`已有` / `待建`（P1>P2>P3）/ `只进nav` / `不收`（必须带理由）。
 > 收录标准与边界裁决见 [categories.md §11](../categories.md)：主轴是安全/评测语义（护栏 rails、红队探针、脱敏算子、内容凭证、评测与观测）归本类；模型本体按「模型不是产品」不收；通用编排 SDK 归 framework。
 > 形态只用 `web` / `cloud` / `local-app` / `cli` 四种；六条线在不同层，不做横向排名。
-> 本类现有档案 25 份（三组并行建档：护栏与内容过滤 / 评测与观测 / 红队与数据合规，来源均为 2026-11-06 直抓核验）。
+> 本类现有档案 26 份（三组并行建档：护栏与内容过滤 / 评测与观测 / 红队与数据合规，来源均为 2026-11-06 直抓核验；2026-12-06 补录 Opik）。
 
 | 工具 | 厂商 | 官方 URL | 去向 | 档案 id | 理由/备注 |
 |---|---|---|---|---|---|
+| Opik | Comet | https://github.com/comet-ml/opik | 已有 | opik | 2026-12-06 补录 · 可自托管 LLM 评测与观测平台 · 官方 README 与 GitHub API 核实 |
 | NeMo Guardrails | NVIDIA | https://docs.nvidia.com/nemo/guardrails/ | 已有 | nemo-guardrails | 护栏与内容过滤 · local-app；档案 sources 14 条全部直抓 200（docs 11 + releases + PyPI + 仓库页）；最近官方发布 v0.24.1（PyPI 2026-09-16）→ lifecycle maintenance |
 | Azure AI Content Safety | Microsoft | https://azure.microsoft.com/en-us/products/ai-services/ai-content-safety | 已有 | azure-ai-content-safety | 护栏与内容过滤 · cloud；档案 sources 9 条全部直抓 200（learn 5 页 + Foundry 护栏页 + 容器页 + What's new + 定价页）；容器与 groundedness 2027-04-30 退役在册 |
 | Amazon Bedrock Guardrails | Amazon Web Services | https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html | 已有 | bedrock-guardrails | 护栏与内容过滤 · cloud；档案 sources 7 条全部直抓 200（护栏主页 / 支持区域与模型 / tier / data-protection / data-retention / 文档历史 / 定价页）；**替换 openai-moderation-api**：platform.openai.com、openai.com、developers.openai.com、cookbook（跳转 developers 域）、help.openai.com 当日全部 403，官方正文取不到，故按同线换候选；此 id 不在 _category.md 的 18 份在册名单里，需人工并入 |
