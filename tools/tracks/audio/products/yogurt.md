@@ -94,6 +94,6 @@ cn:
 ## 相关条目
 
 - [Otter](./otter.md) — 云端会议转写与机器人入会，数据留云侧；Yogurt 走本地路线。
-- [Fireflies](./fireflies-ai.md) — 会议助手 SaaS，与 Yogurt 的本地优先定位相反。
+- [Fireflies](../office/products/fireflies-ai.md) — 会议助手 SaaS，与 Yogurt 的本地优先定位相反。
 - [Wispr Flow](./wispr-flow.md) — 输入层听写，不是会议笔记；两者都强调本地与隐私。
 - [Whisper](./whisper.md) — Yogurt 转写链路用到的开源基座对照。
