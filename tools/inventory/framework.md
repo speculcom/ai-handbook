@@ -6,6 +6,7 @@
 
 | 工具 | 厂商 | 官方 URL | 去向 | 档案 id | 理由/备注 |
 |---|---|---|---|---|---|
+| CopilotKit | CopilotKit | https://github.com/CopilotKit/CopilotKit | 已有 | copilotkit | 2026-12-06 补录 · AG-UI 上的 agent 前端栈 · 官方 README 与 GitHub API 核实 |
 | AG2（AutoGen 社区延续） | AG2 社区 | https://ag2.ai | 已有 | ag2 | ⚠ 与 microsoft/autogen 的关系建档时按官方口径写清 |
 | Claude Agent SDK | Anthropic | https://docs.claude.com/en/api/agent-sdk/overview | 已有 | claude-agent-sdk | |
 | Codex SDK | OpenAI | https://developers.openai.com/codex/sdk | 已有 | codex-sdk | |
@@ -63,5 +64,5 @@
 - nav 里 Dify / Coze / AutoGPT / Flowise / Langflow / n8n / Manus / Relevance AI / Superagent / Botpress / SmythOS / 百宝箱 **不归本大类**——低代码搭 agent 应用归 `automation`（T12 清单收编）。
 - T23 建档批已落地 7 份（P1 1 + P2 5 + P3 补位 1：Letta）。Strands 仓现名 strands-agents/harness-sdk（旧 sdk-python redirect，2026-10-21 直抓核验）。
 - **C6-6（2026-10-31）：P3 最后 5 行全部建档（22→27）——framework 大类 inventory 全部销账**，转入维护常态。
-- 「已有」43 行 = `tracks/framework/products/` 现有档案全集（孤儿检查守）。
+- 「已有」44 行 = `tracks/framework/products/` 现有档案全集（孤儿检查守；含 2026-12-06 补录 CopilotKit）。
 - completeness 现值 framework 94/120 的 26 缺口全部是「官方未声明/未知」类合法终态（见 2026-10-21 日志），不影响去向判定。
