@@ -6,6 +6,7 @@
 
 | 工具 | 厂商 | 官方 URL | 去向 | 档案 id | 理由/备注 |
 |---|---|---|---|---|---|
+| Serena | oraios | https://github.com/oraios/serena | 已有 | serena | 2026-12-06 补录 · 符号级 MCP 编码工具集 · 官方 README 与 GitHub API 核实 |
 | Context7 | Upstash | https://context7.com | 已有 | context7 | |
 | everything（参考示例） | modelcontextprotocol | https://github.com/modelcontextprotocol/servers | 已有 | everything | 官方 reference |
 | fetch | modelcontextprotocol | https://github.com/modelcontextprotocol/servers | 已有 | fetch | 官方 reference |
@@ -46,7 +47,7 @@
 
 ## 备注
 
-- 「已有」32 行 = `tracks/mcp/products/` 现有档案全集（孤儿检查守）。
+- 「已有」33 行 = `tracks/mcp/products/` 现有档案全集（孤儿检查守；含 2026-12-06 补录 Serena）。
 - MCP 特有三维（transport/auth/scope）见 `tracks/mcp/taxonomy/`——建档时逐条挂官方文档。
 - 官方 servers 仓的 **archived 区**（2026-10-21 直抓 README 核验）：AWS KB Retrieval / Brave Search（已由官方 `@brave/brave-search-mcp-server` 接替）/ EverArt / GitHub（旧参考版）/ GitLab / Google Drive / Google Maps / **PostgreSQL** / **Puppeteer** / Redis / **Sentry（参考版）** / **Slack（参考版，转 Zencoder 维护）** / SQLite——官方自己不再维护，收进来会误导选型，全部「不收」或转收厂商官方版。现役 reference 只有 7 个（Everything/Fetch/Filesystem/Git/Memory/Sequential Thinking/Time）= 已有档案的官方来源。
 - 官方 README 明示：reference server 是**教学示例不是生产方案**；找服务器去 **MCP Registry**（registry 是候选池，收录仍按「官方自营或头部」标准）。
