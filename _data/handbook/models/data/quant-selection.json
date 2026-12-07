@@ -1908,9 +1908,9 @@
   },
   "ledger": {
     "meta": {
-      "entries": 17,
+      "entries": 18,
       "gaps": 7,
-      "numeric": 427,
+      "numeric": 434,
       "collected": "2026-12-06"
     },
     "entries": [
@@ -2186,6 +2186,27 @@
         "sourceKind": "quant-official",
         "sourceNoteZh": "Unsloth 官方文档，发布方自测表",
         "sourceNoteEn": "Publisher’s own official page / documentation with first-party measured table"
+      },
+      {
+        "id": "panel-qwen4-gsq",
+        "model": "Qwen4-35B-A3B",
+        "publisher": "ISTA-DASLab",
+        "datasetZh": "同测试绝对分数矩阵",
+        "datasetEn": "Same-benchmark score matrix",
+        "metrics": "AIME25, GPQA-Diamond, LiveCodeBench v6, 3-task mean",
+        "count": 20,
+        "coverage": "5 variants x 4 tests",
+        "protocolZh": "发布方自评：AIME25（10 次）/ GPQA-Diamond（3 次）/ LiveCodeBench v6（3 次）+ 三项任务均值，reasoning effort xhigh；基线为同卡 BF16（95.33 / 88.72 / 70.86，任务均值 84.97）。体积列取 llama.cpp -ngl 99 的 On GPU 权重，不含系统内存中的 1.02GB token embedding 与 40.96GB n-gram 表；GGUF 模型文件另大 1.51GB。",
+        "protocolEn": "Publisher self-evaluation: AIME25 (10 runs), GPQA-Diamond and LiveCodeBench v6 (3 runs each), plus the 3-task mean, all at reasoning effort xhigh. Baseline is the same-card BF16 (95.33 / 88.72 / 70.86; task mean 84.97). Size is the On GPU weight under llama.cpp -ngl 99, excluding the 1.02GB token embedding and the 40.96GB n-gram table, both kept in system RAM; the GGUF model file is 1.51GB larger.",
+        "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "verifiedVia": "https://github.com/IST-DASLab/GSQ-RCO-eval",
+        "statusZh": "已核对（发布方文本表）",
+        "statusEn": "Verified (publisher text table)",
+        "noteZh": "每个量化档还需一个共享 n-gram 表：BF16 40.96GB 或 Q8_0 21.76GB，常驻系统内存而非显存；本卡所有结果均用 BF16 表，Q8_0 表未评测。IQ3_XXS 与 IQ3_S 的任务均值差 0.35 分，在误差范围内；体积列是 VRAM 权重，不是下载体积。",
+        "noteEn": "Every build needs a shared n-gram table: BF16 40.96GB or Q8_0 21.76GB, resident in system RAM rather than VRAM. All card results use the BF16 table; the Q8_0 table was not benchmarked. IQ3_XXS and IQ3_S differ by 0.35 task-average points, within noise. Size is VRAM weight, not download size.",
+        "sourceKind": "quant-official",
+        "sourceNoteZh": "ISTA-DASLab 官方 Hugging Face 模型卡",
+        "sourceNoteEn": "Publisher’s own Hugging Face model card with first-party measured table"
       },
       {
         "id": "panel-qwen4-official",
@@ -2795,6 +2816,74 @@
         "panel": "qwen4-ud",
         "primary": true,
         "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "GSQ-RCO IQ2_S",
+        "gb": 11.88,
+        "fidelity": 96.78,
+        "tests": 4,
+        "detail": {
+          "aime25": 96.9,
+          "gpqa": 97,
+          "lcb": 96.5,
+          "taskavg": 96.8
+        },
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "qwen4-gsq",
+        "primary": true,
+        "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "GSQ-RCO Q2_K_XL",
+        "gb": 12.96,
+        "fidelity": 97.73,
+        "tests": 4,
+        "detail": {
+          "aime25": 97.2,
+          "gpqa": 98.7,
+          "lcb": 97.3,
+          "taskavg": 97.7
+        },
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "qwen4-gsq",
+        "primary": true,
+        "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "GSQ-RCO IQ3_XXS",
+        "gb": 14.03,
+        "fidelity": 99.6,
+        "tests": 4,
+        "detail": {
+          "aime25": 99.7,
+          "gpqa": 98.7,
+          "lcb": 100.5,
+          "taskavg": 99.6
+        },
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "qwen4-gsq",
+        "primary": true,
+        "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "q": "GSQ-RCO IQ3_S",
+        "gb": 15.11,
+        "fidelity": 99.27,
+        "tests": 4,
+        "detail": {
+          "aime25": 99,
+          "gpqa": 97.2,
+          "lcb": 101.9,
+          "taskavg": 99.1
+        },
+        "provider": "ISTA-DASLab GSQ-RCO",
+        "panel": "qwen4-gsq",
+        "primary": true,
+        "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积"
       },
       {
         "model": "Qwen3.8-27B",
