@@ -20,7 +20,7 @@
 | `mcp` | 给 AI 装的工具——MCP 服务器 |
 | `runner` | 本地模型运行器 |
 
-**为什么叫 atlas**：不是给你一堆工具名，是给你一张能给 282 个对象定位的地图。
+**为什么叫 atlas**：不是给你一堆工具名，是给你一张能给 287 个对象定位的地图。
 
 **三族分组**（首页卡片分组，不是目录层）：找现成的（coding / chat / image / video / audio /
 research / automation）· 自己搭（framework / runner）· 接上与跑起来（mcp）。三类东西该问的问题不同，不做横向排名。
@@ -38,7 +38,7 @@ research / automation）· 自己搭（framework / runner）· 接上与跑起�
 | 按 star / 流行度排序 | **不给总分排名** |
 | 抄官网宣传语 | 只记官方源可核验的能力边界 |
 | 没查到就留空 | **「未知」是合法答案**，并说明为什么 |
-| 一份名单 | **固定 8 维度 × 282 个对象**，可横向对比 |
+| 一份名单 | **固定 8 维度 × 287 个对象**，可横向对比 |
 | 链接失效无人知 | 每条判断挂官方源，附核验日期 |
 
 **核验快照，不冒充实时实测。**
@@ -140,8 +140,8 @@ tools/（ai-handbook 子树）
 │   │   └── products/           42 个对象
 │   ├── chat/                   AI 对话助手（21 个对象）
 │   ├── image/ · video/ · audio/  AI 创作三大类（15 + 14 + 17 个对象）
-│   ├── framework/              Agent 框架与运行时（43 个对象）
-│   ├── mcp/                    MCP 生态（多 3 个特有维度，32 个对象）
+│   ├── framework/              Agent 框架与运行时（44 个对象）
+│   ├── mcp/                    MCP 生态（多 3 个特有维度，33 个对象）
 │   └── research/ · automation/ · runner/  AI 搜索与研究、自动化、本地运行器（11 + 23 + 21 个对象）
 ├── protocols/                  实测协议（coding / framework / mcp 三套）
 ├── scripts/                    校验脚本（validate / audit / quality）
@@ -374,7 +374,7 @@ framework 的 31 个对象按**抽象层**分三组，这是本站对该大类�
 | [Veo（Google）](tracks/video/products/veo.md) | Google | cloud | verified | active |
 | [Vidu](tracks/video/products/vidu.md) | 生数科技（清华系） | web | verified | active |
 
-### AI 音频与语音 —— 17 份
+### AI 音频与语音 —— 19 份
 
 语音合成（TTS）、音乐生成、语音转写产品。
 
@@ -397,6 +397,8 @@ framework 的 31 个对象按**抽象层**分三组，这是本站对该大类�
 | [Suno](tracks/audio/products/suno.md) | Suno Inc. | web | verified | active |
 | [Udio](tracks/audio/products/udio.md) | Udio | web | verified | active |
 | [Whisper](tracks/audio/products/whisper.md) | OpenAI（开源） | local-app | verified | active |
+| [Wispr Flow](tracks/audio/products/wispr-flow.md) | Wispr Flow | web | verified | active |
+| [Yogurt](tracks/audio/products/yogurt.md) | Frigade | local-app | verified | active |
 
 ### AI 搜索与研究 —— 11 份
 
@@ -447,7 +449,7 @@ framework 的 31 个对象按**抽象层**分三组，这是本站对该大类�
 | [Voiceflow](tracks/automation/products/voiceflow.md) | Voiceflow | web | verified | active |
 | [Zapier](tracks/automation/products/zapier.md) | Zapier | web | verified | active |
 
-### Agent 框架与运行时 —— 43 份
+### Agent 框架与运行时 —— 44 份
 
 拿它拼自己的 agent：状态存哪、上下文怎么压、权限给到哪一档。
 
@@ -458,6 +460,7 @@ framework 的 31 个对象按**抽象层**分三组，这是本站对该大类�
 | [Agno（原 Phidata）](tracks/framework/products/agno.md) | Agno Inc. | harness | verified | active |
 | [Claude Agent SDK](tracks/framework/products/claude-agent-sdk.md) | Anthropic | harness | verified | active |
 | [Codex SDK](tracks/framework/products/codex-sdk.md) | OpenAI | harness | verified | active |
+| [CopilotKit](tracks/framework/products/copilotkit.md) | CopilotKit | harness | verified | active |
 | [CrewAI](tracks/framework/products/crewai.md) | CrewAI Inc | harness | verified | active |
 | [Deep Agents](tracks/framework/products/deepagents.md) | LangChain | harness | verified | active |
 | [Drake](tracks/framework/products/drake.md) | Robot Locomotion Group / MIT | harness | verified | active |
@@ -497,7 +500,7 @@ framework 的 31 个对象按**抽象层**分三组，这是本站对该大类�
 | [Vercel eve（1.0）](tracks/framework/products/vercel-eve.md) | Vercel | harness | partial | active |
 | [Webots](tracks/framework/products/webots.md) | Cyberbotics | local-app | verified | active |
 
-### 给 AI 装的工具 —— 32 份
+### 给 AI 装的工具 —— 33 份
 
 MCP 服务器与工具生态。
 
@@ -529,6 +532,7 @@ MCP 服务器与工具生态。
 | [Playwright MCP Server](tracks/mcp/products/playwright.md) | Microsoft | mcp | verified | active |
 | [Sentry MCP / Toolkit](tracks/mcp/products/sentry-mcp.md) | Sentry | mcp | verified | active |
 | [Sequential Thinking MCP Server](tracks/mcp/products/sequential-thinking.md) | Model Context Protocol | mcp | verified | active |
+| [Serena](tracks/mcp/products/serena.md) | oraios | mcp | verified | active |
 | [Shopify Dev MCP Server](tracks/mcp/products/shopify-mcp.md) | Shopify | mcp | verified | active |
 | [Slack MCP Server](tracks/mcp/products/slack-mcp.md) | Slack（Salesforce） | mcp | verified | active |
 | [Stripe Agent Toolkit / MCP](tracks/mcp/products/stripe-mcp.md) | Stripe | mcp | verified | active |
@@ -572,8 +576,8 @@ MCP 服务器与工具生态。
 <!-- STATS:BEGIN generated, do not edit -->
 | 项 | 实测值 |
 |---|---|
-| 档案总数 | 282 份 |
-| 大类分布 | coding 42 · chat 23 · image 15 · video 14 · audio 17 · research 11 · office 15 · automation 24 · framework 43 · mcp 32 · runner 21 · safety 25 |
-| 形态分布（form） | web 108 · harness 40 · mcp 32 · cli 30 · cloud 29 · local-app 23 · ide 19 · app 1 |
+| 档案总数 | 287 份 |
+| 大类分布 | coding 42 · chat 23 · image 15 · video 14 · audio 19 · research 11 · office 15 · automation 24 · framework 44 · mcp 33 · runner 21 · safety 26 |
+| 形态分布（form） | web 109 · harness 41 · mcp 33 · cli 30 · cloud 29 · local-app 25 · ide 19 · app 1 |
 | 对比维度 | 8 维（mcp 大类另加传输 / 认证 / 范围 3 维） |
 <!-- STATS:END -->
