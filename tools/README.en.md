@@ -146,8 +146,8 @@ tools/ (ai-handbook subtree)
 │   │   └── products/           42 objects
 │   ├── chat/                   chat assistants (21 objects)
 │   ├── image/ · video/ · audio/  three creation categories (15 + 14 + 17 objects)
-│   ├── framework/              agent frameworks & runtimes (43 objects)
-│   ├── mcp/                    MCP ecosystem (3 additional axes, 32 objects)
+│   ├── framework/              agent frameworks & runtimes (44 objects)
+│   ├── mcp/                    MCP ecosystem (3 additional axes, 33 objects)
 │   └── research/ · automation/ · runner/  search & research, automation, local runners (11 + 23 + 21 objects)
 ├── protocols/                  measurement protocols (coding / framework / mcp)
 ├── scripts/                    validators (validate / audit / quality)
@@ -389,7 +389,7 @@ Text/image-to-video generation and AI-native video editing
 | [Veo (Google)](tracks/video/products/veo.md) | Google | cloud | verified | active |
 | [Vidu](tracks/video/products/vidu.md) | Shengshu Technology (Tsinghua-linked) | web | verified | active |
 
-### Audio & voice — 17
+### Audio & voice — 19
 
 TTS, music generation, transcription products
 
@@ -412,6 +412,8 @@ TTS, music generation, transcription products
 | [Suno](tracks/audio/products/suno.md) | Suno Inc. | web | verified | active |
 | [Udio](tracks/audio/products/udio.md) | Udio | web | verified | active |
 | [Whisper](tracks/audio/products/whisper.md) | OpenAI (open source) | local-app | verified | active |
+| [Wispr Flow](tracks/audio/products/wispr-flow.md) | Wispr Flow | web | verified | active |
+| [Yogurt](tracks/audio/products/yogurt.md) | Frigade | local-app | verified | active |
 
 ### Search & research — 11
 
@@ -462,7 +464,7 @@ Visual AI-app builders and workflow automation platforms
 | [Voiceflow](tracks/automation/products/voiceflow.md) | Voiceflow | web | verified | active |
 | [Zapier](tracks/automation/products/zapier.md) | Zapier | web | verified | active |
 
-### Agent frameworks & runtimes — 43
+### Agent frameworks & runtimes — 44
 
 Building blocks for your own agent
 
@@ -473,6 +475,7 @@ Building blocks for your own agent
 | [Agno (formerly Phidata)](tracks/framework/products/agno.md) | Agno Inc. | harness | verified | active |
 | [Claude Agent SDK](tracks/framework/products/claude-agent-sdk.md) | Anthropic | harness | verified | active |
 | [Codex SDK](tracks/framework/products/codex-sdk.md) | OpenAI | harness | verified | active |
+| [CopilotKit](tracks/framework/products/copilotkit.md) | CopilotKit | harness | verified | active |
 | [CrewAI](tracks/framework/products/crewai.md) | CrewAI Inc | harness | verified | active |
 | [Deep Agents](tracks/framework/products/deepagents.md) | LangChain | harness | verified | active |
 | [Drake](tracks/framework/products/drake.md) | Robot Locomotion Group / MIT | harness | verified | active |
@@ -512,7 +515,7 @@ Building blocks for your own agent
 | [Vercel eve (1.0)](tracks/framework/products/vercel-eve.md) | Vercel | harness | partial | active |
 | [Webots](tracks/framework/products/webots.md) | Cyberbotics | local-app | verified | active |
 
-### Tools for your AI — 32
+### Tools for your AI — 33
 
 MCP servers and the tool ecosystem
 
@@ -544,6 +547,7 @@ MCP servers and the tool ecosystem
 | [Playwright MCP Server](tracks/mcp/products/playwright.md) | Microsoft | mcp | verified | active |
 | [Sentry MCP / Toolkit](tracks/mcp/products/sentry-mcp.md) | Sentry | mcp | verified | active |
 | [Sequential Thinking MCP Server](tracks/mcp/products/sequential-thinking.md) | Model Context Protocol | mcp | verified | active |
+| [Serena](tracks/mcp/products/serena.md) | oraios | mcp | verified | active |
 | [Shopify Dev MCP Server](tracks/mcp/products/shopify-mcp.md) | Shopify | mcp | verified | active |
 | [Slack MCP Server](tracks/mcp/products/slack-mcp.md) | Slack (Salesforce) | mcp | verified | active |
 | [Stripe Agent Toolkit / MCP](tracks/mcp/products/stripe-mcp.md) | Stripe | mcp | verified | active |
@@ -587,8 +591,8 @@ Desktop apps that run open-weight models on your machine
 <!-- STATS:BEGIN generated, do not edit -->
 | Item | Measured value |
 |---|---|
-| Total profiles | 282 |
-| By category | coding 42 · chat 23 · image 15 · video 14 · audio 17 · research 11 · office 15 · automation 24 · framework 43 · mcp 32 · runner 21 · safety 25 |
-| By form | web 108 · harness 40 · mcp 32 · cli 30 · cloud 29 · local-app 23 · ide 19 · app 1 |
+| Total profiles | 287 |
+| By category | coding 42 · chat 23 · image 15 · video 14 · audio 19 · research 11 · office 15 · automation 24 · framework 44 · mcp 33 · runner 21 · safety 26 |
+| By form | web 109 · harness 41 · mcp 33 · cli 30 · cloud 29 · local-app 25 · ide 19 · app 1 |
 | Comparison axes | 8 (the mcp category adds 3 more: transport / auth / scope) |
 <!-- STATS:END -->
