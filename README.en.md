@@ -48,9 +48,9 @@ Each subtree has its own `README.md` (content map, field schema, validator); thi
 | terms · Purpose (purposeTag) | learn 117 · apply 80 · guard 55 · judge 48 |
 | terms · Source entries (refs) | 840 |
 | terms · English coverage | 300 / 300 |
-| tools · Total profiles | 282 |
-| tools · By category | coding 42 · chat 23 · image 15 · video 14 · audio 17 · research 11 · office 15 · automation 24 · framework 43 · mcp 32 · runner 21 · safety 25 |
-| tools · By form | web 108 · harness 40 · mcp 32 · cli 30 · cloud 29 · local-app 23 · ide 19 · app 1 |
+| tools · Total profiles | 287 |
+| tools · By category | coding 42 · chat 23 · image 15 · video 14 · audio 19 · research 11 · office 15 · automation 24 · framework 44 · mcp 33 · runner 21 · safety 26 |
+| tools · By form | web 109 · harness 41 · mcp 33 · cli 30 · cloud 29 · local-app 25 · ide 19 · app 1 |
 | tools · Comparison axes | 8 (the mcp category adds 3 more: transport / auth / scope) |
 | models · Series | 11 |
 | models · Model repos (members) | 16 |
