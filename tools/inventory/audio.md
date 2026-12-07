@@ -3,10 +3,12 @@
 > 去向枚举：`已有` / `待建`（P1>P2>P3）/ `只进nav` / `不收`（必须带理由）。
 > 收录标准见 [categories.md §5](../categories.md)：TTS/音乐生成/转写是**主功能**；声音克隆的授权条款 permissions 维必答；音频 SDK 看官方定位归 framework 或 nav。
 > 候选来源交叉（≥2）：nav cat=gen 音频向约 10 条 + 计划候选名单 + 2026-10-21 官方核验补漏（23 个 URL 直抓）。
-> 本类现有档案 17 份（T6 升八维批 2 + T28 建档批 8 + C6-2 建档批 2 + C6-3 建档批 5）。
+> 本类现有档案 19 份（T6 升八维批 2 + T28 建档批 8 + C6-2 建档批 2 + C6-3 建档批 5 + 2026-12-06 补录 2）。
 
 | 工具 | 厂商 | 官方 URL | 去向 | 档案 id | 理由/备注 |
 |---|---|---|---|---|---|
+| Wispr Flow | Wispr AI | https://wisprflow.ai | 已有 | wispr-flow | 2026-12-06 补录 · 语音输入桌面应用 · 官方页与 GitHub API 核实 |
+| Yogurt | Frigade | https://github.com/FrigadeHQ/yogurt | 已有 | yogurt | 2026-12-06 补录 · MIT · 本地会议笔记（录音/转写/摘要本机）· 官方仓核实 |
 | Suno | Suno | https://suno.com | 已有 | suno | 直抓 200 |
 | ElevenLabs | ElevenLabs | https://elevenlabs.io | 已有 | elevenlabs | 直抓 200 |
 | Udio | Udio | https://www.udio.com | 已有 | udio | T28 落地 · 直连 200 · 版权和解转型期（UMG 2025-10-29/WMG 2025-11-19 官方公告直抓）· walled garden 方向 |
