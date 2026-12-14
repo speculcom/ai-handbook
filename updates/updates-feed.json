@@ -991,6 +991,15 @@
   },
   {
     "site": "models",
+    "date": "2026-12-03",
+    "url": "https://models.specul.com/2026.html#loopdrive",
+    "titleZh": "LoopDrive：千里科技联合清华等开源 21M 参数端到端智驾模型",
+    "titleEn": "LoopDrive: Qianli Tech and partners open a 21M-parameter end-to-end driving model",
+    "summaryZh": "千里科技联合清华 AIR、港理工、上交、同济 12-03 开源端到端智驾模型 LoopDrive（arXiv:2612.06316）：选择性循环 Transformer，12 层视觉编码器压成 5 个循环模块、4 层轨迹解码器并成 1 个共享模块，评分模块保持独立；相比 DrivoR 参数量 -48%（4100 万→2100 万）、前向计算 -16.5%，NAVSIM-v1 93.8 PDMS。论文、代码、权重全开源。来源：arXiv / 官方 GitHub。",
+    "summaryEn": "Qianli Tech with Tsinghua AIR, PolyU, SJTU and Tongji open-sourced LoopDrive on 3 December (arXiv:2612.06316): selectively looped Transformers compress a 12-layer vision encoder into 5 looped blocks and a 4-layer trajectory decoder into 1 shared block while the scorer stays separate; -48% parameters (41M→21M) and -16.5% compute vs DrivoR, 93.8 PDMS on NAVSIM-v1. Paper, code and weights all open. Source: arXiv / official GitHub."
+  },
+  {
+    "site": "models",
     "date": "2026-12-04",
     "titleZh": "Qwen4-35B-A3B：35B / 3B 激活，原生多模态开源",
     "titleEn": "Qwen4-35B-A3B: 35B / 3B active, native multimodal open weights",
@@ -1219,6 +1228,15 @@
   },
   {
     "site": "models",
+    "date": "2026-12-08",
+    "url": "https://models.specul.com/2026.html#paddleocr-vl-1-8",
+    "titleZh": "PaddleOCR-VL-1.8：百度开源 0.9B 文档解析模型，OmniDocBench 97.44",
+    "titleEn": "PaddleOCR-VL-1.8: Baidu open 0.9B document parsing model, 97.44 on OmniDocBench",
+    "summaryZh": "百度 12-08 开源 PaddleOCR-VL-1.8（0.9B 识别模型 + PP-DocLayoutV4 版面模型，Apache-2.0）：OmniDocBench v1.6 97.44%、MDPBench 91.02%（17 语言，全球首个破 90%）、生僻字识别 47.92%→98.91%；单次前向同步输出版面坐标与四项几何形变参数（零额外开销矫正）；单张 A100 每秒解析 4.34 页。来源：HF 官方模型卡 / 百度官方。",
+    "summaryEn": "Baidu open-sourced PaddleOCR-VL-1.8 on 8 December (0.9B recognizer + PP-DocLayoutV4 layout model, Apache-2.0): 97.44% on OmniDocBench v1.6, 91.02% on 17-language MDPBench (first above 90%), rare-character recognition 47.92%→98.91%; one forward pass outputs layout boxes plus four geometric distortion parameters; 4.34 pages/s on one A100. Source: official HF model card / Baidu."
+  },
+  {
+    "site": "models",
     "date": "2026-12-09",
     "url": "https://models.specul.com/2026.html#ideogram-4-6-dev",
     "titleZh": "Ideogram 4.6 dev 开放权重：9.3B 图像模型，fp8/nf4 单卡 24GB 可跑",
@@ -1261,6 +1279,15 @@
     "titleEn": "Nemotron-Cascade wins NeurIPS 2026 best paper: 14B cascaded RL beats its 671B teacher",
     "summaryZh": "NeurIPS 2026（第 40 届）主赛道四篇最佳论文之一授予英伟达 Nemotron-Cascade（论文 PDF 见 research.nvidia.com；模型 2025-12-08 发布，12-09 获奖消息公布，共 30709 篇有效投稿）。用分阶段逐领域串行强化学习 Cascade RL 替代多领域混训：RLHF→指令遵循→数学→竞赛编程→软件工程。论文称 14B Thinking 在 LiveCodeBench v5/v6 得 77.5%/74.6%，超过其 SFT 教师 DeepSeek-R1-0528（671B）的 74.8%/73.3%，并获 IOI 2025 银牌；权重、数据与配方全开放。数字为论文作者结果，本站未复现；获奖是对方法与开源路线的认可，不是新模型发布。",
     "summaryEn": "NeurIPS 2026 (40th edition) named NVIDIA's Nemotron-Cascade one of four main-track best papers (paper PDF at research.nvidia.com; the model was released 8 December 2025 and the award announced 9 December, from 30,709 valid submissions). It uses Cascade RL — sequential per-domain reinforcement learning (RLHF → instruction following → maths → competitive programming → software engineering) — instead of blended multi-domain training. The paper reports its 14B Thinking model scoring 77.5%/74.6% on LiveCodeBench v5/v6, above its 671B SFT teacher DeepSeek-R1-0528 (74.8%/73.3%), plus an IOI 2025 silver medal; weights, data and recipes are open. Figures are the authors', not reproduced here; the award recognises the method and open-source approach, not a new model release."
+  },
+  {
+    "site": "models",
+    "date": "2026-12-09",
+    "url": "https://models.specul.com/2026.html#grog3d",
+    "titleZh": "Grog3D：Meta 开源图生 3D 场景模型，无位姿照片补全整屋网格",
+    "titleEn": "Grog3D: Meta open image-to-3D scene model completing whole-room meshes from unposed photos",
+    "summaryZh": "Meta Reality Labs 12-09 在 Hugging Face 开源 Grog3D：输入若干无位姿照片/视频帧，VGGT-Ω 估计相机与点云，TRELLIS.2 生成器约束补全遮挡与盲区，输出完整场景网格（PLY，可选 PBR 材质 GLB）；三个 1.35B 流模型，48GB 显存本地可跑；合成数据训练，稀疏多视角重建基准领先 F1。FAIR 非商用研究许可（商用需另谈）。来源：HF 官方模型卡。",
+    "summaryEn": "Meta Reality Labs open-sourced Grog3D on Hugging Face on 9 December: from unposed photos/video frames, VGGT-Omega estimates cameras and points, then a TRELLIS.2-conditioned generator fills occluded and unseen regions into a complete scene mesh (PLY, optional PBR GLB); three 1.35B flow models, runs locally on 48GB VRAM; trained on synthetic data, leading F1 on sparse multi-view reconstruction. FAIR non-commercial research licence. Source: official HF model card."
   },
   {
     "site": "papers",
@@ -1360,6 +1387,15 @@
     "titleEn": "ACE Music v1 Flash: open music model, 8GB VRAM, 30-language singing",
     "summaryZh": "12-12 开源音乐模型 ACE Music v1 Flash，最低 8GB 显存可运行，输入文字/歌词生成最长 10 分钟、支持 30 种语言演唱的歌曲，支持翻唱与片段修改；官方称高端显卡几十秒生成完整歌曲。来源：官方/极客公园转述。",
     "summaryEn": "ACE Music v1 Flash, open-sourced 12 Dec, runs on 8GB VRAM and generates songs up to 10 minutes in 30 languages from text or lyrics, with cover and segment-edit support."
+  },
+  {
+    "site": "tools",
+    "date": "2026-12-12",
+    "url": "https://tools.specul.com/2026.html#deepseek-harness-rc1",
+    "titleZh": "DeepSeek Harness 0.3.0-rc.1：代码审阅页 + 办公连接器 + QQ/飞书群聊派活",
+    "titleEn": "DeepSeek Harness 0.3.0-rc.1: code review page, office connectors, QQ/Feishu tasking",
+    "summaryZh": "DeepSeek 12-12 发布智能体框架 DeepSeek Harness（dsh）0.3.0 首个候选版：新增代码审阅页（与智能体协作审阅 PR）、MCP/CLI 连接器管理（Linear、Notion、腾讯文档、飞书、企业微信、腾讯会议、钉钉）、实验性 IM 插件（QQ、Telegram、飞书、Lark 群聊/私聊向智能体派活）。MIT 许可，仍属开发者预览（SAFETY.md 标注未审计）。来源：GitHub 官方 Release / IT之家。",
+    "summaryEn": "DeepSeek released dsh 0.3.0-rc.1 on 12 December: a code-review page for PRs with an agent, MCP/CLI connector management (Linear, Notion, Tencent Docs, Feishu, WeCom, Tencent Meeting, DingTalk), and experimental IM plugins for QQ/Telegram/Feishu/Lark group and private tasking. MIT-licensed, still an unaudited developer preview. Source: official GitHub release / IT Home."
   },
   {
     "site": "models",
