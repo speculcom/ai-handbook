@@ -1513,5 +1513,14 @@
     "titleEn": "Nanolize: NVIDIA open-sourced method cutting 45–59% of code",
     "summaryZh": "英伟达研究院开源智能体方法 Nanolize，将编码智能体与测试设计智能体隔离（防止针对测试集作弊），从零重构开源项目，在保留完整功能前提下平均减少 45%–59% 代码量；代码已 GitHub 开源。来源：NVIDIA 官方/The Decoder。",
     "summaryEn": "NVIDIA Research open-sourced Nanolize, an agent method that separates coding and test-design agents (to prevent test-set gaming) and rewrites bloated open-source projects from scratch, cutting 45–59% of code while keeping full functionality."
+  },
+  {
+    "site": "models",
+    "date": "2026-12-14",
+    "url": "https://models.specul.com/2026.html#deepseek-v4-1-flash-1214",
+    "titleZh": "DeepSeek-V4.1-Flash-1214：基准大幅跃升 + CUA 自主操作电脑，权重 MIT 开源",
+    "titleEn": "DeepSeek-V4.1-Flash-1214: big benchmark jumps plus computer-use agents, MIT weights",
+    "summaryZh": "DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214（架构不变、权重更新）：英伟达 GPU 与昇腾 950DT 联合训练；五项基准较 1017 大幅跃升——Terminal-Bench 4.1 39.2→61.1、Terminal-Bench Science 11.3→46.5、SWE-sweep 4.9→13.1、OSWorld V2.1 74.9→83.3、THU-ResearchMath 42.7→65.7（官方口径，Claude Code 框架测 Coding、THU 为清华 65 题私有集）；并行工具调用压缩端到端耗时；强化 CUA 自主操作电脑（Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode 可调用）；内部评测 Internal-RSI-Infra-Bench 41.5%→48.1%、Internal-Ascend-Kernel-Bench 50.0%→65.3%。API 价格不变，权重 HF/ModelScope MIT 开源。来源：HF 官方模型卡 / DeepSeek 官方公告。",
+    "summaryEn": "DeepSeek released V4.1-Flash-1214 on the evening of 14 December (same architecture, new weights): jointly trained on NVIDIA GPUs and Ascend 950DT; five benchmarks jump vs 1017 — Terminal-Bench 4.1 39.2→61.1, Terminal-Bench Science 11.3→46.5, SWE-sweep 4.9→13.1, OSWorld V2.1 74.9→83.3, THU-ResearchMath 42.7→65.7 (official figures; coding tested in the Claude Code harness, THU is a private 65-problem Tsinghua set); parallel tool calling cuts end-to-end time; stronger computer-use agents (Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode); internal evals Internal-RSI-Infra-Bench 41.5%→48.1%, Internal-Ascend-Kernel-Bench 50.0%→65.3%. API price unchanged; MIT weights on HF/ModelScope. Source: official HF model card / DeepSeek announcement."
   }
 ]
