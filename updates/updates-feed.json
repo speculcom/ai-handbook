@@ -1522,5 +1522,41 @@
     "titleEn": "DeepSeek-V4.1-Flash-1214: big benchmark jumps plus computer-use agents, MIT weights",
     "summaryZh": "DeepSeek 12-14 晚发布 V4.1-Flash 迭代版 V4.1-Flash-1214（架构不变、权重更新）：英伟达 GPU 与昇腾 950DT 联合训练；五项基准较 1017 大幅跃升——Terminal-Bench 4.1 39.2→61.1、Terminal-Bench Science 11.3→46.5、SWE-sweep 4.9→13.1、OSWorld V2.1 74.9→83.3、THU-ResearchMath 42.7→65.7（官方口径，Claude Code 框架测 Coding、THU 为清华 65 题私有集）；并行工具调用压缩端到端耗时；强化 CUA 自主操作电脑（Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode 可调用）；内部评测 Internal-RSI-Infra-Bench 41.5%→48.1%、Internal-Ascend-Kernel-Bench 50.0%→65.3%。API 价格不变，权重 HF/ModelScope MIT 开源。来源：HF 官方模型卡 / DeepSeek 官方公告。",
     "summaryEn": "DeepSeek released V4.1-Flash-1214 on the evening of 14 December (same architecture, new weights): jointly trained on NVIDIA GPUs and Ascend 950DT; five benchmarks jump vs 1017 — Terminal-Bench 4.1 39.2→61.1, Terminal-Bench Science 11.3→46.5, SWE-sweep 4.9→13.1, OSWorld V2.1 74.9→83.3, THU-ResearchMath 42.7→65.7 (official figures; coding tested in the Claude Code harness, THU is a private 65-problem Tsinghua set); parallel tool calling cuts end-to-end time; stronger computer-use agents (Harness 0.3.0-rc2 / Codex / Claude Code / OpenCode); internal evals Internal-RSI-Infra-Bench 41.5%→48.1%, Internal-Ascend-Kernel-Bench 50.0%→65.3%. API price unchanged; MIT weights on HF/ModelScope. Source: official HF model card / DeepSeek announcement."
+  },
+  {
+    "site": "tools",
+    "date": "2026-12-14",
+    "url": "https://tools.specul.com/2026.html#openai-skydive",
+    "titleZh": "OpenAI Skydive：ChatGPT macOS 语音操控电脑，响应快 17–26 倍",
+    "titleEn": "OpenAI Skydive: voice-driven computer use in ChatGPT for macOS, 17–26× faster",
+    "summaryZh": "OpenAI 12-14 推出 Skydive——ChatGPT macOS 桌面应用里的新界面，把语音/文字请求转化为跨应用的实时点击、输入与导航。依托 GPT-6 系列，响应速度比现有电脑操作快 17 倍（Default）/26 倍（Fastest）；OSWorld 2.1 单任务耗时从约 11 分钟缩至约 2 分钟。可在屏幕叠加图形说明操作，随时接管。向 EEA/英国/瑞士以外的 Pro 用户与全球 Business Premium 用户推出，Windows 计划中。来源：OpenAI 官方公告。",
+    "summaryEn": "OpenAI launched Skydive on 14 December: a new interface in the ChatGPT macOS app turning voice/text requests into real-time clicks, typing and navigation across apps. Built on GPT-6, it responds 17× (Default) / 26× (Fastest) faster than existing computer use; OSWorld 2.1 per-task time drops from ~11 min to ~2 min. Overlays graphics to explain actions; users can take over anytime. Rolling out to Pro users outside EEA/UK/CH and Business Premium globally; Windows planned. Source: OpenAI official announcement."
+  },
+  {
+    "site": "models",
+    "date": "2026-12-14",
+    "url": "https://models.specul.com/2026.html#seed3d-3-0",
+    "titleZh": "字节 Seed3D 3.0：3D 生成大模型，最高 4K 几何 + 8K 纹理，部件级精修",
+    "titleEn": "ByteDance Seed3D 3.0: 3D generation model with up to 4K geometry + 8K texture and part-level refinement",
+    "summaryZh": "字节跳动 Seed 团队 12-14 发布新一代 3D 生成大模型 Seed3D 3.0：最高 4K 几何分辨率 + 8K 纹理分辨率，五档几何精度（Low→Ultra），支持 1–6 张多视角参考图约束结构；新增语义部件拆分与部件级精修（未选中区域严格保留、原位回装），输出符合物理规律的 PBR 材质。已在即梦上线，火山引擎 API 后续提供。120 位 3D 建模评审员对比五款主流模型，Seed3D 3.0 偏好率最高。来源：字节 Seed 官方公告。",
+    "summaryEn": "ByteDance Seed released Seed3D 3.0 on 14 December: up to 4K geometry and 8K texture resolution, five geometry tiers (Low→Ultra), 1–6 multi-view reference images to constrain structure; adds semantic part splitting and part-level refinement (untouched regions preserved, reassemble in place), outputs physically-consistent PBR materials. Live on Jimeng; Volcano Engine API to follow. In a 120-expert comparison against five mainstream models, Seed3D 3.0 had the highest preference rate. Source: ByteDance Seed official announcement."
+  },
+  {
+    "site": "tools",
+    "date": "2026-12-14",
+    "url": "https://tools.specul.com/2026.html#gemini-agent",
+    "titleZh": "谷歌 Gemini agent：个人智能体上线，连续对话 + 主动简报 + 代打电话",
+    "titleEn": "Google Gemini agent: personal agent with continuous conversation, proactive briefs and phone calls",
+    "summaryZh": "谷歌 12-14 推出面向个人的新版 Gemini 智能体：单一连续对话（提问/计划/后台任务同一线程），连接 Gmail/日历后早晨生成个性化简报、主动提醒账单与紧急邮件；可代打电话询价、比价、用 Google Pay 结账（美国）；重要操作需确认。美/加/澳/韩免费开放，安卓/iOS/网页/macOS/Windows 全平台，2027 年初扩至更多国家。同日升级 Gemini Live（Gemini 4 Live 模型，70+ 语言实时语音）。来源：谷歌官方公告。",
+    "summaryEn": "Google launched its consumer Gemini agent on 14 December: one continuous conversation (questions, plans and background tasks in one thread); connects Gmail/Calendar for morning briefs and proactive nudges on bills and urgent emails; can call businesses for quotes, compare prices and check out via Google Pay (US); important actions need confirmation. Free in US/CA/AU/KR across Android/iOS/web/macOS/Windows, expanding in early 2027. Same day: Gemini Live upgrade (Gemini 4 Live model, 70+ languages). Source: Google official announcement."
+  },
+  {
+    "site": "models",
+    "date": "2026-12-14",
+    "url": "https://models.specul.com/2026.html#kling-4-5-preview",
+    "titleZh": "快手可灵 Kling 4.5 Preview：45 秒单次直出，16K 提示词，样片模式",
+    "titleEn": "Kuaishou Kling 4.5 Preview: 45s single-take generation, 16K prompts, draft mode",
+    "summaryZh": "快手可灵 12-14 晚发布视频生成模型 Kling 4.5 Preview：单次最长 45 秒直出，提示词上限 16,000 tokens（镜头顺序/画面/动作/叙事一次安排）；新增样片模式（480p 低成本验证创意再生成 1080p 正片）与 API 精准模式；高速运动与复杂运镜稳定、角色微表情到位；多语种对白（新增 18 种语言 + 多方言）、双通道立体声与音乐生成。会员价 480p 最低 0.11 元/秒、1080p 最低 0.57 元/秒。预览版，正式版迭代中。来源：快手可灵官方 / IT之家。",
+    "summaryEn": "Kuaishou released Kling 4.5 Preview on the evening of 14 December: up to 45s single-take generation, 16,000-token prompts (shot order, visuals, action and narrative in one go); adds draft mode (480p low-cost validation before 1080p final) and API precision mode; stable high-speed motion and complex camera moves, subtle character expression; multilingual dialogue (18 new languages + dialects), dual-channel stereo and music generation. Member pricing from 0.11 CNY/s (480p) and 0.57 CNY/s (1080p). Preview version; official release iterating. Source: Kuaishou Kling official / IT Home."
   }
 ]
